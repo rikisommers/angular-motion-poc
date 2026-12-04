@@ -17,6 +17,10 @@ export interface TransitionOptions {
   when?: 'beforeChildren' | 'afterChildren' | 'together';
   delayChildren?: number;
   times?: number[]; // keyframe times 0..1
+  /** Framer-style spring transition: { type: 'spring', stiffness, damping } */
+  type?: string; // 'spring' | 'tween'; kept as string so inline template literals type-check
+  stiffness?: number;
+  damping?: number;
 }
 
 /**

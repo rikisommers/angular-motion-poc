@@ -68,3 +68,72 @@ export function hasStyleProperties(variant: VariantWithTransition): boolean {
 
   return false;
 }
+
+/**
+ * Motion's shorthand transform keys, in the order Motion composes them.
+ * Element.style has no `x`/`y`/`rotate`-as-number etc., so assigning these with
+ * Object.assign(el.style, ...) silently did nothing.
+ */
+const TRANSFORM_ORDER = [
+  'transformPerspective', 'x', 'y', 'z', 'translateX', 'translateY', 'translateZ',
+  'scale', 'scaleX', 'scaleY', 'rotate', 'rotateX', 'rotateY', 'rotateZ',
+  'skew', 'skewX', 'skewY'
+] as const;
+const TRANSFORM_KEYS = new Set<string>(TRANSFORM_ORDER);
+
+function withUnit(key: string, value: any): string {
+  if (typeof value !== 'number') return String(value);
+  if (key === 'transformPerspective' || key === 'x' || key === 'y' || key === 'z' || key.startsWith('translate')) {
+    return `${value}px`;
+  }
+  if (key.startsWith('rotate') || key.startsWith('skew')) return `${value}deg`;
+  return String(value); // scale
+}
+
+function transformFunction(key: string, value: any): string {
+  const v = withUnit(key, value);
+  switch (key) {
+    case 'transformPerspective': return `perspective(${v})`;
+    case 'x': return `translateX(${v})`;
+    case 'y': return `translateY(${v})`;
+    case 'z': return `translateZ(${v})`;
+    default: return `${key}(${v})`;
+  }
+}
+
+/** A keyframe array's first value is the resting value to show before animating. */
+function firstFrame(value: any): any {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+/**
+ * Write styles to an element synchronously, translating Motion's shorthand
+ * transform keys (x, y, rotate, scale, ...) into a CSS transform string.
+ */
+export function applyInlineStyles(el: HTMLElement, styles: Record<string, any>): void {
+  if (!el?.style || !styles) return;
+
+  const transforms: string[] = [];
+  let rawTransform: string | undefined;
+
+  for (const key of Object.keys(styles)) {
+    const value = firstFrame(styles[key]);
+    if (value === undefined || value === null) continue;
+    if (key === 'transform') {
+      rawTransform = String(value);
+    } else if (!TRANSFORM_KEYS.has(key)) {
+      (el.style as any)[key] = value;
+    }
+  }
+
+  for (const key of TRANSFORM_ORDER) {
+    if (key in styles) {
+      const value = firstFrame(styles[key]);
+      if (value !== undefined && value !== null) transforms.push(transformFunction(key, value));
+    }
+  }
+
+  if (rawTransform !== undefined || transforms.length > 0) {
+    el.style.transform = [rawTransform, ...transforms].filter(Boolean).join(' ');
+  }
+}

@@ -6,6 +6,12 @@ import { isColorProperty, normalizeColorValue } from '../utils/color.utils';
 import { getEasing, getRepeatValue, mapRepeatTypeToDirection } from '../utils/easing.utils';
 import { normalizeTimes } from '../utils/timing.utils';
 
+const TRANSITION_OPTION_KEYS = new Set([
+  'duration', 'delay', 'ease', 'easing', 'type', 'stiffness', 'damping', 'mass',
+  'bounce', 'velocity', 'restSpeed', 'restDelta', 'repeat', 'repeatType', 'repeatDelay',
+  'staggerChildren', 'staggerDirection', 'delayChildren', 'when', 'times'
+]);
+
 @Injectable({
   providedIn: 'root'
 })
@@ -170,14 +176,25 @@ export class MotionTimelineService {
   }
 
   /**
-   * Check if a transition is a per-property map
+   * Check if a transition is a per-property map, e.g.
+   * `{ opacity: { duration: 0.2 }, x: { duration: 1, ease: 'ease-out' } }`.
+   *
+   * It must be a non-empty object whose keys are not transition options and whose
+   * values are all plain objects. Previously any transition without
+   * duration/delay/ease (such as `{ type: 'spring', stiffness: 200 }` or
+   * `{ staggerChildren: 0.1 }`) was misread as a per-property map.
    */
   isPerPropertyTransition(transition: any): boolean {
-    if (!transition || typeof transition !== 'object') return false;
+    if (!transition || typeof transition !== 'object' || Array.isArray(transition)) return false;
 
-    // A per-property transition map doesn't have top-level duration/delay/ease
-    return transition.duration === undefined &&
-           transition.delay === undefined &&
-           transition.ease === undefined;
+    const keys = Object.keys(transition);
+    if (keys.length === 0) return false;
+
+    return keys.every(key =>
+      !TRANSITION_OPTION_KEYS.has(key) &&
+      transition[key] !== null &&
+      typeof transition[key] === 'object' &&
+      !Array.isArray(transition[key])
+    );
   }
 }

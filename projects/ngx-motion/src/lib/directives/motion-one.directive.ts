@@ -11,8 +11,6 @@ import {
   OnInit,
   PLATFORM_ID,
   Inject,
-  ContentChildren,
-  QueryList,
   AfterContentInit,
   NgZone,
   inject
@@ -28,7 +26,7 @@ import { MotionGestureService } from '../services/motion-gesture.service';
 import type { AnimationOptions, Target } from 'motion';
 import { VariantWithTransition, TransitionOptions, TimelineStep } from '../types/motion-animation.types';
 import { MOTION_DEFAULTS } from '../constants/motion-defaults.constants';
-import { extractStyleProperties } from '../utils/style-extraction.utils';
+import { extractStyleProperties, applyInlineStyles } from '../utils/style-extraction.utils';
 import { resolveVariant } from '../utils/variant.utils';
 
 let uniqueIdCounter = 0;
@@ -73,7 +71,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
 
     const element = this.el.nativeElement;
     element.style.transition = 'none';
-    Object.assign(element.style, initialStyles);
+    this.setInlineStyles(initialStyles);
     element.offsetHeight;
 
     this.schedule(() => {
@@ -85,7 +83,27 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
     }, MOTION_DEFAULTS.RESET_TIMEOUT);
   }
 
-  @ContentChildren(MotionOneDirective, { descendants: true }) childMotionDirectives!: QueryList<MotionOneDirective>;
+  /**
+   * Nearest ancestor motionone directive (through component boundaries).
+   * Children register with it so a parent only orchestrates its *direct*
+   * motion children; grandchildren are orchestrated by their own parent.
+   */
+  private readonly parentMotion = inject(MotionOneDirective, { optional: true, skipSelf: true });
+  private readonly motionChildren: MotionOneDirective[] = [];
+  /** Set once this directive has wired up its children (see initChildren). */
+  private childrenInitialized = false;
+  /**
+   * Values the element was last reset to via inline styles. Motion caches each
+   * element's last animated values, so after a reset it would otherwise animate
+   * from the stale cached value (i.e. not move at all). The next animation uses
+   * these as explicit `[from, to]` keyframes.
+   */
+  private pendingFrom: Record<string, any> | null = null;
+
+  /** Direct motionone children, in registration (DOM) order. */
+  get childMotionDirectives(): MotionOneDirective[] {
+    return this.motionChildren;
+  }
 
   private controls: any = null;
   private childrenControls: any[] = [];
@@ -136,11 +154,40 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   ) {
     this.elementId = `motion-${uniqueIdCounter++}`;
 
+    this.parentMotion?.motionChildren.push(this);
+
     if (isPlatformBrowser(this.platformId)) {
-      this.el.nativeElement.setAttribute('id', this.elementId);
+      // Only give the element an id if it doesn't already have one
+      if (!this.el.nativeElement.id) {
+        this.el.nativeElement.setAttribute('id', this.elementId);
+      }
       (this.el.nativeElement as any)._motionDirective = this;
       this.motionService.registerMotionElement(this);
     }
+  }
+
+  /** Write styles synchronously and remember them as the next animation's start values. */
+  private setInlineStyles(styles: Record<string, any>) {
+    if (!styles || Object.keys(styles).length === 0) return;
+    applyInlineStyles(this.el.nativeElement, styles);
+    this.pendingFrom = { ...(this.pendingFrom || {}), ...styles };
+  }
+
+  /** Animate this element, starting from any values it was just reset to. */
+  private animateSelf(targetStyles: Record<string, any>, options: any): any {
+    let keyframes = targetStyles;
+    if (this.pendingFrom) {
+      keyframes = { ...targetStyles };
+      for (const key of Object.keys(targetStyles)) {
+        if (key in this.pendingFrom && !Array.isArray(targetStyles[key])) {
+          const from = this.pendingFrom[key];
+          keyframes[key] = [Array.isArray(from) ? from[0] : from, targetStyles[key]];
+        }
+      }
+      this.pendingFrom = null;
+    }
+    this.controls = this.motionAnimation.animate(this.el.nativeElement as Target, keyframes, options);
+    return this.controls;
   }
 
   /**
@@ -165,27 +212,17 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   }
 
   ngOnInit() {
+    // A child is driven by its parent only if the parent hasn't wired up its
+    // children yet; children added later (e.g. new @for items) animate themselves.
+    this.isChild = !!this.parentMotion && !this.parentMotion.childrenInitialized;
+
     this.applyInitialStyles();
 
     if (isPlatformBrowser(this.platformId)) {
       this.syncGestureListeners();
 
-      // Check if this is a child of another motionone directive
-      let parent = this.el.nativeElement.parentElement;
-      while (parent) {
-        if (parent.hasAttribute('motionone')) {
-          this.isChild = true;
-          break;
-        }
-        parent = parent.parentElement;
-      }
-
-      // Set up runInView logic
-      if (this.isRunInViewEnabled) {
-        if (!this.isChild) {
-          this.setupInViewAnimation();
-        }
-      } else if (!this.isChild) {
+      // runInView is set up in initChildren(), once children are known
+      if (!this.isChild && !this.isRunInViewEnabled) {
         this.playAnimation(this.initial, this.animate);
       }
 
@@ -199,42 +236,70 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   }
 
   ngAfterContentInit() {
-    if (this.childMotionDirectives && this.childMotionDirectives.length > 0) {
-      this.schedule(() => {
-        const childDirectives = this.childMotionDirectives.filter(child => child !== this);
-        this.childrenCount = childDirectives.length;
+    if (!isPlatformBrowser(this.platformId)) return;
+    // Wait a tick so children inside nested components / control flow have registered
+    this.schedule(() => this.initChildren(), 0);
+  }
 
-        childDirectives.forEach((child, index) => {
-          child.setParent(this, index, this.childrenCount);
-        });
+  /** Wire up direct children and start whatever this directive orchestrates. Idempotent. */
+  private initChildren() {
+    if (this.childrenInitialized) return;
+    this.childrenInitialized = true;
 
-        const staggerValue = this.getStaggerValue();
+    const children = this.motionChildren;
+    this.childrenCount = children.length;
+    children.forEach((child, index) => child.setParent(this, index, children.length));
 
-        if (this.runInView === 'always') {
-          childDirectives.forEach(child => {
-            if (child.isRunInViewEnabled) {
-              child.isStaggeredChild = true;
-            }
-          });
-          this.setupRunInViewObserver();
-        } else if (staggerValue > 0 && this.childrenCount > 0) {
-          childDirectives.forEach(child => {
-            if (child.isRunInViewEnabled) {
-              child.isStaggeredChild = true;
-            }
-          });
+    if (this.isRunInViewEnabled && !this.isChild) {
+      // This element's in-view observer drives its children
+      children.forEach(child => (child.isStaggeredChild = true));
+      if (this.runInView === 'always' && children.length > 0) {
+        this.setupRunInViewObserver();
+      } else {
+        this.setupMotionOneInView();
+      }
+      return;
+    }
 
-          if (!this.isRunInViewEnabled) {
-            this.applyStaggerToChildren();
-          }
-        } else {
-          childDirectives.forEach(child => {
-            if (child.isRunInViewEnabled) {
-              child.setupInViewAnimation();
-            }
-          });
-        }
-      }, 0);
+    if (children.length === 0) return;
+
+    if (this.getStaggerValue() === 0) {
+      // No stagger: in-view children watch their own visibility
+      children.forEach(child => {
+        if (child.isRunInViewEnabled) child.setupInViewAnimation();
+      });
+    } else {
+      children.forEach(child => {
+        if (child.isRunInViewEnabled) child.isStaggeredChild = true;
+      });
+    }
+
+    // A nested parent waits for its own parent to play it (see playAsChild)
+    if (!this.isChild && !this.isRunInViewEnabled) {
+      this.applyStaggerToChildren();
+    }
+  }
+
+  /** Children this directive plays itself (in-view children play themselves when there's no stagger). */
+  private childrenToPlay(): MotionOneDirective[] {
+    return this.getStaggerValue() === 0
+      ? this.motionChildren.filter(child => !child.isRunInViewEnabled)
+      : this.motionChildren;
+  }
+
+  /** Called by the parent when it's this child's turn in the stagger. */
+  private playAsChild() {
+    // The parent's stagger already decided when this starts; ignore the child's own delay
+    this.staggerDelay = 0;
+    try {
+      if (this.motionChildren.length > 0) {
+        this.initChildren();
+        this.applyStaggerToChildren();
+      } else {
+        this.playAnimation(this.initial, this.animate);
+      }
+    } finally {
+      this.staggerDelay = undefined;
     }
   }
 
@@ -247,13 +312,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
 
   public completeResetToInitial() {
     this.forceResetToInitial();
-
-    if (this.childMotionDirectives && this.childMotionDirectives.length > 0) {
-      const childDirectives = this.childMotionDirectives.filter(child => child !== this);
-      childDirectives.forEach((child) => {
-        child.forceResetToInitial();
-      });
-    }
+    this.motionChildren.forEach(child => child.completeResetToInitial());
   }
 
   public forceResetToInitial() {
@@ -268,7 +327,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
     this.el.nativeElement.style.transition = 'none';
     this.el.nativeElement.style.opacity = '';
     this.el.nativeElement.style.transform = '';
-    Object.assign(this.el.nativeElement.style, initialStyles);
+    this.setInlineStyles(initialStyles);
     this.el.nativeElement.offsetHeight;
     this.el.nativeElement.style.transition = '';
 
@@ -301,8 +360,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   }
 
   private handleViewportEntry() {
-    const staggerValue = this.getStaggerValue();
-    if (staggerValue > 0 && this.childMotionDirectives?.length > 0) {
+    if (this.motionChildren.length > 0) {
       this.applyStaggerToChildren();
     } else {
       this.playAnimation(this.initial, this.animate);
@@ -311,9 +369,8 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
 
   private handleViewportExit() {
     if (this.runInView === 'always') {
-      if (this.childMotionDirectives && this.childMotionDirectives.length > 0) {
-        const childDirectives = this.childMotionDirectives.filter(child => child !== this);
-        childDirectives.forEach((child) => {
+      if (this.motionChildren.length > 0) {
+        this.motionChildren.forEach((child) => {
           if (child.controls) {
             child.controls.stop();
             child.controls = null;
@@ -331,7 +388,8 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
     const delayChildren = this.delayChildren;
     const parentDelay = (((this.transition as TransitionOptions)?.delay) ?? 0) as number;
 
-    const childDirectives = this.childMotionDirectives.filter(child => child !== this);
+    const childDirectives = this.childrenToPlay();
+    const childCount = childDirectives.length;
     const when = this.getWhen();
 
     if (when !== 'afterChildren') {
@@ -340,38 +398,31 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
 
     childDirectives.forEach((childDirective, index) => {
       const totalDelay = this.staggerService.calculateChildDelay(index, {
-        childCount: this.childrenCount,
+        childCount,
         staggerValue,
         staggerDirection,
         delayChildren,
         parentDelay
       });
 
-      // Clear child's delay to prevent conflicts
-      if (childDirective.transition && typeof childDirective.transition === 'object') {
-        const childTransition = childDirective.transition as any;
-        if (childTransition.delay !== undefined) {
-          childTransition.delay = undefined;
-        }
-      }
-
-      childDirective.overrideDelay(totalDelay);
-
-      this.schedule(() => {
-        childDirective.playAnimation(childDirective.initial, childDirective.animate);
-      }, totalDelay * 1000);
+      // The timer alone applies the stagger delay. (Previously the same delay was
+      // also passed as the animation's own delay, doubling it, and the child's
+      // transition input was mutated to clear its delay.)
+      this.schedule(() => childDirective.playAsChild(), totalDelay * 1000);
     });
 
     if (when === 'afterChildren') {
       const totalChildrenDuration = this.staggerService.calculateTotalDuration({
-        childCount: this.childrenCount,
+        childCount,
         staggerValue,
         staggerDirection,
         delayChildren,
         parentDelay
       });
-      this.overrideDelay(totalChildrenDuration);
+      const previous = this.staggerDelay;
+      this.staggerDelay = totalChildrenDuration;
       this.runSelfAnimation();
+      this.staggerDelay = previous;
     }
   }
 
@@ -385,14 +436,10 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
     const startStyles = extractStyleProperties(this.getVariant(this.initial));
 
     if (!this.isStaggeredChild) {
-      Object.assign(this.el.nativeElement.style, startStyles);
+      this.setInlineStyles(startStyles);
     }
 
-    this.controls = this.motionAnimation.animate(
-      this.el.nativeElement as Target,
-      targetStyles,
-      options
-    );
+    this.animateSelf(targetStyles, options);
 
     this.initialAnimationPlayed = true;
   }
@@ -449,26 +496,10 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
     });
     this.childrenControls = [];
 
-    // Clean up child directive observers and controls
-    if (this.childMotionDirectives) {
-      this.childMotionDirectives.forEach(child => {
-        if (child && child !== this) {
-          // Stop child's inView observer
-          child.stopInView();
-          // Disconnect child's observer
-          if (child.observer) {
-            this.inViewService.disconnect(child.observer);
-          }
-          // Stop child's controls
-          if (child.controls) {
-            try {
-              child.controls.stop();
-            } catch (e) {
-              // Ignore errors
-            }
-          }
-        }
-      });
+    // Detach from parent; children clean up in their own ngOnDestroy
+    if (this.parentMotion) {
+      const i = this.parentMotion.motionChildren.indexOf(this);
+      if (i !== -1) this.parentMotion.motionChildren.splice(i, 1);
     }
 
     // Unregister from motion service
@@ -553,7 +584,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
       if (Object.keys(styles).length === 0) return;
       const el: HTMLElement = directive.el.nativeElement;
       el.style.transition = 'none';
-      Object.assign(el.style, styles);
+      directive.setInlineStyles(styles);
       elements.push(el);
     });
     if (elements.length === 0) return;
@@ -667,28 +698,26 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   }
 
   applyInitialValues() {
-    const styles = extractStyleProperties(this.getVariant(this.initial));
-    Object.assign(this.el.nativeElement.style, styles);
+    this.setInlineStyles(extractStyleProperties(this.getVariant(this.initial)));
   }
 
   private applyInitialStyles() {
     const styles = extractStyleProperties(this.getVariant(this.initial));
 
     if (styles && Object.keys(styles).length > 0) {
-      if (this.isRunInViewEnabled) {
+      if (this.isRunInViewEnabled && isPlatformBrowser(this.platformId)) {
         this.el.nativeElement.style.transition = 'none';
-        Object.assign(this.el.nativeElement.style, styles);
+        this.setInlineStyles(styles);
         this.el.nativeElement.offsetHeight;
         this.el.nativeElement.style.transition = '';
       } else {
-        Object.assign(this.el.nativeElement.style, styles);
+        this.setInlineStyles(styles);
       }
     }
   }
 
   private applyAnimateStyles() {
-    const styles = extractStyleProperties(this.getVariant(this.animate));
-    Object.assign(this.el.nativeElement.style, styles);
+    this.setInlineStyles(extractStyleProperties(this.getVariant(this.animate)));
   }
 
   public extractStyleProperties(variant: VariantWithTransition): Record<string, any> {
@@ -805,11 +834,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
     // Motion One automatically interrupts conflicting animations
     // By passing individual transform properties (rotate, scale, x, y),
     // Motion One can smoothly interpolate and preserve spring velocity
-    this.controls = this.motionAnimation.animate(
-      this.el.nativeElement as Target,
-      targetStyles,
-      options
-    );
+    this.animateSelf(targetStyles, options);
 
     // Register gesture animation if this is a gesture
     if (gestureType) {
@@ -843,7 +868,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
     // Check for stagger on initial animation
     if (isInitialAnimation && !this.initialAnimationPlayed) {
       const staggerValue = this.getStaggerValue();
-      if (staggerValue > 0 && this.childMotionDirectives && this.childMotionDirectives.length > 1) {
+      if (staggerValue > 0 && this.motionChildren.length > 0) {
         const when = this.getWhen();
         if (when !== 'afterChildren') {
           this.runSelfAnimation();
@@ -856,11 +881,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
     const options = this.getAnimationOptions(resolvedTargetState);
     const targetStyles = extractStyleProperties(resolvedTargetState);
 
-    this.controls = this.motionAnimation.animate(
-      this.el.nativeElement as Target,
-      targetStyles,
-      options
-    );
+    this.animateSelf(targetStyles, options);
 
     // Register gesture animation if this is a gesture
     if (gestureType) {
@@ -969,9 +990,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
 
   private setupMotionOneInView() {
     const margin = this.offset || MOTION_DEFAULTS.INVIEW_MARGIN;
-    const hasStaggerChildren = this.getStaggerValue() > 0 && this.childMotionDirectives?.length > 1;
-
-    if (hasStaggerChildren && !this.isChild) {
+    if (this.motionChildren.length > 0 && !this.isChild) {
       this.setupStaggerParentInView(margin);
     } else if (!this.isStaggeredChild) {
       this.setupIndividualElementInView(margin);
@@ -988,7 +1007,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
     this.inViewStop = this.motionAnimation.inView(
       this.el.nativeElement,
       () => {
-        const childDirectives = this.childMotionDirectives?.filter(child => child !== this) || [];
+        const childDirectives = this.motionChildren;
         this.resetToInitialStylesBatch([this, ...childDirectives]);
 
         if (childDirectives.length > 0) {
@@ -998,13 +1017,13 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
               const childAnimateStyles = child.extractStyleProperties(child.getVariant(child.animate));
               const options: any = child.getAnimationOptions();
               options.delay = index * staggerValue;
-              child.controls = this.motionAnimation.animate(child.el.nativeElement, childAnimateStyles, options);
+              child.animateSelf(childAnimateStyles, options);
             });
 
             const parentAnimateStyles = extractStyleProperties(this.getVariant(this.animate));
             if (Object.keys(parentAnimateStyles).length > 0) {
               const parentOptions = this.getAnimationOptions();
-              this.controls = this.motionAnimation.animate(this.el.nativeElement, parentAnimateStyles, parentOptions);
+              this.animateSelf(parentAnimateStyles, parentOptions);
             }
           }, MOTION_DEFAULTS.STAGGER_TIMEOUT);
         }
@@ -1045,7 +1064,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
         const startStyles = extractStyleProperties(this.getVariant(this.initial));
         const element = this.el.nativeElement;
         element.style.transition = 'none';
-        Object.assign(element.style, startStyles);
+        this.setInlineStyles(startStyles);
       } else {
         this._skipStartStylesApplication = false;
       }
@@ -1107,11 +1126,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
 
       const exitStyles = extractStyleProperties(this.getVariant(this.exit));
 
-      this.controls = this.motionAnimation.animate(
-        this.el.nativeElement as Target,
-        exitStyles,
-        exitOptions
-      );
+      this.animateSelf(exitStyles, exitOptions);
 
       if (!exitOptions.duration) {
         resolve();
