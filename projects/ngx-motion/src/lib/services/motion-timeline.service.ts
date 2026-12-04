@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, NgZone, inject } from '@angular/core';
 import type { Target } from 'motion';
 import { TimelineStep, TransitionOptions, VariantWithTransition } from '../types/motion-animation.types';
 import { MotionAnimationService } from './motion-animation.service';
@@ -10,6 +10,7 @@ import { normalizeTimes } from '../utils/timing.utils';
   providedIn: 'root'
 })
 export class MotionTimelineService {
+  private readonly ngZone = inject(NgZone);
 
   constructor(private motionAnimation: MotionAnimationService) {}
 
@@ -98,7 +99,7 @@ export class MotionTimelineService {
 
     // Set up completion callback
     if (onComplete) {
-      setTimeout(() => onComplete(), maxEnd * 1000);
+      this.ngZone.runOutsideAngular(() => setTimeout(() => onComplete(), maxEnd * 1000));
     }
 
     return { controls, maxEnd };
@@ -162,7 +163,7 @@ export class MotionTimelineService {
 
     // Set up completion callback
     if (onComplete) {
-      setTimeout(() => onComplete(), maxEnd * 1000);
+      this.ngZone.runOutsideAngular(() => setTimeout(() => onComplete(), maxEnd * 1000));
     }
 
     return { controls, maxEnd };

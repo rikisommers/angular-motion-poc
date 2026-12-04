@@ -1,86 +1,100 @@
-import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
+import { Injectable, NgZone, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import * as motion from 'motion';
-import type { AnimationOptions, Target, ValueAnimationOptions, SpringOptions } from 'motion';
+import {
+  animate as motionAnimate,
+  inView as motionInView,
+  stagger as motionStagger,
+  spring as motionSpring,
+  easeIn as motionEaseIn,
+  easeOut as motionEaseOut,
+  easeInOut as motionEaseInOut
+} from 'motion';
 
+const noopControls = () => ({ stop: () => {} }) as any;
+const linear = (t: number) => t;
+
+/**
+ * Thin wrapper around Motion's imperative API.
+ *
+ * - SSR-safe: every call is a no-op on the server.
+ * - Zone-friendly: animations and in-view observers run outside the Angular zone,
+ *   so animation frames and observer callbacks don't trigger app-wide change
+ *   detection in zone.js apps. (In zoneless apps this is free.)
+ */
 @Injectable({
   providedIn: 'root'
 })
 export class MotionAnimationService {
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+  private readonly platformId = inject(PLATFORM_ID);
+  private readonly ngZone = inject(NgZone);
+  private readonly isBrowser = isPlatformBrowser(this.platformId);
 
-  // Mock implementations for server environment
-  private mockAnimate = () => ({ stop: () => {} });
-  private mockEasing = (t: number) => t;
-  private mockStagger = () => 0;
-  private mockSpring = () => motion.easeInOut;
-
-  // Wrapper for animate function
   animate(target: any, keyframes: any, options?: any): any {
-    if (!isPlatformBrowser(this.platformId)) {
-      return this.mockAnimate();
+    if (!this.isBrowser) {
+      return noopControls();
     }
-    
+
     try {
-      return motion.animate(target, keyframes, options);
+      return this.ngZone.runOutsideAngular(() => motionAnimate(target, keyframes, options));
     } catch (e) {
-      console.error('Error in animate:', e);
-      return this.mockAnimate();
+      console.error('[ngx-motion] Error in animate:', e);
+      return noopControls();
     }
   }
 
-  // Wrapper for easing functions
+  /**
+   * Observe when an element enters the viewport. Returns a stop function.
+   * The callback runs outside the Angular zone.
+   */
+  inView(
+    element: Element,
+    onStart: (entry: IntersectionObserverEntry) => void | ((entry: IntersectionObserverEntry) => void),
+    options?: { root?: Element | Document; margin?: string; amount?: 'some' | 'all' | number }
+  ): () => void {
+    if (!this.isBrowser) {
+      return () => {};
+    }
+    return this.ngZone.runOutsideAngular(() =>
+      motionInView(element, (el: Element, entry: IntersectionObserverEntry) => onStart(entry) as any, options as any)
+    );
+  }
+
   get easeIn() {
-    return isPlatformBrowser(this.platformId) ? (motion as any).easeIn : this.mockEasing;
+    return this.isBrowser ? motionEaseIn : linear;
   }
 
   get easeOut() {
-    return isPlatformBrowser(this.platformId) ? (motion as any).easeOut : this.mockEasing;
+    return this.isBrowser ? motionEaseOut : linear;
   }
 
   get easeInOut() {
-    return isPlatformBrowser(this.platformId) ? (motion as any).easeInOut : this.mockEasing;
+    return this.isBrowser ? motionEaseInOut : linear;
   }
 
-  // Wrapper for stagger function
   stagger(duration: number, options?: any): any {
-    if (!isPlatformBrowser(this.platformId)) {
-      return this.mockStagger();
+    if (!this.isBrowser) {
+      return 0;
     }
-    
+
     try {
-      return motion.stagger(duration, options);
+      return motionStagger(duration, options);
     } catch (e) {
-      console.error('Error in stagger:', e);
-      return this.mockStagger();
+      console.error('[ngx-motion] Error in stagger:', e);
+      return 0;
     }
   }
 
   get spring() {
-    if (!isPlatformBrowser(this.platformId)) {
-      return this.mockSpring;
-    }
-    
     return (options?: { stiffness?: number; damping?: number }) => {
-      const m: any = motion as any;
-      try {
-        // Prefer Motion One spring factory if available
-        if (typeof m.spring === 'function') {
-          return m.spring({
-            stiffness: options?.stiffness ?? 100,
-            damping: options?.damping ?? 10
-          });
-        }
-        // Motion 10 shim: use m.createGenerator?.spring
-        if (m?.createGenerator?.spring) {
-          return m.createGenerator.spring({
-            stiffness: options?.stiffness ?? 100,
-            damping: options?.damping ?? 10
-          });
-        }
-      } catch {}
-      // Fallback to an ease function if no spring present
-      return (m?.easeInOut as any) ?? ((t: number) => t);
+      if (!this.isBrowser) {
+        return linear;
+      }
+      // Same call as before (spring generator used as an ease); typed loosely
+      // because Motion's spring() signature differs between majors.
+      return (motionSpring as any)({
+        stiffness: options?.stiffness ?? 100,
+        damping: options?.damping ?? 10
+      });
     };
   }
-} 
+}
