@@ -27,7 +27,7 @@ export class RoutingExampleComponent {
 
   readonly title = this.mode === 'page' ? 'Route Transitions: Page' : 'Route Transitions: Elements';
   readonly description = this.mode === 'page'
-    ? 'The page container tilts back and softens while a panel wipes over it; the panel then reveals the next page, whose elements stagger in.'
+    ? 'The whole page animates, not just its elements. A canDeactivate guard holds navigation while the page container runs its exit animation and a cover panel slides over it; the router swaps routes under the cover, then the panel reveals the new page and its elements stagger in.'
     : 'The page stays put while its elements animate. A canDeactivate guard staggers the current page\'s elements out before the router swaps it; the next page\'s elements stagger in.';
 
   readonly tabs = ROUTING_TABS.map(path => ({ path, label: path[0].toUpperCase() + path.slice(1) }));
