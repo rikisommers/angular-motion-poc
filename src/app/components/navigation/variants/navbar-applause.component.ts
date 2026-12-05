@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, ElementRef, ViewChild } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { RouterModule } from '@angular/router';
@@ -24,6 +24,7 @@ interface Theme {
   selector: 'app-navbar-applause',
   templateUrl: './navbar-applause.component.html',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [RouterModule, MotionOneDirective]
 })
 export class NavbarApplauseComponent {

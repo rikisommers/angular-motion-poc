@@ -1,4 +1,4 @@
-import { Component, Input, TemplateRef, ViewChild, AfterViewChecked, ElementRef, ChangeDetectorRef, OnInit, OnChanges, SimpleChanges, ContentChild, AfterContentInit } from '@angular/core';
+import { Component, Input, TemplateRef, ViewChild, AfterViewChecked, ElementRef, ChangeDetectorRef, OnInit, OnChanges, SimpleChanges, ContentChild, AfterContentInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { RouterLink } from '@angular/router';
 import { ButtonComponent } from '../../base/button/button.component';
@@ -10,6 +10,7 @@ import { BlockCodeComponent } from '../block-code/block-code.component';
   imports: [RouterLink, ButtonComponent, DialogComponent, BlockCodeComponent],
   standalone:true,
   templateUrl: './block-example.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './block-example.component.scss'
 })
 export class BlockExampleComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterOutlet, RouterLink, NavigationEnd } from '@angular/router';
 import { ThemeService } from './services/theme.service';
 import { themes } from './utils/theme';
@@ -9,6 +9,7 @@ import { ToastComponent } from "./components/base/toast/toast.component";
   selector: 'app-root',
   imports: [RouterOutlet, NavbarComponent, ToastComponent],
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit {

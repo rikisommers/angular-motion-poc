@@ -1,6 +1,6 @@
 import { MotionOneDirective } from 'ngx-motion';
 import { HighlightedSegment } from '../utils/highlighted-segment/text-highlighted-segment.component';
-import { Component, Input, ElementRef, ViewChild } from '@angular/core';
+import { Component, Input, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 
 import { transform } from 'motion';
 
@@ -8,6 +8,7 @@ import { transform } from 'motion';
   selector: 'app-text-anim-line-up',
   standalone: true,
   imports: [MotionOneDirective, HighlightedSegment],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div
       motionone

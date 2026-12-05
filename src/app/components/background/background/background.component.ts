@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { BackgroundCssGradComponent } from '../../background/background-css-gradient/background-css-gradient.component';
 import { ThemeService } from '../../../services/theme.service';
 
@@ -9,6 +9,7 @@ import { ThemeService } from '../../../services/theme.service';
   selector: 'app-background',
   standalone: true,
   imports: [BackgroundCssGradComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="absolute top-0 left-0 flex items-center justify-end w-full h-full pointer-events-none z-1">
       <!-- <app-background-css-grad></app-background-css-grad> -->

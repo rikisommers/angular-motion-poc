@@ -1,4 +1,4 @@
-import { Component, Input, HostListener, ElementRef } from '@angular/core';
+import { Component, Input, HostListener, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 
 export type Layout = 'vertical' | 'horizontal';
 
@@ -7,6 +7,7 @@ export type Layout = 'vertical' | 'horizontal';
   imports: [],
   standalone: true,
   templateUrl: './tabset-item.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './tabset-item.component.scss'
 })
 export class TabsetItemComponent {

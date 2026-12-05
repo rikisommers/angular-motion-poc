@@ -1,6 +1,6 @@
 "use client";
 
-import { Component, Input, ElementRef, ViewChild, OnInit } from '@angular/core';
+import { Component, Input, ElementRef, ViewChild, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { RouterModule } from '@angular/router';
 import { MotionOneDirective, MotionAnimationService } from 'ngx-motion';
@@ -17,6 +17,7 @@ interface Page {
   standalone: true,
   imports: [RouterModule, MotionOneDirective],
   templateUrl: './text-anim-navigators.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './text-anim-navigators.component.scss'
 })
 export class TextAnimNavigatorsComponent implements OnInit {

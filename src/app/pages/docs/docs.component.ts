@@ -1,4 +1,4 @@
-import { Component, ViewChild, ViewChildren, QueryList } from '@angular/core';
+import { Component, ViewChild, ViewChildren, QueryList, ChangeDetectionStrategy } from '@angular/core';
 
 import { BlockExampleComponent } from '../../components/blocks/block-example/block-example.component';
 import { BlockCodeComponent} from '../../components/blocks/block-code/block-code.component';
@@ -9,6 +9,7 @@ import { PageNavComponent, NavItem } from '../../components/navigation/page-nav/
   selector: 'app-docs',
   imports: [BlockExampleComponent, BlockCodeComponent, MotionOneDirective, MotionIfDirective, MotionPresenceDirective, PageNavComponent],
   templateUrl: './docs.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './docs.component.scss'
 })
 export class DocsComponent {

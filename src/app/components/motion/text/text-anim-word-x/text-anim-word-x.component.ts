@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { HighlightedSegment } from '../utils/highlighted-segment/text-highlighted-segment.component';
 import { motion } from 'framer-motion';
 import { processItalicText, isItalic } from '../utils/text-formatting.util';
@@ -74,6 +74,7 @@ import { spring } from 'motion';
       </span>
     </div>
     `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./text-anim-word-x.component.scss'],
 })
 export class TextAnimWordXComponent implements OnInit {

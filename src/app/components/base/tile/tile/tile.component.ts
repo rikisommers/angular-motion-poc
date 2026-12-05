@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {RouterModule} from '@angular/router';
 import {PostImage} from '../block-tile-monks/block-tile-monks.component';
 
@@ -8,6 +8,7 @@ import {PostImage} from '../block-tile-monks/block-tile-monks.component';
   standalone:true,
   imports: [RouterModule],
   templateUrl: './tile.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './tile.component.scss'
 })
 export class TileComponent {

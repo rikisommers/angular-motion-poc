@@ -1,4 +1,4 @@
-import { Component, ViewChild, ViewChildren, QueryList, signal } from '@angular/core';
+import { Component, ViewChild, ViewChildren, QueryList, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MotionOneDirective } from './motion-one.directive';
 import { MotionIfDirective } from './motion-if.directive';
@@ -21,6 +21,7 @@ function create<T>(type: new (...args: any[]) => T): ComponentFixture<T> {
 @Component({
   standalone: true,
   imports: [MotionOneDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ul motionone [transition]="parentTransition">
       @for (i of [0, 1, 2]; track i) {
@@ -38,6 +39,7 @@ class StaggerHost {
 @Component({
   standalone: true,
   imports: [MotionOneDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div motionone #outer="motionone" [transition]="{ staggerChildren: 0.2 }">
       <div motionone #middle="motionone">
@@ -54,6 +56,7 @@ class NestedHost {
 @Component({
   standalone: true,
   imports: [MotionOneDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div motionone id="keep" class="a" [initial]="{ x: 100, rotate: 45, opacity: 0.5 }"
          [animate]="{ x: 0, rotate: 0, opacity: 1 }" [transition]="{ duration: 0.4 }"></div>
@@ -66,6 +69,7 @@ class TransformHost {
 @Component({
   standalone: true,
   imports: [MotionOneDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div motionone class="moving" [initial]="{ x: 0 }" [animate]="{ x: 100 }" [transition]="{ duration: 0.2 }">
       <span class="plain">plain child</span>
@@ -77,6 +81,7 @@ class PlainChildHost {}
 @Component({
   standalone: true,
   imports: [MotionIfDirective, MotionPresenceDirective, MotionOneDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div *motionIf="showIf()">
       <div motionone class="if-content" [initial]="{ opacity: 0 }" [animate]="{ opacity: 1 }"

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { BlockExampleComponent } from '../../components/blocks/block-example/block-example.component';
 import { MotionOneDirective } from 'ngx-motion';
@@ -6,6 +6,7 @@ import { MotionOneDirective } from 'ngx-motion';
 @Component({
   selector: 'app-text-animation-example',
   imports: [BlockExampleComponent, MotionOneDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './text-animation-example.component.html'
 })
 export class TextAnimationExampleComponent {

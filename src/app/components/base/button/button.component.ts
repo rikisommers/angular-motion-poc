@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, ElementRef, HostListener, OnChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ElementRef, HostListener, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 
 
 export type ButtonType =
@@ -21,6 +21,7 @@ export type SpinnerType = 'default' | 'secondary' | 'error';
   imports: [],
   standalone: true,
   templateUrl: './button.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './button.component.scss'
 })
 export class ButtonComponent implements OnChanges {

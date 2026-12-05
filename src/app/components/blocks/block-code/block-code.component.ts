@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, ElementRef, AfterViewInit, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, ViewChild, ElementRef, AfterViewInit, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 
 import * as shiki from 'shiki';
 import type { Highlighter } from 'shiki';
@@ -10,6 +10,7 @@ import { ToastService } from '../../../services/toast.service';
   imports: [ButtonComponent],
   standalone: true,
   templateUrl: './block-code.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './block-code.component.scss'
 })
 export class BlockCodeComponent implements AfterViewInit, OnChanges {

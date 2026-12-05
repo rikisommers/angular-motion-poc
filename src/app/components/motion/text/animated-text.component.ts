@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { themes } from '../../../utils/theme';
 import { TextAnimLineUpComponent } from './text-anim-line-up/text-line-up.component';
@@ -33,6 +33,7 @@ import { textAnimationThemes } from '../../../utils/theme';
     TextAnimLineUpComponent,
     TextAnimNavigatorsComponent
 ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
   <!-- <h1>HL: {{highlight}}</h1> -->
   @if (content) {

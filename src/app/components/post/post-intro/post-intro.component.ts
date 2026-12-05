@@ -1,5 +1,5 @@
 // src/app/components/post/post-intro/post-intro.component.ts
-import { Component, Input, OnInit} from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { AnimatedTextComponent } from '../../motion/text/animated-text.component';
 import { ThemeService } from '../../../services/theme.service';
@@ -8,6 +8,7 @@ import { TextAnimLineUpComponent } from '../../motion/text/text-anim-line-up/tex
   selector: 'app-post-intro',
   standalone: true,
   imports: [AnimatedTextComponent, TextAnimLineUpComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
 
 <div class="flex flex-col justify-center items-center max-w-containerWidth">

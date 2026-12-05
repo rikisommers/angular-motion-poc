@@ -1,4 +1,4 @@
-import { Component, ViewChild, ViewChildren, QueryList, OnInit } from '@angular/core';
+import { Component, ViewChild, ViewChildren, QueryList, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { RouterOutlet, RouterLink, RouterLinkActive, Router, ActivatedRoute, NavigationEnd } from '@angular/router';
 import { BlockExampleComponent } from '../../components/blocks/block-example/block-example.component';
@@ -16,6 +16,7 @@ interface Breadcrumb {
   selector: 'app-examples',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, BlockExampleComponent, MotionOneDirective, PageNavComponent, TileComponent],
   templateUrl: './examples.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './examples.component.scss'
 })
 export class ExamplesComponent implements OnInit {
