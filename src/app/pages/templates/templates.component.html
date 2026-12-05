@@ -42,13 +42,13 @@
                 </div>
                 <p>{{ t.description }}</p>
                 <ul class="uses">
-                  @for (s of sectionTitles(t.sections); track s) { <li>{{ s }}</li> }
+                  @for (s of t.pages ?? sectionTitles(t.sections); track s) { <li>{{ s }}</li> }
                 </ul>
                 <a class="btn" [routerLink]="t.route">View template</a>
               </div>
             </article>
           }
-          <p class="soon">More templates are on the way: an agency site with route transitions, a scroll-driven product story, and a docs site.</p>
+          <p class="soon">More templates are on the way: a scroll-driven product story, a gallery/shop and a docs site.</p>
         </section>
       }
 

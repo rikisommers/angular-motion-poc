@@ -25,6 +25,8 @@ export type Tier = 'free' | 'pro';
 
 export interface ProTemplate {
   id: string; tier: Tier; title: string; description: string; route: string; sections: string[];
+  /** For multi-page templates: the pages it ships. */
+  pages?: string[];
 }
 
 export interface ProBlock {
@@ -41,6 +43,13 @@ export const TEMPLATES: ProTemplate[] = [
     description: 'SaaS landing page for a fictional status-page product: hero, logos, bento features, pricing, testimonials, FAQ and footer.',
     route: '/templates/launch',
     sections: ['navbar-launch', 'hero-reveal', 'logo-wall', 'bento', 'pricing-tiers', 'testimonial-marquee', 'faq', 'cta-panel', 'footer-columns'],
+  },
+  {
+    id: 'studio', tier: 'pro', title: 'Studio',
+    description: 'Multi-page agency site on a light theme: curtain route transitions, a project index with hover preview, case studies, about and an animated contact brief.',
+    route: '/templates/studio',
+    sections: [],
+    pages: ['Work index', 'Case study ×4', 'Studio', 'Contact'],
   },
 ];
 

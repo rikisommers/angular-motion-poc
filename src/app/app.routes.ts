@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { animateLeave } from './examples/routing/route-guard';
+import { studioCurtain } from './pro/templates/studio/studio-transition';
 export const routes: Routes = [
   {
     path: '',
@@ -35,6 +36,18 @@ export const routes: Routes = [
     title: 'Launch: SaaS landing template',
     data: { bare: true, description: 'Launch, an animated SaaS landing page template for Angular built with ngx-motion: masked hero reveal, bento features, pricing switch, testimonial marquee and FAQ.' },
     loadComponent: () => import('./pro/templates/launch/launch-template.component').then(m => m.LaunchTemplateComponent)
+  },
+  {
+    path: 'templates/studio',
+    title: 'Studio: agency template',
+    data: { bare: true, description: 'Studio, a multi-page agency and portfolio template for Angular built with ngx-motion: curtain route transitions, project index with hover preview, case studies and an animated contact form.' },
+    loadComponent: () => import('./pro/templates/studio/studio-shell.component').then(m => m.StudioShellComponent),
+    children: [
+      { path: '', canDeactivate: [studioCurtain], loadComponent: () => import('./pro/templates/studio/studio-home.component').then(m => m.StudioHomeComponent) },
+      { path: 'work/:slug', canDeactivate: [studioCurtain], loadComponent: () => import('./pro/templates/studio/studio-project.component').then(m => m.StudioProjectComponent) },
+      { path: 'about', canDeactivate: [studioCurtain], loadComponent: () => import('./pro/templates/studio/studio-about.component').then(m => m.StudioAboutComponent) },
+      { path: 'contact', canDeactivate: [studioCurtain], loadComponent: () => import('./pro/templates/studio/studio-contact.component').then(m => m.StudioContactComponent) },
+    ]
   },
   {
     path: 'examples',
