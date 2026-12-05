@@ -9,7 +9,7 @@ export const MOTION_DEFAULTS = {
   DELAY_CHILDREN: 0,
   EASING: 'ease',
   OFFSET: '0px',
-  STAGGER_CHILDREN: 1,
+  STAGGER_CHILDREN: 0, // Framer Motion default: children animate together unless staggerChildren is set
   STAGGER_DIRECTION: 1,
   REPEAT: false,
   INVIEW_THRESHOLD: 0.1,

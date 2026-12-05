@@ -64,12 +64,27 @@ export class MotionPresenceDirective {
     });
   }
 
+  /** True while exit animations run. Bumped exitId cancels an exit in progress. */
+  private exiting = false;
+  private exitId = 0;
+
   @Input() set motionPresence(condition: boolean) {
-    if (condition && !this.hasView) {
-      this.enter();
-    } else if (!condition && this.hasView) {
+    if (condition) {
+      if (this.exiting) {
+        this.cancelExit();
+      } else if (!this.hasView) {
+        this.enter();
+      }
+    } else if (this.hasView && !this.exiting) {
       this.exit();
     }
+  }
+
+  private playEnter() {
+    if (this.motionPresenceOnEnter) {
+      this.motionPresenceOnEnter();
+    }
+    this.findMotionDirectives(this.currentView).forEach(directive => directive.runInitAnimation?.());
   }
 
   private enter() {
@@ -78,44 +93,48 @@ export class MotionPresenceDirective {
     this.cdr.detectChanges();
 
     // Wait for view to be rendered
-    setTimeout(() => {
-      if (this.motionPresenceOnEnter) {
-        this.motionPresenceOnEnter();
-      }
-      
-      // Find and trigger motion directive if present
-      const motionElements = this.findMotionDirectives(this.currentView);
-      motionElements.forEach(directive => {
-        if (directive.runInitAnimation) {
-          directive.runInitAnimation();
-        }
-      });
+    const view = this.currentView;
+    this.exitTimeout = setTimeout(() => {
+      this.exitTimeout = null;
+      if (this.currentView === view && !this.exiting) this.playEnter();
     }, 0);
+  }
+
+  /**
+   * Shown again during the exit animation: keep the view and animate back in.
+   * Previously the in-flight exit still cleared the view afterwards, so the
+   * content disappeared while the condition was true.
+   */
+  private cancelExit() {
+    this.exitId++;
+    this.exiting = false;
+    this.playEnter();
   }
 
   private async exit() {
     if (!this.hasView || !this.currentView) return;
 
-    // Find motion directives for exit animation
-    const motionElements = this.findMotionDirectives(this.currentView);
-    
-    if (motionElements.length > 0) {
-      // Wait for exit animations
-      const exitPromises = motionElements
-        .filter(directive => directive.exit && Object.keys(directive.exit).length > 0)
-        .map(directive => directive.runExitAnimation());
-      
-      if (exitPromises.length > 0) {
-        await Promise.all(exitPromises);
-      }
+    const exitId = ++this.exitId;
+    this.exiting = true;
+
+    const exitPromises = this.findMotionDirectives(this.currentView)
+      .filter(directive => directive.exit && Object.keys(directive.exit).length > 0)
+      .map(directive => directive.runExitAnimation());
+
+    if (exitPromises.length > 0) {
+      await Promise.all(exitPromises);
     }
 
-    if (this.motionPresenceOnExit) {
+    if (this.motionPresenceOnExit && exitId === this.exitId) {
       await this.motionPresenceOnExit();
     }
 
+    // Shown again (or exit restarted) while we were waiting
+    if (exitId !== this.exitId || !this.exiting) return;
+
     this.viewContainer.clear();
     this.hasView = false;
+    this.exiting = false;
     this.currentView = null;
   }
 

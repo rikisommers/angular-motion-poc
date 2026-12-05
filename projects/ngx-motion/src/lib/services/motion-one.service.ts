@@ -2,12 +2,14 @@ import {
     Injectable,
     Inject,
     signal,
-    PLATFORM_ID
+    PLATFORM_ID,
+    NgZone,
+    OnDestroy,
+    WritableSignal
   } from '@angular/core';
   import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-  import { fromEvent, Subscription, Subject, Observable, timer } from 'rxjs';
-  import { throttleTime, debounceTime, take, map } from 'rxjs/operators';
-  import { Router } from '@angular/router';
+  import { Subject, Observable, timer } from 'rxjs';
+  import { take, map } from 'rxjs/operators';
   
   // Define the interface for motion elements
   export interface MotionElement {
@@ -22,10 +24,19 @@ import {
   @Injectable({
     providedIn: 'root',
   })
-  export class MotionOneService {
-    private scrollSubscription: Subscription;
+  export class MotionOneService implements OnDestroy {
     private motionElements: MotionElement[] = [];
-    scrollYProgress = signal(0);
+    private readonly _scrollYProgress = signal(0);
+    private removeScrollListener: (() => void) | null = null;
+
+    /**
+     * Page scroll progress (0-100). The scroll listener is only attached the
+     * first time this is read, so apps that never use it pay nothing.
+     */
+    get scrollYProgress(): WritableSignal<number> {
+      this.ensureScrollListener();
+      return this._scrollYProgress;
+    }
     totalExitDuration: number = 0;
     
     // Subject that emits when all exit animations for a route are complete
@@ -41,18 +52,14 @@ import {
     private activeEnterAnimations: Map<string, number> = new Map();
   
     constructor(
-      private router: Router,
       @Inject(DOCUMENT) private document: Document,
-      @Inject(PLATFORM_ID) private platformId: Object
-    ) {
-      this.setupScrollListener();
-      this.scrollSubscription = new Subscription();
-    }
+      @Inject(PLATFORM_ID) private platformId: Object,
+      private ngZone: NgZone
+    ) {}
   
     ngOnDestroy() {
-      if (this.scrollSubscription) {
-        this.scrollSubscription.unsubscribe();
-      }
+      this.removeScrollListener?.();
+      this.removeScrollListener = null;
       this.exitAnimationsComplete.complete();
       this.enterAnimationsComplete.complete();
     }
@@ -76,18 +83,32 @@ import {
       // }, 0);
     }
   
-    private setupScrollListener() {
-      if (!isPlatformBrowser(this.platformId)) return;
-      
-      this.scrollSubscription = fromEvent(window, 'scroll')
-        .pipe(
-          throttleTime(16), // Limit to about 60fps
-          debounceTime(1), // Wait for scroll to settle
-        )
-        .subscribe(() => {
+    /**
+     * Passive scroll listener outside the Angular zone, throttled to one update per
+     * animation frame. The signal only changes when the rounded percentage changes,
+     * so templates reading it re-render at most once per percent.
+     */
+    private ensureScrollListener() {
+      if (this.removeScrollListener || !isPlatformBrowser(this.platformId)) return;
+
+      let frame = 0;
+      const onScroll = () => {
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
           this.updateScrollProgress();
         });
-      this.updateScrollProgress();
+      };
+      this.ngZone.runOutsideAngular(() =>
+        window.addEventListener('scroll', onScroll, { passive: true })
+      );
+      this.removeScrollListener = () => {
+        window.removeEventListener('scroll', onScroll);
+        if (frame) cancelAnimationFrame(frame);
+      };
+      // Initial value on the next frame, not synchronously: the first read may
+      // happen inside a computed(), where writing a signal would throw.
+      onScroll();
     }
   
     private updateScrollProgress() {
@@ -98,7 +119,7 @@ import {
       const scrollHeight = doc.scrollHeight - doc.clientHeight;
       const progress =
         scrollHeight > 0 ? Math.round((scrollTop / scrollHeight) * 100) : 0;
-      this.scrollYProgress.set(progress);
+      this._scrollYProgress.set(progress);
     }
   
     registerMotionElement(element: MotionElement) {
@@ -144,7 +165,6 @@ import {
       if (!isPlatformBrowser(this.platformId)) return;
       
       this.motionElements.forEach((motion) => {
-        console.log(motion)
         motion.runExitAnimation();
       });
     }
@@ -282,7 +302,6 @@ import {
      * @param route The route to mark as complete
      */
     private completeExitAnimationsForRoute(route: string): void {
-      console.log(`[MotionOneService] Exit animations complete for route ${route}`);
       this.activeExitAnimations.delete(route);
       this.exitAnimationsComplete.next(route);
     }
@@ -292,7 +311,6 @@ import {
      * @param route The route to mark as complete
      */
     private completeEnterAnimationsForRoute(route: string): void {
-      console.log(`[MotionOneService] Enter animations complete for route ${route}`);
       this.activeEnterAnimations.delete(route);
       this.enterAnimationsComplete.next(route);
     }
@@ -396,7 +414,6 @@ import {
       });
       
       const maxDuration = durations.length > 0 ? Math.max(...durations) : 0;
-      console.log(`[MotionOneService] Longest enter duration for route ${route}: ${maxDuration}s`);
       return maxDuration;
     }
   
@@ -417,7 +434,6 @@ import {
       });
       
       const maxDuration = durations.length > 0 ? Math.max(...durations) : 0;
-      console.log(`[MotionOneService] Longest enter duration: ${maxDuration}s`);
       return maxDuration;
     }
   }

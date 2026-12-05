@@ -33,12 +33,24 @@ export class MotionIfDirective implements OnDestroy {
     private cdr: ChangeDetectorRef
   ) {}
 
+  /** True while exit animations run and the view is waiting to be removed. */
+  private exiting = false;
+
   @Input() set motionIf(condition: boolean) {
-    if (condition && !this.hasView) {
-      this.enter();
-    } else if (!condition && this.hasView) {
+    if (condition) {
+      if (this.exiting) {
+        this.cancelExit();
+      } else if (!this.hasView) {
+        this.enter();
+      }
+    } else if (this.hasView && !this.exiting) {
       this.exit();
     }
+  }
+
+  private playEnter() {
+    this.motionDirectives = this.findMotionDirectives(this.currentView);
+    this.motionDirectives.forEach(directive => directive.runInitAnimation?.());
   }
 
   private enter() {
@@ -46,47 +58,52 @@ export class MotionIfDirective implements OnDestroy {
     this.currentView = this.viewContainer.createEmbeddedView(this.templateRef);
     this.hasView = true;
     this.cdr.detectChanges();
-    
-    // Find all motion directives in the created view
+
+    // Find all motion directives in the created view once it has rendered
+    const view = this.currentView;
     setTimeout(() => {
-      this.motionDirectives = this.findMotionDirectives(this.currentView);
-      
-      // Trigger enter animations
-      this.motionDirectives.forEach(directive => {
-        if (directive.runInitAnimation) {
-          directive.runInitAnimation();
-        }
-      });
+      if (this.currentView === view && !this.exiting) this.playEnter();
     }, 0);
+  }
+
+  /**
+   * Shown again while the exit animation was still running: keep the existing
+   * view (previously the pending timeout removed it anyway, so the content
+   * vanished while the condition was true) and animate back in.
+   */
+  private cancelExit() {
+    if (this.exitTimeout) {
+      clearTimeout(this.exitTimeout);
+      this.exitTimeout = null;
+    }
+    this.exiting = false;
+    this.playEnter();
   }
 
   private exit() {
     if (!this.hasView || !this.currentView) return;
 
-    // Find all motion directives that have exit animations
+    // Look the directives up now: exit can happen before enter's lookup ran
+    this.motionDirectives = this.findMotionDirectives(this.currentView);
     const directivesWithExit = this.motionDirectives.filter(
       directive => directive.exit && Object.keys(directive.exit).length > 0
     );
-    
+
     if (directivesWithExit.length > 0) {
-      // Run all exit animations
-      const exitPromises = directivesWithExit.map(directive => 
-        directive.runExitAnimation()
-      );
-      
-      // Get the longest duration
+      this.exiting = true;
+      directivesWithExit.forEach(directive => directive.runExitAnimation());
+
+      // Remove the view after the longest exit animation
       const maxDuration = Math.max(
         ...directivesWithExit.map(d => d.getDuration()),
         300
       );
-      
-      // Clear any existing timeout
+
       if (this.exitTimeout) {
         clearTimeout(this.exitTimeout);
       }
-      
-      // Remove the view after all animations complete
       this.exitTimeout = setTimeout(() => {
+        this.exitTimeout = null;
         this.clearView();
       }, maxDuration);
     } else {
@@ -99,6 +116,7 @@ export class MotionIfDirective implements OnDestroy {
     if (this.hasView) {
       this.viewContainer.clear();
       this.hasView = false;
+      this.exiting = false;
       this.currentView = null;
       this.motionDirectives = [];
     }

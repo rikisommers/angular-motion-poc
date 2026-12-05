@@ -40,7 +40,10 @@ export class MotionAnimationOptionsService {
       ? config.staggerDelay
       : (transitionObj.delay ?? config.delay);
 
-    const easeInput = transitionObj.ease ?? config.easing;
+    // Framer-style `{ type: 'spring', stiffness, damping }` on the transition itself
+    const easeInput = transitionObj.type === 'spring'
+      ? { type: 'spring' as const, stiffness: transitionObj.stiffness, damping: transitionObj.damping }
+      : (transitionObj.ease ?? config.easing);
 
     // Detect if target contains keyframe arrays (avoid native spring in that case)
     let targetHasKeyframeArrays = false;
@@ -99,7 +102,7 @@ export class MotionAnimationOptionsService {
   getStaggerValue(
     animateState?: VariantWithTransition,
     transition?: TransitionOptions | Record<string, TransitionOptions>,
-    defaultStaggerChildren: number = 1
+    defaultStaggerChildren: number = 0
   ): number {
     const stateTransition = animateState?.transition as TransitionOptions;
     const globalTransition = transition as TransitionOptions;

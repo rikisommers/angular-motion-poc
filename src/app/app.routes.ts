@@ -1,13 +1,5 @@
 import { Routes } from '@angular/router';
-import { WorkComponent } from './pages/work/work.component';
-import { BlogComponent } from './pages/blog/blog.component';
 import { AppComponent } from './app.component';
-import { TimelineComponent } from './pages/timeline/timeline.component';
-import { PunchComponent } from './pages/punch/punch.component';
-import { TutorialsComponent } from './pages/tutorials/tutorials.component';
-import { ExamplesComponent } from './pages/examples/examples.component';
-import { DocsComponent } from './pages/docs/docs.component';
-import { FeaturesComponent } from './pages/features/features.component';
 export const routes: Routes = [
   {
     path: '',
@@ -16,19 +8,19 @@ export const routes: Routes = [
   },
   {
     path: 'work',
-    component: WorkComponent
+    loadComponent: () => import('./pages/work/work.component').then(m => m.WorkComponent)
   },
   {
     path: 'docs',
-    component: DocsComponent
+    loadComponent: () => import('./pages/docs/docs.component').then(m => m.DocsComponent)
   },
   {
     path: 'features',
-    component: FeaturesComponent
+    loadComponent: () => import('./pages/features/features.component').then(m => m.FeaturesComponent)
   },
   {
     path: 'examples',
-    component: ExamplesComponent
+    loadComponent: () => import('./pages/examples/examples.component').then(m => m.ExamplesComponent)
   },
   {
     path: 'examples/basic',
@@ -76,15 +68,15 @@ export const routes: Routes = [
   },
   {
     path: 'tutorials',
-    component: TutorialsComponent
+    loadComponent: () => import('./pages/tutorials/tutorials.component').then(m => m.TutorialsComponent)
   },
   {
     path: 'work',
-    component: WorkComponent
+    loadComponent: () => import('./pages/work/work.component').then(m => m.WorkComponent)
   },
     {
       path: 'blog',
-      component: BlogComponent
+      loadComponent: () => import('./pages/blog/blog.component').then(m => m.BlogComponent)
     },
 
     {
@@ -93,11 +85,11 @@ export const routes: Routes = [
     },
     {
       path: 'timeline',
-      component: TimelineComponent
+      loadComponent: () => import('./pages/timeline/timeline.component').then(m => m.TimelineComponent)
     },
     {
       path: 'punch',
-      component: PunchComponent
+      loadComponent: () => import('./pages/punch/punch.component').then(m => m.PunchComponent)
     },
     // Wildcard route to catch all routes
   {
