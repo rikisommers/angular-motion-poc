@@ -132,7 +132,8 @@
     </header>
 
     <!-- Show tiles grid on landing page -->
-    <div motionone [transition]="{ staggerChildren: 0.035 }" class="grid grid-cols-1 gap-16 p-16 w-full md:grid-cols-2 lg:grid-cols-3 pt-24">
+    <!-- Tiles stagger themselves by position (see TileComponent) -->
+    <div class="grid grid-cols-1 gap-16 p-16 w-full md:grid-cols-2 lg:grid-cols-3 pt-24">
 
       <a routerLink="/examples/showcase" class="no-underline grid__item" aria-label="Showcase example: everything ngx-motion can do in one scene">
         <app-tile
