@@ -5,6 +5,16 @@ import type { Highlighter } from 'shiki';
 import {ButtonComponent} from '../../base/button/button.component';
 import { ToastService } from '../../../services/toast.service';
 
+/** One highlighter for the whole app: each one loads its own themes and grammars. */
+let sharedHighlighter: Promise<Highlighter> | null = null;
+function getHighlighter(): Promise<Highlighter> {
+  sharedHighlighter ??= shiki.createHighlighter({
+    themes: ['aurora-x'],
+    langs: ['typescript', 'javascript', 'html', 'css', 'tsx', 'jsx', 'json', 'bash', 'shell'],
+  });
+  return sharedHighlighter;
+}
+
 @Component({
   selector: 'block-code',
   imports: [ButtonComponent],
@@ -40,10 +50,7 @@ export class BlockCodeComponent implements AfterViewInit, OnChanges {
 
   private async initHighlighter(): Promise<void> {
     if (!this.highlighterPromise) {
-      this.highlighterPromise = shiki.createHighlighter({
-        themes: ['aurora-x'],
-        langs: ['typescript', 'javascript', 'html', 'css', 'tsx', 'jsx', 'json', 'bash', 'shell'],
-      }).then((hl: Highlighter) => {
+      this.highlighterPromise = getHighlighter().then((hl: Highlighter) => {
         this.highlighter = hl;
         return hl;
       });

@@ -72,7 +72,10 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
     this.setInlineStyles(initialStyles);
     element.offsetHeight;
 
-    this.schedule(() => {
+    // Only the latest restart plays: rapid calls used to queue overlapping plays
+    this.cancelScheduled(this.restartTimer);
+    this.restartTimer = this.schedule(() => {
+      this.restartTimer = undefined;
       element.style.transition = '';
       if (!this.isRunInViewEnabled) {
         // runInView elements are started by their in-view observer instead
@@ -80,6 +83,8 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
       }
     }, MOTION_DEFAULTS.RESET_TIMEOUT);
   }
+
+  private restartTimer: any;
 
   /**
    * Nearest ancestor motionone directive (through component boundaries).
@@ -175,6 +180,10 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   private animateSelf(targetStyles: Record<string, any>, options: any): any {
     let keyframes = targetStyles;
     if (this.pendingFrom) {
+      // Starting from a reset: the element was moved back without animating, so
+      // the velocity of whatever was interrupted no longer applies. Inheriting it
+      // made rapid restarts of a spring compound until it flew off-screen.
+      options = { ...options, velocity: 0 };
       keyframes = { ...targetStyles };
       for (const key of Object.keys(targetStyles)) {
         if (key in this.pendingFrom && !Array.isArray(targetStyles[key])) {

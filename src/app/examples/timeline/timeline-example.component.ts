@@ -11,8 +11,6 @@ import { TimelineStep } from 'ngx-motion';
   templateUrl: './timeline-example.component.html'
 })
 export class TimelineExampleComponent {
-  prevExample = { path: '/examples/easings', title: 'Easings' };
-  nextExample = { path: '/examples/whileinview', title: 'WhileInView' };
 
   timeline: TimelineStep[] = [
     {

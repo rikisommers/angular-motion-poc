@@ -12,8 +12,6 @@ import { MotionOneDirective } from 'ngx-motion';
 export class SpringExampleComponent {
   @ViewChildren(MotionOneDirective) boxes!: QueryList<MotionOneDirective>;
 
-  prevExample = { path: '/examples/delay', title: 'Delay' };
-  nextExample = { path: '/examples/presence', title: 'Exit Animations' };
 
   springs = [
     { label: 'Bouncy', stiffness: 300, damping: 8 },
@@ -28,8 +26,8 @@ export class SpringExampleComponent {
   codeExample = `<div
   motionone
   #box="motionone"
-  [initial]="{ x: -120, opacity: 0 }"
-  [animate]="{ x: 0, opacity: 1 }"
+  [initial]="{ x: 0, opacity: 0 }"
+  [animate]="{ x: 278, opacity: 1 }"
   [transition]="{ type: 'spring', stiffness: 300, damping: 8 }"
 ></div>
 

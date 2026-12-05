@@ -1,12 +1,14 @@
 .c-navbar{
   position: fixed;
-  top:1rem;
+  top:calc(1rem + 8px);
   margin: 0 auto;
   left:50%;
   transform: translateX(-50%);
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
   background-color: color-mix(in srgb, var(--surface2), transparent 80%);
   max-width:var(--containerWidth);
   min-width:800px;
@@ -49,6 +51,7 @@
 }
 
 .c-navbar__menu{
+  position: relative;
   display: flex;
   flex-direction: row;
   gap:4px;
@@ -83,3 +86,21 @@
   }
 }
 
+
+/* Soft pill that glides to the active link (animated with ngx-motion) */
+.c-navbar__pill{
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 32px;
+  margin-top: -16px;
+  border-radius: var(--button-border-radius, 8px);
+  background: color-mix(in srgb, var(--textHighlight, #fff) 8%, transparent);
+  pointer-events: none;
+}
+
+/* Links paint above the pill */
+.c-navbar__menuitem{
+  position: relative;
+  z-index: 1;
+}

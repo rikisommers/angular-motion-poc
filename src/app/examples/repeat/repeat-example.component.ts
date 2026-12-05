@@ -10,8 +10,6 @@ import { MotionOneDirective } from 'ngx-motion';
   templateUrl: './repeat-example.component.html'
 })
 export class RepeatExampleComponent {
-  prevExample = { path: '/examples/stagger', title: 'Stagger Children' };
-  nextExample = { path: '/examples/focus-tap', title: 'Focus & Tap' };
 
   Infinity = Infinity;
 

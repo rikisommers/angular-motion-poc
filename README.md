@@ -1,40 +1,63 @@
-# Angular Motion Demo & Library
+# ngx-motion: Framer Motion-style animations for Angular
 
-This project demonstrates **@hilux/ngx-motion**, a powerful Angular directive library for Motion One animations with a Framer Motion-like API.
+[![npm](https://img.shields.io/npm/v/@hilux/ngx-motion.svg)](https://www.npmjs.com/package/@hilux/ngx-motion)
+[![license](https://img.shields.io/npm/l/@hilux/ngx-motion.svg)](LICENSE)
+![Angular 22+](https://img.shields.io/badge/Angular-22%2B-dd0031)
 
-## [ Demo →](https://rikisommers.github.io/angular-motion-poc)
+**@hilux/ngx-motion** is an Angular animation library that brings a Framer Motion-style declarative API to Angular templates. Add `motionone` to any element and describe its `initial`, `animate` and `exit` states. You also get spring physics, hover/tap/focus gestures, staggered children, scroll-triggered (in-view) animation and exit animations. It's built on [Motion](https://motion.dev) (motion.dev), so animations run on the Web Animations API where possible.
 
+**[Live demo and examples →](https://rikisommers.github.io/angular-motion-poc/examples)** · **[Docs →](https://rikisommers.github.io/angular-motion-poc/docs)** · **[npm →](https://www.npmjs.com/package/@hilux/ngx-motion)**
 
-## Features
-
-### Motion One Integration
-- Built on top of the performant Motion One animation library
-- Familiar Framer Motion API for React developers transitioning to Angular
-- Full TypeScript support with type safety
-- Server-Side Rendering (SSR) compatible with Angular Universal
-
-### Animation Capabilities
-- **Basic Animations**: `initial`, `animate`, and `exit` states
-- **Gesture Animations**: `whileHover`, `whileTap`, `whileFocus`
-- **Stagger Animations**: Built-in support for staggered children animations
-- **Timeline Support**: Create complex sequential animations with precise timing
-- **Conditional Rendering**: `motionIf` directive for animated presence
-- **Variants**: Named animation states for clean, reusable animations
-- **Spring Physics**: Native spring animations with customizable stiffness and damping
-
-### Advanced Features
-- **Transform Shortcuts**: Use `x`, `y`, `scale`, `rotate` instead of transform strings
-- **Color Animation**: Smooth color transitions with automatic color format handling
-- **Keyframe Arrays**: Support for complex keyframe-based animations
-- **Per-Property Transitions**: Different timing for each animated property
-- **Responsive Design**: Animation that work across all screen sizes
-- **Performance Optimized**: Leverages Motion One's efficient animation engine
-
-## Library Installation
+## Quick start
 
 ```bash
 npm install @hilux/ngx-motion motion
 ```
+
+```typescript
+import { Component } from '@angular/core';
+import { MotionOneDirective } from '@hilux/ngx-motion';
+
+@Component({
+  selector: 'app-card',
+  imports: [MotionOneDirective],
+  template: `
+    <div motionone
+      [initial]="{ opacity: 0, y: 40 }"
+      [animate]="{ opacity: 1, y: 0 }"
+      [whileHover]="{ scale: 1.05 }"
+      [transition]="{ type: 'spring', stiffness: 300, damping: 20 }">
+      Hello
+    </div>
+  `
+})
+export class CardComponent {}
+```
+
+## Requirements
+
+| Package | Version |
+|---------|---------|
+| Angular (`@angular/core`, `@angular/common`) | 22+ (for Angular 19, use `@hilux/ngx-motion@1`) |
+| `motion` | 12, 13 or 14 |
+| Node.js | 22.22+ or 24.15+ |
+
+## Features
+
+- **Declarative states:** `initial`, `animate` and `exit`, written as plain objects in the template.
+- **Spring physics:** `transition: { type: 'spring', stiffness, damping }`.
+- **Gestures:** `whileHover`, `whileTap` and `whileFocus` animate in and spring back out.
+- **Stagger orchestration:** `staggerChildren`, `delayChildren` and `staggerDirection`. Nested parents orchestrate their own children.
+- **Scroll / in-view:** `runInView="once"` or `"always"`, and `whileInView`.
+- **Exit animations:** `*motionIf` and `*motionPresence` keep elements in the DOM until their exit animation finishes. If shown again mid-exit, they animate back in.
+- **Variants:** named, reusable animation states.
+- **Timelines:** sequence several steps on one element.
+- **Transform shortcuts:** `x`, `y`, `scale`, `rotate` and `skew`, instead of transform strings.
+- **Repeat:** `repeat: Infinity` with `loop`, `reverse` or `mirror`.
+- **Per-property transitions:** different timing for each property.
+- **Performance:** animations, timers and listeners run outside Angular's change detection, and gesture listeners are only attached when used.
+- **SSR-safe:** animation code only runs in the browser.
+- **Typed:** full TypeScript types for states, transitions and variants.
 
 ## Basic Usage
 
@@ -240,15 +263,17 @@ The directives work seamlessly with Angular's new control flow syntax:
 </div>
 ```
 
-### Comparison with Framer Motion
+### Coming from Framer Motion (React)
 
 | Framer Motion (React) | ngx-motion (Angular) |
 |----------------------|---------------------|
-| `<AnimatePresence>` | `*motionIf` or `*motionPresence` |
-| `initial` prop | `[initial]` input |
-| `animate` prop | `[animate]` input |
-| `exit` prop | `[exit]` input |
 | `<motion.div>` | `<div motionone>` |
+| `initial` / `animate` / `exit` props | `[initial]` / `[animate]` / `[exit]` inputs |
+| `whileHover` / `whileTap` / `whileFocus` | `[whileHover]` / `[whileTap]` / `[whileFocus]` |
+| `whileInView`, `viewport={{ once: true }}` | `[whileInView]`, `runInView="once"` |
+| `variants` + `staggerChildren` | `[variants]` + `[transition]="{ staggerChildren }"` |
+| `transition={{ type: 'spring' }}` | `[transition]="{ type: 'spring' }"` |
+| `<AnimatePresence>` | `*motionIf` or `*motionPresence` |
 
 ## Upgrading from 1.x
 
@@ -305,7 +330,17 @@ npm run publish:lib
 | `whileHover` | `VariantWithTransition` | Animation while hovering |
 | `whileTap` | `VariantWithTransition` | Animation while pressing |
 | `whileFocus` | `VariantWithTransition` | Animation while focused |
+| `whileInView` | `VariantWithTransition` | Animation while the element is in the viewport |
+| `runInView` | `'once' \| 'always' \| 'never'` | Play `animate` when scrolled into view: once, or reset and replay every time |
+| `staggerChildren` | `number` | Seconds between direct `motionone` children (default `0`) |
+| `delayChildren` | `number` | Seconds before the first child starts |
 | `timeline` | `TimelineStep[]` | Sequential animation timeline |
+
+### Outputs
+
+| Output | Description |
+|--------|-------------|
+| `animationComplete` | Emits when an animation finishes |
 
 ### Transition Options
 
@@ -314,6 +349,9 @@ interface TransitionOptions {
   duration?: number;
   delay?: number;
   ease?: string | number[] | { type: 'spring'; stiffness?: number; damping?: number };
+  type?: 'spring' | 'tween';
+  stiffness?: number;
+  damping?: number;
   repeat?: number | boolean;
   repeatType?: 'loop' | 'mirror' | 'reverse' | 'forwards' | 'pingPong';
   repeatDelay?: number;
@@ -332,18 +370,46 @@ interface TransitionOptions {
 - `[0.4, 0, 0.2, 1]` - Custom cubic bezier
 - `{ type: 'spring', stiffness: 400, damping: 17 }` - Spring physics
 
+## FAQ
+
+### Is this Framer Motion for Angular?
+It's the closest equivalent. Framer Motion (now Motion for React) is React-only. ngx-motion offers the same model in Angular templates: `initial`/`animate`/`exit` states, gesture states, variants, stagger, springs and presence. It uses the same Motion engine underneath.
+
+### Which Angular versions are supported?
+2.x supports Angular 22 and later. 1.x supports Angular 19.
+
+### How is it different from Angular's built-in animations?
+Angular's `animate.enter` / `animate.leave` (and the older `@angular/animations`) are built around CSS classes and state-transition triggers. ngx-motion adds things those don't cover:
+- physics springs
+- hover, tap and focus gestures
+- staggered children
+- scroll-triggered animation
+- interruptible animations that start from the element's current value
+
+### Does it work with server-side rendering?
+Yes. Animation code only runs in the browser, so server rendering outputs the elements without errors.
+
+### Does it trigger change detection on every frame?
+No. Animations, timers and gesture listeners run outside Angular's zone.
+
+### How do I animate a list as items are added and removed?
+Put `motionone` on each `@for` item for enter animations. Wrap items in `*motionPresence` (or `*motionIf`) to animate them out before they are removed. See the [Dynamic List example](https://rikisommers.github.io/angular-motion-poc/examples/dynamic-list).
+
+### How do I animate on scroll?
+Add `runInView="once"` to play `animate` the first time the element scrolls into view. Use `runInView="always"` to reset it when it leaves and replay it when it returns. See the [Run In View example](https://rikisommers.github.io/angular-motion-poc/examples/in-view).
+
 ## Project Structure
 
 ```
-ng-motion-demo/
-├── projects/ngx-motion/          # Library source code
-│   ├── src/lib/directives/       # Motion directives
+angular-motion-poc/
+├── projects/ngx-motion/          # Library source (published as @hilux/ngx-motion)
+│   ├── src/lib/directives/       # motionone, *motionIf, *motionPresence
 │   ├── src/lib/services/         # Animation services
 │   └── src/public-api.ts         # Library exports
-├── src/app/                      # Demo application
-│   ├── components/               # Demo components
-│   ├── pages/                    # Demo pages
-│   └── directives/               # Original directive sources
+├── src/app/                      # Demo and docs site
+│   ├── examples/                 # One component per example
+│   ├── pages/                    # Docs and examples pages
+│   └── components/               # Demo UI components
 └── dist/ngx-motion/              # Built library output
 ```
 
@@ -361,10 +427,8 @@ MIT License - see LICENSE file for details
 
 ## Links
 
-- [Motion One Documentation](https://motion.dev/)
-- [Angular Documentation](https://angular.dev/)
-- [Framer Motion API Reference](https://www.framer.com/motion/)
-
----
-
-Built with Angular and Motion One
+- [Live demo and examples](https://rikisommers.github.io/angular-motion-poc/examples)
+- [Documentation](https://rikisommers.github.io/angular-motion-poc/docs)
+- [npm package](https://www.npmjs.com/package/@hilux/ngx-motion)
+- [Motion documentation](https://motion.dev/)
+- [Angular documentation](https://angular.dev/)

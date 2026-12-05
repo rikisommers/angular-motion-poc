@@ -98,6 +98,42 @@ class ToggleHost {
   showPresence = signal(true);
 }
 
+@Component({
+  standalone: true,
+  imports: [MotionIfDirective, MotionPresenceDirective, MotionOneDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <div *motionIf="true">
+      <ul motionone [transition]="{ staggerChildren: 0.3 }">
+        @for (i of [0, 1, 2]; track i) {
+          <li motionone class="if-child" [initial]="{ opacity: 0 }" [animate]="{ opacity: 1 }" [transition]="{ duration: 0.2 }"></li>
+        }
+      </ul>
+    </div>
+    <div *motionPresence="true">
+      <ul motionone [transition]="{ staggerChildren: 0.3 }">
+        @for (i of [0, 1, 2]; track i) {
+          <li motionone class="presence-child" [initial]="{ opacity: 0 }" [animate]="{ opacity: 1 }" [transition]="{ duration: 0.2 }"></li>
+        }
+      </ul>
+    </div>
+  `
+})
+class StaggerInsidePresenceHost {}
+
+@Component({
+  standalone: true,
+  imports: [MotionOneDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <div motionone class="spring" [initial]="{ x: -120, opacity: 0 }" [animate]="{ x: 0, opacity: 1 }"
+         [transition]="{ type: 'spring', stiffness: 300, damping: 8 }"></div>
+  `
+})
+class SpringHost {
+  @ViewChild(MotionOneDirective) dir!: MotionOneDirective;
+}
+
 describe('ngx-motion', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({});
@@ -196,6 +232,26 @@ describe('ngx-motion', () => {
     expect(child.getBoundingClientRect().left - parent.getBoundingClientRect().left).toBeLessThan(1);
   });
 
+  it('rapid restarts of a spring stay in range and settle', async () => {
+    const fixture = create(SpringHost);
+    const el = fixture.nativeElement.querySelector('.spring');
+    await sleep(300);
+    // Clicking replay quickly used to stack plays and carry the interrupted
+    // spring's velocity into each restart, sending x into the millions.
+    for (let i = 0; i < 5; i++) {
+      fixture.componentInstance.dir.restartAnimation();
+      await sleep(60);
+    }
+    let maxAbs = 0;
+    for (let t = 0; t < 15; t++) {
+      maxAbs = Math.max(maxAbs, Math.abs(translateX(el)));
+      await sleep(50);
+    }
+    expect(maxAbs).toBeLessThan(200);
+    await sleep(1500);
+    expect(Math.abs(translateX(el))).toBeLessThan(2);
+  });
+
   it('a reset mid-animation is not overwritten by the stopped animation', async () => {
     const fixture = create(TransformHost);
     const el = fixture.nativeElement.querySelector('.a');
@@ -207,6 +263,20 @@ describe('ngx-motion', () => {
   });
 
   describe('*motionIf / *motionPresence', () => {
+    for (const cls of ['if-child', 'presence-child']) {
+      it(`keeps the parent's stagger for content inside the structural directive (${cls})`, async () => {
+        const fixture = create(StaggerInsidePresenceHost);
+        // Children start at 0s, 0.3s, 0.6s and run 0.2s. Previously the directive
+        // replayed every descendant at once on enter, flattening the stagger.
+        await sleep(350);
+        const [first, , third] = Array.from(fixture.nativeElement.querySelectorAll('.' + cls)) as Element[];
+        expect(opacity(first)).toBeGreaterThan(0.9);
+        expect(opacity(third)).toBeLessThan(0.1);
+        await sleep(700);
+        expect(opacity(third)).toBeGreaterThan(0.9);
+      });
+    }
+
     it('motionIf keeps content when shown again during the exit animation', async () => {
       const fixture = create(ToggleHost);
       await sleep(50);

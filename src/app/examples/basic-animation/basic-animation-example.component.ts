@@ -10,8 +10,6 @@ import { MotionOneDirective } from 'ngx-motion';
   templateUrl: './basic-animation-example.component.html'
 })
 export class BasicAnimationExampleComponent {
-  prevExample = { path: '/examples/in-view', title: 'Run In View' };
-  nextExample = { path: '/examples/hover', title: 'Hover Effects' };
 
   codeExample = `<div
   motionone

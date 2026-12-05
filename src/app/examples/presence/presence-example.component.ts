@@ -10,8 +10,6 @@ import { MotionOneDirective, MotionIfDirective } from 'ngx-motion';
   templateUrl: './presence-example.component.html'
 })
 export class PresenceExampleComponent {
-  prevExample = { path: '/examples/spring', title: 'Springs' };
-  nextExample = { path: '/examples/dynamic-list', title: 'Dynamic List' };
 
   show = signal(true);
 

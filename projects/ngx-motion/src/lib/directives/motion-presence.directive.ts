@@ -80,24 +80,21 @@ export class MotionPresenceDirective {
     }
   }
 
-  private playEnter() {
-    if (this.motionPresenceOnEnter) {
-      this.motionPresenceOnEnter();
-    }
-    this.findMotionDirectives(this.currentView).forEach(directive => directive.runInitAnimation?.());
-  }
-
   private enter() {
+    // Each motionone in the new view starts its own enter animation, and parents
+    // orchestrate their children (stagger). Previously this also replayed every
+    // descendant at once on the next tick, which flattened any stagger.
     this.currentView = this.viewContainer.createEmbeddedView(this.templateRef);
     this.hasView = true;
     this.cdr.detectChanges();
 
-    // Wait for view to be rendered
-    const view = this.currentView;
-    this.exitTimeout = setTimeout(() => {
-      this.exitTimeout = null;
-      if (this.currentView === view && !this.exiting) this.playEnter();
-    }, 0);
+    if (this.motionPresenceOnEnter) {
+      const view = this.currentView;
+      this.exitTimeout = setTimeout(() => {
+        this.exitTimeout = null;
+        if (this.currentView === view && !this.exiting) this.motionPresenceOnEnter?.();
+      }, 0);
+    }
   }
 
   /**
@@ -108,7 +105,11 @@ export class MotionPresenceDirective {
   private cancelExit() {
     this.exitId++;
     this.exiting = false;
-    this.playEnter();
+    this.motionPresenceOnEnter?.();
+    // Only the elements that ran an exit animation need to come back
+    this.findMotionDirectives(this.currentView)
+      .filter(directive => directive.exit && Object.keys(directive.exit).length > 0)
+      .forEach(directive => directive.runInitAnimation());
   }
 
   private async exit() {

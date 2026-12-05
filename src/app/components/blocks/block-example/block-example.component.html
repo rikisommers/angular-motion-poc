@@ -29,7 +29,8 @@
 
 
     @if (layout === 'dialog' && codeString) {
-    <div class="flex absolute top-0 right-0 gap-2 p-16">
+    <!-- Above the example content (z-50) so full-frame examples never cover it -->
+    <div class="flex absolute top-0 right-0 z-50 gap-2 p-16">
 
       <app-button
         label="Source"
@@ -52,7 +53,8 @@
 
     @if (showBreadcrumbs) {
 
-        <div class="flex absolute right-0 bottom-0 gap-2 p-16">
+        <div class="flex absolute right-0 bottom-0 z-50 gap-2 items-center p-16">
+          <span class="hidden mr-8 text-xs text-gray-500 md:inline"><kbd class="px-4 rounded border border-gray-600">Esc</kbd> all examples</span>
           @if (prevExample) {
             <a [routerLink]="prevExample.path">
               <app-button
@@ -73,7 +75,7 @@
             </app-button>
             </a>
           }
-          <app-button type="secondaryText" size="sm" routerLink="/examples">
+          <app-button type="secondaryText" size="sm" routerLink="/examples" aria-label="All examples (Esc)" title="All examples (Esc)">
             <span icon-right class="material-icons">grid_view</span>
           </app-button>
         </div>

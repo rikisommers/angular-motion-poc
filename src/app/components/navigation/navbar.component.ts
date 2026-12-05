@@ -1,4 +1,7 @@
-import { Component, Input, OnInit, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, ElementRef, ViewChild, ChangeDetectionStrategy, DestroyRef, PLATFORM_ID, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { NavigationEnd, NavigationStart } from '@angular/router';
+import { MotionOneDirective } from 'ngx-motion';
 import { Router } from '@angular/router';
 import { ThemeService } from '../../services/theme.service';
 import { AudioService } from '../../services/audio.service';
@@ -21,12 +24,18 @@ interface Page {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    RouterModule]
+    RouterModule, MotionOneDirective]
 })
 export class NavbarComponent implements OnInit {
 
   @ViewChild('menuRef') menuRef!: ElementRef;
   @ViewChild('menuDragRef') menuDragRef!: ElementRef;
+  @ViewChild('menuList') menuList?: ElementRef<HTMLElement>;
+
+  /** Position of the pill behind the active link; null hides it. */
+  readonly pill = signal<{ x: number; width: number } | null>(null);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   pages: Page[] = [];
   activePage: string = '';
@@ -48,7 +57,38 @@ export class NavbarComponent implements OnInit {
 
   ngOnInit() {
     this.initializePages();
-    console.log(this.pages);
+    if (!this.isBrowser) return;
+    const sub = this.router.events.subscribe(e => {
+      // Start gliding on click, before the next page renders (a heavy page would
+      // otherwise block the first frames); settle on the active link afterwards.
+      if (e instanceof NavigationStart) this.measurePill(e.url);
+      if (e instanceof NavigationEnd) setTimeout(() => this.measurePill());
+    });
+    this.destroyRef.onDestroy(() => sub.unsubscribe());
+    setTimeout(() => this.measurePill());
+  }
+
+  /**
+   * Move the pill under the active link (or hide it when no link is active).
+   * With a url, target the link that url will activate.
+   */
+  private measurePill(url?: string) {
+    const list = this.menuList?.nativeElement;
+    const links = Array.from(list?.querySelectorAll<HTMLElement>('.c-navbar__menuitem') ?? []);
+    const path = url?.split(/[?#]/)[0];
+    const active = path
+      ? links.find(a => {
+          const href = this.router.parseUrl(a.getAttribute('routerLink') ?? '').toString();
+          return path === href || path.startsWith(href + '/');
+        })
+      : links.find(a => a.classList.contains('active'));
+    if (!list || !active) {
+      this.pill.set(null);
+      return;
+    }
+    const listBox = list.getBoundingClientRect();
+    const box = active.getBoundingClientRect();
+    this.pill.set({ x: Math.round(box.left - listBox.left), width: Math.round(box.width) });
   }
 
   private initializePages(): void {

@@ -1,5 +1,10 @@
 @if (route) {
-  <a [routerLink]="route" class="flex overflow-hidden relative flex-col w-full h-full no-underline bg-gray-900 rounded-xl rounded-2xl border border-gray-800 transition-colors cursor-pointer group hover:border-gray-700">
+  <a [routerLink]="route" class="flex overflow-hidden relative flex-col w-full h-full no-underline bg-gray-900 rounded-xl rounded-2xl border border-gray-800 transition-colors cursor-pointer group hover:border-gray-700" motionone
+    [initial]="{ opacity: 0, y: 8 }"
+    [animate]="{ opacity: 1, y: 0 }"
+    [whileHover]="{ y: -2 }"
+    [whileTap]="{ scale: 0.995 }"
+    [transition]="{ duration: 0.5, ease: 'easeOut' }">
     <div class="aspect-square">
       @if (tags) {
       <div class="flex absolute top-6 left-6 z-10 flex-wrap gap-2 p-8">
@@ -27,10 +32,15 @@
     </div>
   </a>
 } @else {
-  <div class="flex overflow-hidden relative flex-col w-full h-full no-underline bg-gray-900 rounded-xl rounded-2xl border border-gray-800 group">
+  <div class="flex overflow-hidden relative flex-col w-full h-full no-underline bg-gray-900 rounded-xl rounded-2xl border border-gray-800 transition-colors group hover:border-gray-700" motionone
+    [initial]="{ opacity: 0, y: 8 }"
+    [animate]="{ opacity: 1, y: 0 }"
+    [whileHover]="{ y: -2 }"
+    [whileTap]="{ scale: 0.995 }"
+    [transition]="{ duration: 0.5, ease: 'easeOut' }">
     <div class="aspect-square">
       @if (tags) {
-      <div class="flex absolute top-6 left-6 flex-wrap gap-2 p-8">
+      <div class="flex absolute top-6 left-6 z-10 flex-wrap gap-2 p-8">
           @for (tag of tags; track tag) {
           <span class="px-8 py-2 text-xs text-gray-400 bg-gray-800 rounded-lg">{{ tag }}</span>
           }

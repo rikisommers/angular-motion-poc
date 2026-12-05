@@ -10,8 +10,6 @@ import { MotionOneDirective } from 'ngx-motion';
   templateUrl: './text-animation-example.component.html'
 })
 export class TextAnimationExampleComponent {
-  prevExample = { path: '/examples/hover', title: 'Hover Effects' };
-  nextExample = { path: '/examples/variants', title: 'Variants' };
 
   staggerWords = ['Staggered', 'Text', 'Animation', 'Example'];
 

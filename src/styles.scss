@@ -345,3 +345,10 @@ body {
   }
 }
 
+
+/* Route transitions example animates its own pages: no page-wide crossfade */
+.vt-instant::view-transition-group(*),
+.vt-instant::view-transition-old(*),
+.vt-instant::view-transition-new(*) {
+  animation: none;
+}
