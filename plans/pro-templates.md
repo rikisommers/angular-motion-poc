@@ -224,6 +224,19 @@ Not done yet:
 - **Template:** a scroll-story template ("Reveal", a desk-lamp product page) was built, then dropped: too specific, and the lamp visual was weak. The sections stay; a better subject for a scroll-story template is still to be chosen.
 - **Template pager:** every template has the examples-style overlay pager (prev / next / all templates, Esc). No top nav.
 - **Bundle note:** Motion's scroll modules (about 8 kB) land in `main` once any lazy chunk uses `scroll()`. esbuild places them there because `main` already imports Motion's entry point. The initial total is about 515 kB against the 520 kB budget.
+### Canvas template (December 2026): built
+
+- `/templates/canvas`: Open Field, a fictional online exhibition of 30 generated works (seeded SVG, no image assets).
+- **`pro-infinite-grid` (reusable component):**
+  - An endless plane: items repeat in every direction.
+  - Pan with the wheel or trackpad on both axes, drag with inertia, or the arrow keys. Tiles take keyboard focus and pan into view.
+  - Only the visible window of tiles is rendered. Panning moves one transformed plane outside change detection, and tiles re-render only when the view crosses a cell boundary.
+  - Tile content comes from an `ng-template`.
+- **Detail view:**
+  - The chosen work flies from its tile into the detail layout (FLIP with ngx-motion springs).
+  - Prev/next with the buttons or the arrow keys; Esc or the backdrop closes.
+  - On close it flies back to the nearest tile showing the current work.
+  - Esc is captured, so it closes the detail view before the page pager sees it.
 
 ## 8. Decisions needed
 

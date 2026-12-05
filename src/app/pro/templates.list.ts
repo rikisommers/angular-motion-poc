@@ -29,4 +29,11 @@ export const TEMPLATES: ProTemplate[] = [
     sections: [],
     pages: ['Work index', 'Case study ×4', 'Studio', 'Contact'],
   },
+  {
+    id: 'canvas', tier: 'pro', title: 'Canvas',
+    description: 'Infinite gallery: an endless grid of works you pan in any direction (drag, wheel, trackpad, arrow keys). A work flies from its tile into a detail view and back.',
+    route: '/templates/canvas',
+    sections: [],
+    pages: ['Infinite grid', 'Detail view'],
+  },
 ];
