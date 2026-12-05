@@ -27,13 +27,13 @@ import { ProFooterColumnsComponent } from '../../sections/footer/footer-columns.
     :host { display: block; }
     .page { height: 100vh; overflow-y: auto; overflow-x: hidden; scroll-padding-top: 72px; }
     .back { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 10px;
-      border-radius: 999px; font-size: 13px; background: rgba(20, 20, 20, .85); border: 1px solid #262626; color: #d4d4d8;
+      border-radius: 999px; font-size: 13px; background: color-mix(in srgb, var(--pro-surface) 88%, transparent); border: 1px solid var(--pro-border); color: var(--pro-muted);
       backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); text-decoration: none; }
-    .back:hover { color: #fafafa; border-color: #3a3a3a; }
-    .back b { font-weight: 600; color: #fff312; }
+    .back:hover { color: var(--pro-fg); border-color: var(--pro-border-strong); }
+    .back b { font-weight: 600; color: var(--pro-accent-ink); }
   `],
   template: `
-    <div class="page" proPage>
+    <div class="page" proPage="dark" id="top">
       <pro-nav-launch />
       <main>
         <pro-hero-reveal />

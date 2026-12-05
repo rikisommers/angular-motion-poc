@@ -9,6 +9,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 import { MotionIfDirective, MotionOneDirective } from 'ngx-motion';
 import { ProPageDirective } from '../../shared/pro-page';
+import { ProArrowLinkComponent, ProThemeToggleComponent } from '../../ui';
 import { STUDIO_NAME } from './studio-data';
 import { StudioTransition } from './studio-transition';
 
@@ -25,47 +26,54 @@ const CURTAIN_EASE = [0.76, 0, 0.24, 1];
  */
 @Component({
   selector: 'pro-studio-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, MotionOneDirective, MotionIfDirective, ProPageDirective],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, MotionOneDirective, MotionIfDirective, ProPageDirective, ProThemeToggleComponent, ProArrowLinkComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [`
-    /* Light theme: the Pro tokens, overridden. On the host so the curtain (outside .studio) gets them too. */
     :host { display: block; }
-    :host, .studio {
+    /* Fieldwork's warm palette, for both themes (overrides the neutral Pro tokens) */
+    .studio[data-pro-theme='light'] {
       --pro-bg: #f3f1ec; --pro-surface: #e9e6df; --pro-surface-2: #dfdbd2; --pro-border: #d6d1c6; --pro-border-strong: #b9b3a6;
-      --pro-fg: #141412; --pro-muted: #55524b; --pro-subtle: #8a867c; --pro-accent: #fff312; --pro-accent-fg: #141412;
+      --pro-fg: #141412; --pro-muted: #55524b; --pro-subtle: #8a867c; --pro-accent-fg: #141412;
+      --studio-inverse-accent: #fff312;
     }
-    .studio {
-      height: 100vh; overflow-y: auto; overflow-x: hidden;
-      font-feature-settings: 'ss01';
+    .studio[data-pro-theme='dark'] {
+      --pro-bg: #121210; --pro-surface: #1c1b18; --pro-surface-2: #252420; --pro-border: #2e2c27; --pro-border-strong: #45423b;
+      --pro-fg: #f0ede6; --pro-muted: #aaa597; --pro-subtle: #7d796e; --pro-accent-fg: #141412;
+      --studio-inverse-accent: #141412;
     }
+    .studio { height: 100vh; overflow-y: auto; overflow-x: hidden; }
+    /* Header inverts whatever is under it */
     header { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 24px; padding: 20px 32px;
-      mix-blend-mode: difference; color: #f3f1ec; pointer-events: none; }
-    header a, header button { pointer-events: auto; }
+      mix-blend-mode: difference; color: #f3f1ec; pointer-events: none;
+      --pro-fg: #f3f1ec; --pro-border: rgba(243, 241, 236, .35); --pro-border-strong: rgba(243, 241, 236, .6); }
+    header a, header button, header pro-theme-toggle { pointer-events: auto; }
     .logo { font-weight: 700; font-size: 18px; letter-spacing: -0.03em; }
     nav { margin-left: auto; display: flex; gap: 28px; font-size: 15px; }
     nav a { position: relative; opacity: .7; transition: opacity .2s; }
     nav a:hover, nav a.on { opacity: 1; }
     nav a.on::before { content: ''; position: absolute; left: -12px; top: 50%; width: 5px; height: 5px; margin-top: -2px; border-radius: 50%; background: currentColor; }
-    .menu-btn { display: none; margin-left: auto; background: none; border: 0; font-size: 15px; cursor: pointer; color: inherit; }
-    .sheet { position: fixed; inset: 0; z-index: 25; background: var(--pro-fg); color: var(--pro-bg); padding: 96px 32px 32px; display: flex; flex-direction: column; gap: 8px; }
+    .menu-btn { display: none; background: none; border: 0; font-size: 15px; cursor: pointer; color: inherit; }
+    /* Inverse surfaces: the menu sheet, the curtain and the footer */
+    .inverse { background: var(--pro-fg); color: var(--pro-bg); }
+    .sheet { position: fixed; inset: 0; z-index: 25; padding: 96px 32px 32px; display: flex; flex-direction: column; gap: 8px; }
     .sheet a { font-size: 48px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; }
-    .curtain { transform: translateY(101%); position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--pro-fg); color: var(--pro-bg); pointer-events: none; }
+    .curtain { transform: translateY(101%); position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; pointer-events: none; }
     .curtain span { font-size: clamp(48px, 9vw, 128px); font-weight: 600; letter-spacing: -0.05em; }
     .back { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 10px;
-      border-radius: 999px; font-size: 13px; background: rgba(20, 20, 20, .85); border: 1px solid #262626; color: #d4d4d8 !important;
+      border-radius: 999px; font-size: 13px; background: rgba(20, 20, 20, .85); border: 1px solid #262626; color: #d4d4d8;
       backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
     .back b { font-weight: 600; color: #fff312; }
-    .foot { margin-top: 48px; padding: 96px 32px 32px; background: var(--pro-fg); color: var(--pro-bg); }
-    .talk { display: block; max-width: 1320px; margin: 0 auto; font-size: clamp(44px, 8vw, 128px); font-weight: 600; letter-spacing: -0.055em; line-height: 0.95; }
-    .talk span { color: var(--pro-accent); }
-    .talk i { font-style: normal; display: inline-block; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
-    .talk:hover i, .talk:focus-visible i { transform: translateX(0.2em); }
+    .foot { margin-top: 48px; padding: 96px 32px 32px; }
+    .foot a { max-width: 1320px; margin: 0 auto; }
+    .foot em { font-style: normal; color: var(--studio-inverse-accent); }
     .row { max-width: 1320px; margin: 96px auto 0; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; opacity: .6; }
-    @media (max-width: 720px) { .foot { padding: 72px 20px 80px; } }
-    @media (max-width: 720px) { nav { display: none; } .menu-btn { display: block; } header { padding: 16px 20px; } }
+    @media (max-width: 720px) {
+      .foot { padding: 72px 20px 80px; }
+      nav { display: none; } .menu-btn { display: block; } header { padding: 16px 20px; } header pro-theme-toggle { margin-left: auto; }
+    }
   `],
   template: `
-    <div class="studio" proPage #scroller>
+    <div class="studio" proPage="light" #scroller>
       <header>
         <a class="logo" routerLink="/templates/studio">{{ name }}</a>
         <nav aria-label="Studio">
@@ -73,13 +81,14 @@ const CURTAIN_EASE = [0.76, 0, 0.24, 1];
             <a [routerLink]="l.path" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: l.exact }">{{ l.label }}</a>
           }
         </nav>
+        <pro-theme-toggle />
         <button class="menu-btn" type="button" (click)="menu.set(!menu())" [attr.aria-expanded]="menu()" aria-controls="studio-sheet">
           {{ menu() ? 'Close' : 'Menu' }}
         </button>
       </header>
 
       <div *motionIf="menu()">
-        <div class="sheet" id="studio-sheet" motionone
+        <div class="sheet inverse" id="studio-sheet" motionone
           [initial]="{ clipPath: 'inset(0 0 100% 0)' }" [animate]="{ clipPath: 'inset(0 0 0% 0)' }"
           [exit]="{ clipPath: 'inset(0 0 100% 0)', transition: { duration: 0.4, ease: ease } }"
           [transition]="{ duration: 0.5, ease: ease, staggerChildren: 0.05, delayChildren: 0.15 }">
@@ -92,14 +101,14 @@ const CURTAIN_EASE = [0.76, 0, 0.24, 1];
 
       <router-outlet />
 
-      <footer class="foot">
-        <a class="talk" routerLink="/templates/studio/contact">Have a project?<br><span>Let's talk <i aria-hidden="true">→</i></span></a>
+      <footer class="foot inverse">
+        <a proArrowLink routerLink="/templates/studio/contact">Have a project?<br><em>Let's talk</em></a>
         <div class="row"><span>© 2026 {{ name }}. A fictional studio.</span><span>Wellington · Lisbon</span></div>
       </footer>
-    </div>
 
-    <div class="curtain" aria-hidden="true" motionone #curtain="motionone" [initial]="{ y: '101%' }">
-      <span>{{ state.label() }}</span>
+      <div class="curtain inverse" aria-hidden="true" motionone #curtain="motionone" [initial]="{ y: '101%' }">
+        <span>{{ state.label() }}</span>
+      </div>
     </div>
 
     @if (!inFrame) {
