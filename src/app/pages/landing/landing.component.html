@@ -1,9 +1,7 @@
 <main class="landing overflow-hidden relative w-screen h-screen bg-[#0a0a0a] text-[#fafafa]">
 
-  <!-- Backdrop: drafting-paper grid (fine 32px, stronger every 128px) fading out
-       from the centre, with a faint film grain on top. Static, so motion reads clearly. -->
+  <!-- Backdrop: a quiet dot grid fading out from the centre. Static, so motion reads clearly. -->
   <div class="landing-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
-  <div class="landing-grain absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
   <div motionone [transition]="{ staggerChildren: 0.14 }"
     class="flex relative z-10 flex-col gap-32 justify-center items-center px-32 mx-auto h-full text-center max-w-[980px]">
@@ -54,7 +52,7 @@
         [whileTap]="{ scale: 0.98 }"
         [transition]="{ type: 'spring', stiffness: 400, damping: 30 }"
         [attr.aria-label]="'Copy install command: ' + install"
-        class="flex gap-12 items-center px-16 h-[44px] text-[13px] max-md:text-[12px] whitespace-nowrap rounded-full border border-white/[0.07] bg-white/[0.02] text-gray-300 cursor-pointer font-[ui-monospace,SFMono-Regular,Menlo,monospace] hover:border-white/[0.14] transition-colors">
+        class="flex gap-12 items-center px-16 h-[44px] text-[13px] max-md:text-[12px] whitespace-nowrap rounded-full border border-[#262626] bg-[#141414] text-gray-300 cursor-pointer font-[ui-monospace,SFMono-Regular,Menlo,monospace] hover:border-white/[0.14] transition-colors">
         <span class="text-gray-500">$</span>
         <span>{{ install }}</span>
         <span class="text-[11px] text-gray-500 w-[44px] text-right">{{ copied() ? 'copied' : 'copy' }}</span>
