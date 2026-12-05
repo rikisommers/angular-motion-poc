@@ -30,7 +30,7 @@
   <div class="flex overflow-hidden relative flex-col w-full h-full no-underline bg-gray-900 rounded-xl rounded-2xl border border-gray-800 group">
     <div class="aspect-square">
       @if (tags) {
-      <div class="flex absolute top-6 left-6 flex-wrap gap-2 p-8">
+      <div class="flex absolute top-6 left-6 z-10 flex-wrap gap-2 p-8">
           @for (tag of tags; track tag) {
           <span class="px-8 py-2 text-xs text-gray-400 bg-gray-800 rounded-lg">{{ tag }}</span>
           }

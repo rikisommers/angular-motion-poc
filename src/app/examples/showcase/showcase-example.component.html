@@ -1,7 +1,7 @@
 <div class="p-8 h-screen">
   <block-example
     title="Showcase"
-    description="Everything together: nested stagger orchestration, per-letter springs, gesture states, animated selection, a re-entering chart and an exit-then-replay scene."
+    description="Everything together: nested stagger orchestration, per-letter springs, gesture states, topic cards that demo themselves, a live stage per topic and an exit-then-replay scene."
     language="html"
     [showBreadcrumbs]="true"
     [exampleTitle]="'Showcase'"
@@ -9,111 +9,212 @@
     [nextExample]="nextExample"
     [codeString]="codeExample"
   >
-    <div content class="showcase absolute inset-0 overflow-hidden bg-[#07070d]">
+    <div content class="showcase overflow-hidden absolute inset-0 bg-[#09090b] text-[#fafafa]">
 
-      <!-- Ambient aurora -->
-      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <div motionone
-          [initial]="{ x: 0, y: 0, scale: 1 }"
-          [animate]="{ x: 160, y: 80, scale: 1.35 }"
-          [transition]="{ duration: 9, ease: 'easeInOut', repeat: Infinity, repeatType: 'reverse' }"
-          class="absolute -top-[120px] -left-[80px] w-[460px] h-[460px] rounded-full bg-violet-600/40 blur-[90px]"></div>
-        <div motionone
-          [initial]="{ x: 0, y: 0, scale: 1.2 }"
-          [animate]="{ x: -180, y: 60, scale: 0.9 }"
-          [transition]="{ duration: 11, ease: 'easeInOut', repeat: Infinity, repeatType: 'reverse' }"
-          class="absolute -top-[60px] -right-[100px] w-[420px] h-[420px] rounded-full bg-sky-500/30 blur-[90px]"></div>
-        <div motionone
-          [initial]="{ x: 0, y: 0, scale: 0.9 }"
-          [animate]="{ x: 120, y: -90, scale: 1.25 }"
-          [transition]="{ duration: 13, ease: 'easeInOut', repeat: Infinity, repeatType: 'reverse' }"
-          class="absolute -bottom-[160px] left-[30%] w-[520px] h-[520px] rounded-full bg-fuchsia-500/25 blur-[100px]"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,#07070d_95%)]"></div>
-      </div>
+      <!-- Backdrop: faint grid + a soft top light. Static, so the motion reads clearly. -->
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true"
+        style="background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 80%); mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 80%);"></div>
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true"
+        style="background: radial-gradient(700px 320px at 50% -40px, rgba(255,255,255,0.08), transparent 70%);"></div>
 
-      <!-- Scene -->
       <div *motionIf="show()" class="relative z-10 h-full">
         <div motionone
-          [transition]="{ staggerChildren: 0.25 }"
-          [exit]="{ opacity: 0, scale: 0.94, filter: 'blur(12px)', transition: { duration: 0.5 } }"
-          class="scene flex flex-col gap-24 justify-center items-center px-32 pt-64 pb-80 h-full text-center">
+          [transition]="{ staggerChildren: 0.2 }"
+          [exit]="{ opacity: 0, scale: 0.98, transition: { duration: 0.4, ease: 'easeIn' } }"
+          class="scene flex flex-col gap-32 justify-center mx-auto px-32 pt-80 pb-80 h-full max-w-[980px]">
 
-          <span motionone
-            [initial]="{ opacity: 0, y: -16 }"
-            [animate]="{ opacity: 1, y: 0 }"
-            [transition]="{ duration: 0.5, ease: 'easeOut' }"
-            class="px-12 py-4 text-xs tracking-widest text-violet-200 uppercase rounded-full border border-violet-400/30 bg-violet-500/10">
-            ngx-motion 2.0 · Angular 22
-          </span>
+          <!-- Heading -->
+          <header motionone [transition]="{ staggerChildren: 0.12 }" class="flex flex-col gap-16">
+            <span motionone
+              [initial]="{ opacity: 0, x: -8 }" [animate]="{ opacity: 1, x: 0 }" [transition]="{ duration: 0.5, ease: 'easeOut' }"
+              class="flex gap-12 items-center text-[11px] tracking-[0.18em] uppercase text-gray-500 font-[ui-monospace,SFMono-Regular,Menlo,monospace]">
+              <span class="block w-[24px] h-[1px] bg-[#52525b]"></span>
+              ngx-motion 2.0 · Angular 22
+            </span>
 
-          <h2 motionone [transition]="{ staggerChildren: 0.035 }"
-            class="headline text-[56px] leading-none font-bold tracking-tight text-[#f5f5f7] whitespace-pre" aria-label="Motion for Angular">
-            @for (ch of headline; track $index) {
-              <span motionone aria-hidden="true" class="inline-block"
-                [initial]="{ opacity: 0, y: 48, rotate: 12, scale: 0.6 }"
-                [animate]="{ opacity: 1, y: 0, rotate: 0, scale: 1 }"
-                [transition]="{ type: 'spring', stiffness: 260, damping: 18 }">{{ ch }}</span>
-            }
-          </h2>
+            <h2 motionone [transition]="{ staggerChildren: 0.025 }"
+              class="headline m-0 text-[#fafafa] text-[64px] leading-[1] font-semibold tracking-[-0.035em] whitespace-pre" aria-label="Motion for Angular">
+              @for (ch of headline; track $index) {
+                <span motionone aria-hidden="true" class="inline-block"
+                  [initial]="{ opacity: 0, y: 24 }"
+                  [animate]="{ opacity: 1, y: 0 }"
+                  [transition]="{ type: 'spring', stiffness: 220, damping: 22 }">{{ ch }}</span>
+              }
+            </h2>
 
-          <p motionone
-            [initial]="{ opacity: 0, y: 12 }"
-            [animate]="{ opacity: 1, y: 0 }"
-            [transition]="{ duration: 0.6, ease: 'easeOut' }"
-            class="max-w-[520px] text-base text-gray-400">
-            Declarative, spring-driven animation for Angular templates. Pick a feature below.
-          </p>
+            <p motionone
+              [initial]="{ opacity: 0, y: 8 }" [animate]="{ opacity: 1, y: 0 }" [transition]="{ duration: 0.6, ease: 'easeOut' }"
+              class="m-0 max-w-[520px] text-[17px] leading-[1.5] text-gray-400">
+              Springs, gestures, orchestration and presence, declared in your templates and run by Motion.
+            </p>
+          </header>
 
-          <div motionone [transition]="{ staggerChildren: 0.08 }" class="cards grid grid-cols-4 gap-16 w-full max-w-[880px]">
-            @for (f of features; track f.id) {
-              <button motionone type="button" (click)="select(f.id)"
-                [attr.aria-pressed]="f.id === selectedId()"
-                [initial]="{ opacity: 0, y: 60, scale: 0.9 }"
-                [animate]="f.id === selectedId() ? { opacity: 1, y: -6, scale: 1.04 } : { opacity: 0.7, y: 0, scale: 1 }"
-                [whileHover]="{ y: -10, scale: 1.06, opacity: 1 }"
-                [whileTap]="{ scale: 0.95 }"
-                [transition]="{ type: 'spring', stiffness: 320, damping: 22 }"
-                class="feature-card flex flex-col gap-8 items-start p-16 text-left rounded-2xl border backdrop-blur-md cursor-pointer"
-                [style.borderColor]="f.id === selectedId() ? f.accent : 'rgba(255,255,255,0.08)'"
-                [style.background]="f.id === selectedId() ? 'linear-gradient(160deg,' + f.accent + '33, rgba(255,255,255,0.03))' : 'rgba(255,255,255,0.04)'"
-                [style.boxShadow]="f.id === selectedId() ? '0 12px 40px -12px ' + f.accent : 'none'">
-                <span class="material-icons text-[22px]" [style.color]="f.accent">{{ f.icon }}</span>
-                <span class="text-sm font-semibold text-[#f5f5f7]">{{ f.title }}</span>
-                <span class="text-xs leading-snug text-gray-400">{{ f.blurb }}</span>
+          <!-- Topic cards: each one loops a tiny demo of its own topic -->
+          <div motionone [transition]="{ staggerChildren: 0.06 }" class="cards grid grid-cols-4 gap-12" role="tablist" aria-label="Animation topics">
+            @for (t of topics; track t.id) {
+              <button motionone type="button" role="tab" (click)="select(t.id)"
+                [attr.aria-selected]="t.id === selectedId()"
+                [initial]="{ opacity: 0, y: 16 }"
+                [animate]="{ opacity: t.id === selectedId() ? 1 : 0.55, y: 0 }"
+                [whileHover]="{ opacity: 1, y: -2 }"
+                [whileTap]="{ scale: 0.98 }"
+                [transition]="{ type: 'spring', stiffness: 400, damping: 32 }"
+                class="topic-card flex flex-col gap-16 p-16 text-left rounded-xl border cursor-pointer transition-colors"
+                [style.borderColor]="t.id === selectedId() ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.07)'"
+                [style.background]="t.id === selectedId() ? 'rgba(255,255,255,0.045)' : 'rgba(255,255,255,0.015)'">
+
+                <div class="flex relative items-center h-[48px] w-full" aria-hidden="true">
+                  @switch (t.id) {
+                    @case ('spring') {
+                      <span class="absolute left-0 right-[8px] top-1/2 h-[1px] bg-[#27272a]"></span>
+                      <span class="absolute right-[16px] top-[18px] w-[1px] h-[12px] bg-[#3f3f46]"></span>
+                      <span motionone class="block relative w-[10px] h-[10px] rounded-full bg-[#fafafa]"
+                        [initial]="{ x: 0 }"
+                        [animate]="{ x: [0, 118, 96, 110, 104, 106] }"
+                        [transition]="{ duration: 1.6, ease: 'easeOut', repeat: Infinity, repeatType: 'loop', repeatDelay: 0.9 }"></span>
+                    }
+                    @case ('stagger') {
+                      <div class="flex gap-[6px] items-end h-[32px]">
+                        @for (i of [0, 1, 2, 3, 4, 5, 6, 7]; track i) {
+                          <span motionone class="block w-[6px] h-[32px] rounded-[1px] origin-bottom bg-[#fafafa]"
+                            [initial]="{ scaleY: 0.15, opacity: 0.25 }"
+                            [animate]="{ scaleY: 1, opacity: 1 }"
+                            [transition]="{ duration: 0.35, ease: 'easeOut', repeat: Infinity, repeatType: 'reverse', repeatDelay: 1.1, delay: i * 0.07 }"></span>
+                        }
+                      </div>
+                    }
+                    @case ('gesture') {
+                      <span class="flex relative justify-center items-center w-[64px] h-[28px]">
+                        <span motionone class="absolute inset-0 rounded-full border border-[#fafafa]"
+                          [initial]="{ opacity: 0, scale: 1 }"
+                          [animate]="{ opacity: [0, 0, 0.5, 0], scale: [1, 1, 1, 1.35] }"
+                          [transition]="{ duration: 1.8, ease: 'easeOut', repeat: Infinity, repeatType: 'loop', repeatDelay: 0.4 }"></span>
+                        <span motionone class="block w-[64px] h-[28px] rounded-full bg-[#fafafa]"
+                          [initial]="{ scale: 1 }"
+                          [animate]="{ scale: [1, 1, 0.9, 1] }"
+                          [transition]="{ duration: 1.8, ease: 'easeInOut', repeat: Infinity, repeatType: 'loop', repeatDelay: 0.4 }"></span>
+                      </span>
+                    }
+                    @case ('presence') {
+                      <span class="flex gap-[6px] items-center">
+                        <span class="block w-[18px] h-[18px] rounded-[4px] border border-[#3f3f46]"></span>
+                        <span motionone class="block w-[18px] h-[18px] rounded-[4px] bg-[#fafafa]"
+                          [initial]="{ opacity: 0, y: 6, scale: 0.8 }"
+                          [animate]="{ opacity: [0, 1, 1, 0], y: [6, 0, 0, -6], scale: [0.8, 1, 1, 0.8] }"
+                          [transition]="{ duration: 2.4, ease: 'easeInOut', repeat: Infinity, repeatType: 'loop' }"></span>
+                        <span class="block w-[18px] h-[18px] rounded-[4px] border border-[#3f3f46]"></span>
+                      </span>
+                    }
+                  }
+                </div>
+
+                <span class="flex flex-col gap-4">
+                  <span class="flex gap-8 items-baseline">
+                    <span class="text-[11px] text-gray-500 font-[ui-monospace,SFMono-Regular,Menlo,monospace]">{{ t.index }}</span>
+                    <span class="text-[15px] font-medium text-[#fafafa]">{{ t.title }}</span>
+                  </span>
+                  <span class="text-[13px] leading-[1.45] text-gray-400">{{ t.blurb }}</span>
+                </span>
               </button>
             }
           </div>
 
+          <!-- Stage: the selected topic, live. Re-created on every selection so it replays. -->
           <div motionone
-            [initial]="{ opacity: 0, y: 24 }"
-            [animate]="{ opacity: 1, y: 0 }"
-            [transition]="{ duration: 0.5, ease: 'easeOut' }"
-            class="detail flex gap-24 items-end px-24 py-16 w-full max-w-[880px] h-[132px] rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md">
-            @for (f of [selected()]; track f.id) {
-              <div class="flex flex-col gap-4 items-start w-[200px] self-center text-left">
-                <span motionone class="text-xs tracking-widest uppercase" [style.color]="f.accent"
-                  [initial]="{ opacity: 0, x: -16 }" [animate]="{ opacity: 1, x: 0 }" [transition]="{ duration: 0.4 }">Now showing</span>
-                <span motionone class="text-xl font-semibold text-[#f5f5f7]"
-                  [initial]="{ opacity: 0, x: -24 }" [animate]="{ opacity: 1, x: 0 }" [transition]="{ type: 'spring', stiffness: 300, damping: 24 }">{{ f.title }}</span>
+            [initial]="{ opacity: 0, y: 16 }" [animate]="{ opacity: 1, y: 0 }" [transition]="{ duration: 0.5, ease: 'easeOut' }"
+            class="stage grid grid-cols-[1fr_1.15fr] rounded-xl border border-white/[0.07] bg-white/[0.015] overflow-hidden min-h-[200px]">
+            <ng-container *keyed="stageKey()">
+              <div class="flex flex-col gap-12 justify-center p-24 border-r border-white/[0.07]">
+                <span motionone class="text-[11px] tracking-[0.18em] uppercase text-gray-500 font-[ui-monospace,SFMono-Regular,Menlo,monospace]"
+                  [initial]="{ opacity: 0 }" [animate]="{ opacity: 1 }" [transition]="{ duration: 0.3 }">{{ selected().api }}</span>
+                <span motionone class="text-[22px] font-medium tracking-[-0.02em] text-[#fafafa]"
+                  [initial]="{ opacity: 0, y: 8 }" [animate]="{ opacity: 1, y: 0 }" [transition]="{ type: 'spring', stiffness: 300, damping: 28 }">{{ selected().title }}</span>
+                <p motionone class="m-0 text-[13px] leading-[1.55] text-gray-400"
+                  [initial]="{ opacity: 0 }" [animate]="{ opacity: 1 }" [transition]="{ duration: 0.4, delay: 0.05 }">{{ selected().detail }}</p>
+                <code motionone class="block px-12 py-8 text-[11.5px] leading-[1.5] rounded-md border border-white/[0.07] bg-black/40 text-gray-300 whitespace-pre overflow-x-auto font-[ui-monospace,SFMono-Regular,Menlo,monospace]"
+                  [initial]="{ opacity: 0 }" [animate]="{ opacity: 1 }" [transition]="{ duration: 0.4, delay: 0.1 }">{{ selected().code }}</code>
               </div>
-              <div motionone [transition]="{ staggerChildren: 0.05 }" class="bars flex flex-1 gap-8 items-end h-full">
-                @for (h of f.bars; track $index) {
-                  <div motionone class="flex-1 rounded-t-md origin-bottom"
-                    [style.height.%]="h"
-                    [style.background]="'linear-gradient(to top,' + f.accent + '55,' + f.accent + ')'"
-                    [initial]="{ scaleY: 0, opacity: 0 }"
-                    [animate]="{ scaleY: 1, opacity: 1 }"
-                    [transition]="{ type: 'spring', stiffness: 400, damping: 20 }"></div>
+
+              <div class="flex justify-center items-center p-24">
+                @switch (selected().id) {
+                  @case ('spring') {
+                    <div class="spring-stage flex flex-col gap-16 p-16 -m-16 w-[332px] rounded-lg outline-none cursor-crosshair focus-visible:ring-1 focus-visible:ring-white/30"
+                      tabindex="0" aria-label="Spring demo: hover or focus to release the springs"
+                      (mouseenter)="springsOut.set(true)" (mouseleave)="springsOut.set(false)"
+                      (focus)="springsOut.set(true)" (blur)="springsOut.set(false)">
+                      <span class="text-[11px] text-gray-500 transition-opacity font-[ui-monospace,SFMono-Regular,Menlo,monospace]"
+                        [style.opacity]="springsOut() ? 0 : 1">Hover to release ↗</span>
+                      @for (s of springs; track s.label) {
+                        <div class="flex flex-col gap-8">
+                          <span class="text-[11px] text-gray-500 font-[ui-monospace,SFMono-Regular,Menlo,monospace]">{{ s.label }}</span>
+                          <div class="flex relative items-center h-[12px]">
+                            <span class="absolute inset-x-0 top-1/2 h-[1px] bg-[#27272a]"></span>
+                            <span class="absolute right-[5px] top-0 w-[1px] h-[12px] bg-[#52525b]"></span>
+                            <span motionone class="spring-dot block relative w-[12px] h-[12px] rounded-full bg-[#fafafa]"
+                              [initial]="{ x: 0 }"
+                              [animate]="{ x: springsOut() ? 288 : 0 }"
+                              [transition]="{ type: 'spring', stiffness: s.stiffness, damping: s.damping }"></span>
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  }
+                  @case ('stagger') {
+                    <div motionone [transition]="{ staggerChildren: 0.02 }" class="grid grid-cols-9 gap-[8px]">
+                      @for (i of grid; track i) {
+                        <span motionone class="stagger-cell block w-[20px] h-[20px] rounded-[4px] bg-[#fafafa]"
+                          [initial]="{ opacity: 0, scale: 0.4 }"
+                          [animate]="{ opacity: 1, scale: 1 }"
+                          [transition]="{ type: 'spring', stiffness: 500, damping: 26 }"></span>
+                      }
+                    </div>
+                  }
+                  @case ('gesture') {
+                    <div class="flex flex-col gap-16 items-center">
+                      <button motionone type="button"
+                        [whileHover]="{ y: -4 }"
+                        [whileTap]="{ scale: 0.96 }"
+                        [transition]="{ type: 'spring', stiffness: 500, damping: 26 }"
+                        class="px-24 h-[44px] text-[14px] font-medium rounded-full cursor-pointer bg-[#fafafa] text-[#09090b]">
+                        Hover, then press
+                      </button>
+                      <span class="text-[11px] text-gray-500 font-[ui-monospace,SFMono-Regular,Menlo,monospace]">whileHover · whileTap · spring</span>
+                    </div>
+                  }
+                  @case ('presence') {
+                    <div class="flex flex-col gap-16 items-center w-[300px]">
+                      <button type="button" (click)="toastOpen.set(!toastOpen())"
+                        class="px-16 h-[32px] text-[12px] rounded-full border cursor-pointer border-white/15 text-gray-300 hover:bg-white/5">
+                        {{ toastOpen() ? 'Dismiss' : 'Show notification' }}
+                      </button>
+                      <div class="flex items-center w-full h-[64px]">
+                        <div *motionIf="toastOpen()" class="w-full">
+                          <div motionone
+                            [initial]="{ opacity: 0, y: 12, scale: 0.97 }"
+                            [animate]="{ opacity: 1, y: 0, scale: 1 }"
+                            [exit]="{ opacity: 0, y: 8, scale: 0.97, transition: { duration: 0.35, ease: 'easeIn' } }"
+                            [transition]="{ type: 'spring', stiffness: 400, damping: 30 }"
+                            class="toast flex gap-12 items-center p-12 w-full rounded-lg border border-white/10 bg-[#18181b]">
+                            <span class="block w-[8px] h-[8px] rounded-full bg-[#fafafa]"></span>
+                            <span class="flex flex-col">
+                              <span class="text-[13px] text-[#fafafa]">Deployment complete</span>
+                              <span class="text-[11px] text-gray-500">ngx-motion 2.0 is live</span>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  }
                 }
               </div>
-            }
+            </ng-container>
           </div>
         </div>
       </div>
 
       <button type="button" (click)="replay()"
-        class="replay flex absolute bottom-20 left-1/2 -translate-x-1/2 z-20 gap-4 items-center px-12 py-8 text-sm text-[#f5f5f7] rounded-lg border border-white/10 bg-white/5 hover:bg-white/10">
-        <span class="material-icons text-[18px]">replay</span> Replay
+        class="replay flex absolute bottom-24 left-1/2 -translate-x-1/2 z-20 gap-8 items-center px-12 h-[30px] text-[12px] rounded-full border cursor-pointer border-white/10 text-gray-400 hover:text-[#fafafa] hover:border-white/20">
+        <span class="material-icons text-[14px]">replay</span> Replay scene
       </button>
     </div>
   </block-example>

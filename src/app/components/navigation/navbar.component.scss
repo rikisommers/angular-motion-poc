@@ -6,7 +6,9 @@
   transform: translateX(-50%);
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
   background-color: color-mix(in srgb, var(--surface2), transparent 80%);
   max-width:var(--containerWidth);
   min-width:800px;

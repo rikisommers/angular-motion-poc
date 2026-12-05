@@ -2,107 +2,138 @@ import { Component, ChangeDetectionStrategy, signal, computed, OnDestroy } from 
 
 import { BlockExampleComponent } from '../../components/blocks/block-example/block-example.component';
 import { MotionOneDirective, MotionIfDirective } from 'ngx-motion';
+import { KeyedDirective } from './keyed.directive';
 
-interface Feature {
-  id: string;
-  icon: string;
+type TopicId = 'spring' | 'stagger' | 'gesture' | 'presence';
+
+interface Topic {
+  id: TopicId;
+  index: string;
   title: string;
   blurb: string;
-  accent: string;
-  bars: number[];
+  api: string;
+  detail: string;
+  code: string;
 }
 
 @Component({
   selector: 'app-showcase-example',
-  imports: [BlockExampleComponent, MotionOneDirective, MotionIfDirective],
+  imports: [BlockExampleComponent, MotionOneDirective, MotionIfDirective, KeyedDirective],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './showcase-example.component.html'
 })
 export class ShowcaseExampleComponent implements OnDestroy {
-  prevExample = { path: '/examples/in-view', title: 'Run In View' };
+  prevExample = { path: '/examples/routing', title: 'Route Transitions' };
   nextExample = { path: '/examples/basic', title: 'Basic Animation' };
 
   readonly Infinity = Infinity;
   readonly headline = 'Motion for Angular'.split('');
 
-  readonly features: Feature[] = [
-    { id: 'spring', icon: 'bolt', title: 'Springs', blurb: 'Physics-based easing with stiffness and damping.', accent: '#a78bfa', bars: [30, 65, 90, 70, 45, 80, 100] },
-    { id: 'stagger', icon: 'view_week', title: 'Stagger', blurb: 'Nested parents orchestrate their children in sequence.', accent: '#38bdf8', bars: [20, 35, 50, 65, 80, 90, 100] },
-    { id: 'gesture', icon: 'touch_app', title: 'Gestures', blurb: 'Hover, tap and focus states that spring back.', accent: '#f472b6', bars: [80, 40, 90, 30, 70, 50, 95] },
-    { id: 'presence', icon: 'auto_awesome', title: 'Presence', blurb: 'Exit animations that finish before removal.', accent: '#34d399', bars: [100, 85, 70, 55, 40, 60, 75] },
+  readonly topics: Topic[] = [
+    {
+      id: 'spring', index: '01', title: 'Springs', api: 'type: spring',
+      blurb: 'Physical motion that settles naturally.',
+      detail: 'Stiffness sets how hard the spring pulls, damping how quickly it settles. Hover the stage: same distance, three different personalities, and they spring back when you leave.',
+      code: `[transition]="{ type: 'spring', stiffness: 300 }"`,
+    },
+    {
+      id: 'stagger', index: '02', title: 'Stagger', api: 'staggerChildren',
+      blurb: 'Parents orchestrate their children.',
+      detail: 'A parent plays its direct motionone children in sequence. Nested parents orchestrate their own children in turn.',
+      code: `<div motionone [transition]="{ staggerChildren: 0.02 }">`,
+    },
+    {
+      id: 'gesture', index: '03', title: 'Gestures', api: 'whileHover · whileTap',
+      blurb: 'Hover, press and focus states.',
+      detail: 'Gesture states animate in while active and spring back when released. Try the controls on the right.',
+      code: `[whileHover]="{ y: -4 }"\n[whileTap]="{ scale: 0.96 }"`,
+    },
+    {
+      id: 'presence', index: '04', title: 'Presence', api: '*motionIf · exit',
+      blurb: 'Exit animations before removal.',
+      detail: 'The element stays in the DOM until its exit animation finishes. Toggle again mid-exit and it animates back in.',
+      code: `<div *motionIf="open()">\n  <div motionone [exit]="{ opacity: 0, y: 8 }">`,
+    },
   ];
 
+  readonly springs = [
+    { label: 'stiffness 120 · damping 14', stiffness: 120, damping: 14 },
+    { label: 'stiffness 300 · damping 12', stiffness: 300, damping: 12 },
+    { label: 'stiffness 700 · damping 30', stiffness: 700, damping: 30 },
+  ];
+  readonly grid = Array.from({ length: 36 }, (_, i) => i);
+
   readonly show = signal(true);
-  readonly selectedId = signal('spring');
-  readonly selected = computed(() => this.features.find(f => f.id === this.selectedId())!);
+  readonly selectedId = signal<TopicId>('spring');
+  /** Bumped on every card click so re-selecting a topic replays its stage. */
+  readonly run = signal(0);
+  readonly selected = computed(() => this.topics.find(t => t.id === this.selectedId())!);
+  readonly stageKey = computed(() => `${this.selectedId()}-${this.run()}`);
+  readonly toastOpen = signal(true);
+  /** Springs stage: released while hovered or focused. */
+  readonly springsOut = signal(false);
 
   private replayTimer?: ReturnType<typeof setTimeout>;
 
-  select(id: string) {
+  select(id: TopicId) {
     this.selectedId.set(id);
+    this.springsOut.set(false);
+    this.run.update(n => n + 1);
   }
 
   replay() {
     if (!this.show()) return;
     this.show.set(false);
     clearTimeout(this.replayTimer);
-    this.replayTimer = setTimeout(() => this.show.set(true), 700);
+    this.replayTimer = setTimeout(() => this.show.set(true), 650);
   }
 
   ngOnDestroy() {
     clearTimeout(this.replayTimer);
   }
 
-  codeExample = `<!-- The scene orchestrates its direct children: header, cards, detail -->
+  codeExample = `<!-- The scene orchestrates its direct children; nested parents do the same -->
 <div *motionIf="show()">
   <div motionone
-    [transition]="{ staggerChildren: 0.25 }"
-    [exit]="{ opacity: 0, scale: 0.94, filter: 'blur(12px)', transition: { duration: 0.5 } }">
+    [transition]="{ staggerChildren: 0.2 }"
+    [exit]="{ opacity: 0, scale: 0.98, transition: { duration: 0.4 } }">
 
-    <!-- Headline: one motionone per letter, staggered by its parent -->
-    <h2 motionone [transition]="{ staggerChildren: 0.035 }">
+    <!-- Headline: one motionone per letter -->
+    <h2 motionone [transition]="{ staggerChildren: 0.025 }">
       @for (ch of headline; track $index) {
         <span motionone
-          [initial]="{ opacity: 0, y: 48, rotate: 12, scale: 0.6 }"
-          [animate]="{ opacity: 1, y: 0, rotate: 0, scale: 1 }"
-          [transition]="{ type: 'spring', stiffness: 260, damping: 18 }">{{ ch }}</span>
+          [initial]="{ opacity: 0, y: 24 }"
+          [animate]="{ opacity: 1, y: 0 }"
+          [transition]="{ type: 'spring', stiffness: 220, damping: 22 }">{{ ch }}</span>
       }
     </h2>
 
-    <!-- Cards: staggered entrance + spring gestures + selection state -->
-    <div motionone [transition]="{ staggerChildren: 0.08 }">
-      @for (f of features; track f.id) {
-        <button motionone (click)="select(f.id)"
-          [initial]="{ opacity: 0, y: 60, scale: 0.9 }"
-          [animate]="f.id === selectedId()
-            ? { opacity: 1, y: -6, scale: 1.04 }
-            : { opacity: 0.75, y: 0, scale: 1 }"
-          [whileHover]="{ y: -10, scale: 1.06 }"
-          [whileTap]="{ scale: 0.95 }"
-          [transition]="{ type: 'spring', stiffness: 320, damping: 22 }">
-          {{ f.title }}
+    <!-- Topic cards: staggered entrance, spring gestures, selection state -->
+    <div motionone [transition]="{ staggerChildren: 0.06 }">
+      @for (t of topics; track t.id) {
+        <button motionone (click)="select(t.id)"
+          [initial]="{ opacity: 0, y: 16 }"
+          [animate]="{ opacity: t.id === selectedId() ? 1 : 0.55, y: 0 }"
+          [whileHover]="{ opacity: 1, y: -2 }"
+          [whileTap]="{ scale: 0.98 }"
+          [transition]="{ type: 'spring', stiffness: 400, damping: 32 }">
+          <!-- each card loops a tiny demo of its own topic -->
         </button>
       }
     </div>
 
-    <!-- Detail: re-created on selection, bars grow in sequence -->
-    @for (f of [selected()]; track f.id) {
-      <div motionone [transition]="{ staggerChildren: 0.05 }">
-        @for (h of f.bars; track $index) {
-          <div motionone
-            [initial]="{ scaleY: 0, opacity: 0 }"
-            [animate]="{ scaleY: 1, opacity: 1 }"
-            [transition]="{ type: 'spring', stiffness: 400, damping: 20 }"
-            [style.height.%]="h"></div>
-        }
+    <!-- Stage: re-created on every selection, so its enter animations replay -->
+    <ng-container *keyed="stageKey()">
+      <!-- Springs: released on hover, same distance, three springs -->
+      <div (mouseenter)="springsOut.set(true)" (mouseleave)="springsOut.set(false)">
+      @for (s of springs; track s.label) {
+        <span motionone
+          [initial]="{ x: 0 }"
+          [animate]="{ x: springsOut() ? 288 : 0 }"
+          [transition]="{ type: 'spring', stiffness: s.stiffness, damping: s.damping }"></span>
+      }
       </div>
-    }
+    </ng-container>
   </div>
-</div>
-
-<!-- Ambient background: infinite, mirrored loops -->
-<div motionone
-  [initial]="{ x: 0, y: 0, scale: 1 }"
-  [animate]="{ x: 120, y: 60, scale: 1.3 }"
-  [transition]="{ duration: 9, ease: 'easeInOut', repeat: Infinity, repeatType: 'reverse' }"></div>`;
+</div>`;
 }
