@@ -121,6 +121,19 @@ class ToggleHost {
 })
 class StaggerInsidePresenceHost {}
 
+@Component({
+  standalone: true,
+  imports: [MotionOneDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <div motionone class="spring" [initial]="{ x: -120, opacity: 0 }" [animate]="{ x: 0, opacity: 1 }"
+         [transition]="{ type: 'spring', stiffness: 300, damping: 8 }"></div>
+  `
+})
+class SpringHost {
+  @ViewChild(MotionOneDirective) dir!: MotionOneDirective;
+}
+
 describe('ngx-motion', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({});
@@ -217,6 +230,26 @@ describe('ngx-motion', () => {
     expect(child.style.transform).toBe('');
     // Child moves with its parent only: 100px, not 200px
     expect(child.getBoundingClientRect().left - parent.getBoundingClientRect().left).toBeLessThan(1);
+  });
+
+  it('rapid restarts of a spring stay in range and settle', async () => {
+    const fixture = create(SpringHost);
+    const el = fixture.nativeElement.querySelector('.spring');
+    await sleep(300);
+    // Clicking replay quickly used to stack plays and carry the interrupted
+    // spring's velocity into each restart, sending x into the millions.
+    for (let i = 0; i < 5; i++) {
+      fixture.componentInstance.dir.restartAnimation();
+      await sleep(60);
+    }
+    let maxAbs = 0;
+    for (let t = 0; t < 15; t++) {
+      maxAbs = Math.max(maxAbs, Math.abs(translateX(el)));
+      await sleep(50);
+    }
+    expect(maxAbs).toBeLessThan(200);
+    await sleep(1500);
+    expect(Math.abs(translateX(el))).toBeLessThan(2);
   });
 
   it('a reset mid-animation is not overwritten by the stopped animation', async () => {
