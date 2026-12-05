@@ -1,0 +1,12 @@
+import{t as Fr}from"./chunk-BRdMxRR8.js";import"./chunk-DIGtGY-Q.js";import{I as _m,L as aE,O as Sa,T as Oo,Z as mf,b as Jy,yt as yf,z as cE}from"./main-LKYGIKFT.js";import{t as Fo}from"./chunk-BvG6Pexa.js";var r=()=>({scale:1,rotate:0});var y=()=>({scale:1.2,rotate:180});var c=()=>({type:`spring`,stiffness:400,damping:10});var s=i=>({duration:.3,ease:i});var h=()=>({scale:1.1,rotate:90});var v=()=>({scale:1.3,rotate:180});var F=class i{prevExample={path:`/examples/repeat`,title:`Repeat`};nextExample={path:`/examples/delay`,title:`Delay`};codeExample=`<div
+  motionone
+  [tabIndex]="0"
+  [initial]="{ scale: 1, rotate: 0 }"
+  [whileFocus]="{ scale: 1.2, rotate: 180 }"
+  [whileTap]="{ scale: 1.3, rotate: 180 }"
+  [transition]="{
+    duration: 0.3,
+    ease: { type: 'spring', stiffness: 400, damping: 10 }
+  }"
+  class="w-[64px] h-[64px] bg-blue-500 rounded-lg cursor-pointer"
+></div>`;static ɵfac=function(a){return new(a||i)};static ɵcmp=Jy({type:i,selectors:[[`app-focus-tap-example`]],decls:6,vars:34,consts:[[1,`p-8`,`h-screen`],[`title`,`Focus & Tap Animations`,`description`,`Animations triggered on focus and tap events.`,`language`,`html`,3,`showBreadcrumbs`,`exampleTitle`,`prevExample`,`nextExample`,`codeString`],[`content`,``,1,`flex`,`gap-16`,`justify-center`,`items-center`],[`motionone`,``,1,`w-[64px]`,`h-[64px]`,`bg-purple-500`,`rounded-lg`,`cursor-pointer`,3,`tabIndex`,`initial`,`whileFocus`,`transition`],[`motionone`,``,1,`w-[64px]`,`h-[64px]`,`bg-green-500`,`rounded-lg`,`cursor-pointer`,3,`tabIndex`,`initial`,`whileTap`,`transition`],[`motionone`,``,1,`w-[64px]`,`h-[64px]`,`bg-blue-500`,`rounded-lg`,`cursor-pointer`,3,`tabIndex`,`initial`,`whileFocus`,`whileTap`,`transition`]],template:function(a,p){a&1&&(Oo(0,`div`,0)(1,`block-example`,1)(2,`div`,2),yf(3,`div`,3)(4,`div`,4)(5,`div`,5),Sa()()()),a&2&&(_m(),mf(`showBreadcrumbs`,!0)(`exampleTitle`,`Focus & Tap`)(`prevExample`,p.prevExample)(`nextExample`,p.nextExample)(`codeString`,p.codeExample),_m(2),mf(`tabIndex`,0)(`initial`,aE(18,r))(`whileFocus`,aE(19,y))(`transition`,cE(21,s,aE(20,c))),_m(),mf(`tabIndex`,0)(`initial`,aE(23,r))(`whileTap`,aE(24,y))(`transition`,cE(26,s,aE(25,c))),_m(),mf(`tabIndex`,0)(`initial`,aE(28,r))(`whileFocus`,aE(29,h))(`whileTap`,aE(30,v))(`transition`,cE(32,s,aE(31,c))))},dependencies:[Fr,Fo],encapsulation:2,changeDetection:1})};export{F as FocusTapExampleComponent};

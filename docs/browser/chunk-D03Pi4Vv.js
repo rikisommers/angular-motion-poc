@@ -1,0 +1,7 @@
+import{t as Fr}from"./chunk-BRdMxRR8.js";import"./chunk-DIGtGY-Q.js";import{I as _m,L as aE,O as Sa,T as Oo,Z as mf,b as Jy,yt as yf}from"./main-LKYGIKFT.js";import{t as Fo}from"./chunk-BvG6Pexa.js";var u=()=>({opacity:0,scale:.5});var y=()=>({opacity:1,scale:1});var f=()=>({duration:.5,ease:`easeOut`});var d=class o{prevExample={path:`/examples/in-view`,title:`Run In View`};nextExample={path:`/examples/hover`,title:`Hover Effects`};codeExample=`<div
+  motionone
+  [initial]="{ opacity: 0, scale: 0.5 }"
+  [animate]="{ opacity: 1, scale: 1 }"
+  [transition]="{ duration: 0.5, ease: 'easeOut' }"
+  class="w-[64px] h-[64px] bg-blue-500 rounded-lg"
+></div>`;static ɵfac=function(e){return new(e||o)};static ɵcmp=Jy({type:o,selectors:[[`app-basic-animation-example`]],decls:4,vars:11,consts:[[1,`p-8`,`h-screen`],[`title`,`Basic Animation`,`description`,`Simple fade and scale animations.`,`language`,`html`,3,`showBreadcrumbs`,`exampleTitle`,`prevExample`,`nextExample`,`codeString`],[`content`,``,1,`flex`,`justify-center`,`items-center`],[`motionone`,``,1,`w-[64px]`,`h-[64px]`,`bg-blue-500`,`rounded-lg`,3,`initial`,`animate`,`transition`]],template:function(e,a){e&1&&(Oo(0,`div`,0)(1,`block-example`,1)(2,`div`,2),yf(3,`div`,3),Sa()()()),e&2&&(_m(),mf(`showBreadcrumbs`,!0)(`exampleTitle`,`Basic Animation`)(`prevExample`,a.prevExample)(`nextExample`,a.nextExample)(`codeString`,a.codeExample),_m(2),mf(`initial`,aE(8,u))(`animate`,aE(9,y))(`transition`,aE(10,f)))},dependencies:[Fr,Fo],encapsulation:2,changeDetection:1})};export{d as BasicAnimationExampleComponent};

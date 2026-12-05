@@ -1,0 +1,12 @@
+import{t as Fr}from"./chunk-BRdMxRR8.js";import"./chunk-DIGtGY-Q.js";import{I as _m,L as aE,O as Sa,T as Oo,Z as mf,b as Jy,yt as yf,z as cE}from"./main-LKYGIKFT.js";import{t as Fo}from"./chunk-BvG6Pexa.js";var c=()=>({scaleY:1});var s=()=>({scaleY:2});var v=e=>({duration:2,ease:`easeInOutCirc`,repeat:e,repeatType:`forwards`});var g=e=>({duration:2,ease:`easeInOutCirc`,repeat:e,repeatType:`reverse`});var E=e=>({duration:2,ease:`easeInOutCirc`,repeat:e,repeatType:`loop`});var C=e=>({duration:2,ease:`easeInOutCirc`,repeat:e,repeatType:`mirror`});var f=class e{prevExample={path:`/examples/stagger`,title:`Stagger Children`};nextExample={path:`/examples/focus-tap`,title:`Focus & Tap`};Infinity=1/0;codeExample=`<div
+  motionone
+  [initial]="{ scaleY: 1 }"
+  [animate]="{ scaleY: 2 }"
+  [transition]="{
+    duration: 2,
+    ease: 'easeInOutCirc',
+    repeat: Infinity,
+    repeatType: 'forwards'
+  }"
+  class="w-[64px] h-[64px] rounded-lg bg-yellow-300"
+></div>`;static ɵfac=function(m){return new(m||e)};static ɵcmp=Jy({type:e,selectors:[[`app-repeat-example`]],decls:11,vars:33,consts:[[1,`p-8`,`h-screen`],[`title`,`Repeat Animation`,`description`,`Comparison of different repeat functions.`,`language`,`html`,3,`showBreadcrumbs`,`exampleTitle`,`prevExample`,`nextExample`,`codeString`],[`content`,``,1,`flex`,`gap-8`,`justify-center`,`items-center`],[1,`flex`,`gap-2`,`items-center`],[`motionone`,``,1,`w-[64px]`,`h-[64px]`,`rounded-lg`,`bg-yellow-300`,3,`initial`,`animate`,`transition`],[`motionone`,``,1,`w-[64px]`,`h-[64px]`,`bg-yellow-300`,`rounded-lg`,3,`initial`,`animate`,`transition`]],template:function(m,t){m&1&&(Oo(0,`div`,0)(1,`block-example`,1)(2,`div`,2)(3,`div`,3),yf(4,`div`,4),Sa(),Oo(5,`div`,3),yf(6,`div`,5),Sa(),Oo(7,`div`,3),yf(8,`div`,5),Sa(),Oo(9,`div`,3),yf(10,`div`,5),Sa()()()()),m&2&&(_m(),mf(`showBreadcrumbs`,!0)(`exampleTitle`,`Repeat`)(`prevExample`,t.prevExample)(`nextExample`,t.nextExample)(`codeString`,t.codeExample),_m(3),mf(`initial`,aE(17,c))(`animate`,aE(18,s))(`transition`,cE(19,v,t.Infinity)),_m(2),mf(`initial`,aE(21,c))(`animate`,aE(22,s))(`transition`,cE(23,g,t.Infinity)),_m(2),mf(`initial`,aE(25,c))(`animate`,aE(26,s))(`transition`,cE(27,E,t.Infinity)),_m(2),mf(`initial`,aE(29,c))(`animate`,aE(30,s))(`transition`,cE(31,C,t.Infinity)))},dependencies:[Fr,Fo],encapsulation:2,changeDetection:1})};export{f as RepeatExampleComponent};
