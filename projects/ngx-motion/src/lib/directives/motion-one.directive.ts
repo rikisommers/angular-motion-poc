@@ -343,8 +343,10 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
 
   /** Children this directive plays itself (in-view children play themselves when there's no stagger). */
   private childrenToPlay(): MotionOneDirective[] {
+    // An in-view child watches its own visibility unless this parent drives it
+    // (isStaggeredChild), in which case it's played here like any other child
     return this.getStaggerValue() === 0
-      ? this.motionChildren.filter(child => !child.isRunInViewEnabled)
+      ? this.motionChildren.filter(child => !child.isRunInViewEnabled || child.isStaggeredChild)
       : this.motionChildren;
   }
 
@@ -444,7 +446,11 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   applyStaggerToChildren() {
     const staggerValue = this.getStaggerValue();
     const staggerDirection = this.getStaggerDirection();
-    const delayChildren = this.delayChildren;
+    const delayChildren = this.animationOptions.getDelayChildren(
+      this.getVariant(this.animate),
+      this.transition,
+      this.delayChildren
+    );
     const parentDelay = (((this.transition as TransitionOptions)?.delay) ?? 0) as number;
 
     const childDirectives = this.childrenToPlay();
@@ -1087,21 +1093,11 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
 
         let pending: any = null;
         if (childDirectives.length > 0) {
-          pending = this.schedule(() => {
-            const staggerValue = this.getStaggerValue();
-            childDirectives.forEach((child, index) => {
-              const childAnimateStyles = child.extractStyleProperties(child.getVariant(child.animate));
-              const options: any = child.getAnimationOptions();
-              options.delay = index * staggerValue;
-              child.animateSelf(childAnimateStyles, options);
-            });
-
-            const parentAnimateStyles = extractStyleProperties(this.getVariant(this.animate));
-            if (Object.keys(parentAnimateStyles).length > 0) {
-              const parentOptions = this.getAnimationOptions();
-              this.animateSelf(parentAnimateStyles, parentOptions);
-            }
-          }, MOTION_DEFAULTS.STAGGER_TIMEOUT);
+          // Same orchestration as an on-load parent: stagger slots, delayChildren,
+          // each child's own delay, and nested children played by their parent.
+          // (Previously each child was animated flat, so grandchildren never
+          // played and the children's own delays were dropped.)
+          pending = this.schedule(() => this.applyStaggerToChildren(), MOTION_DEFAULTS.STAGGER_TIMEOUT);
         }
 
         if (this.runInViewRepeat === 'always') {
