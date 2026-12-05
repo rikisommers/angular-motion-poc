@@ -1071,7 +1071,14 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
 
   private setupMotionOneInView() {
     const margin = this.offset || MOTION_DEFAULTS.INVIEW_MARGIN;
-    if (this.motionChildren.length > 0 && !this.isChild) {
+    // A root in-view element drives its children. So does a nested one that its
+    // parent left to watch its own visibility (not a staggered child): without
+    // this its children (e.g. split-text letters) never played.
+    if (this.motionChildren.length > 0 && (!this.isChild || !this.isStaggeredChild)) {
+      if (this.isChild) {
+        this.initChildren();
+        this.motionChildren.forEach(child => (child.isStaggeredChild = true));
+      }
       this.setupStaggerParentInView(margin);
     } else if (!this.isStaggeredChild) {
       this.setupIndividualElementInView(margin);

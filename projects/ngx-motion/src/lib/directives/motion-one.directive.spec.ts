@@ -171,6 +171,23 @@ class ProjectionHost {
   @ViewChild(CardComponent) card!: CardComponent;
 }
 
+@Component({
+  standalone: true,
+  imports: [MotionOneDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <div motionone runInView="once" [initial]="{}" [animate]="{}" [transition]="{ staggerChildren: 0.05 }">
+      <div motionone [initial]="{ opacity: 0 }" [animate]="{ opacity: 1 }" [transition]="{ duration: 0.1 }">
+        <span motionone runInView="once" [initial]="{}" [animate]="{}" [transition]="{ staggerChildren: 0.02 }">
+          <i motionone class="leaf" [initial]="{ opacity: 0 }" [animate]="{ opacity: 1 }" [transition]="{ duration: 0.1 }">a</i>
+          <i motionone class="leaf" [initial]="{ opacity: 0 }" [animate]="{ opacity: 1 }" [transition]="{ duration: 0.1 }">b</i>
+        </span>
+      </div>
+    </div>
+  `
+})
+class NestedInViewHost {}
+
 describe('ngx-motion', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({});
@@ -179,6 +196,13 @@ describe('ngx-motion', () => {
   afterEach(() => document.body.querySelectorAll('[ng-version], .ng-star-inserted').forEach(n => n.remove()));
 
   describe('stagger', () => {
+    it('plays the children of an in-view element nested inside an in-view group', async () => {
+      const fixture = create(NestedInViewHost);
+      await sleep(1200);
+      const leaves = Array.from(fixture.nativeElement.querySelectorAll('.leaf')) as Element[];
+      leaves.forEach(leaf => expect(opacity(leaf)).toBeGreaterThan(0.9));
+    });
+
     it('animates children together when staggerChildren is not set (default 0)', async () => {
       const fixture = create(StaggerHost);
       await sleep(250);

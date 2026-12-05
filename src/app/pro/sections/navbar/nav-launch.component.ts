@@ -1,18 +1,18 @@
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { MotionIfDirective, MotionOneDirective } from 'ngx-motion';
 import { EASE_OUT, PRESS } from '../../shared/motion-presets';
-import { ProBrandComponent, ProButtonComponent, ProThemeToggleComponent } from '../../ui';
+import { ProBrandComponent, ProButtonComponent, ProScrollProgressComponent, ProThemeToggleComponent } from '../../ui';
 
 export interface NavLink { label: string; href: string }
 
 /**
- * Sticky, blurred top bar with a theme toggle. On narrow screens the links
+ * Sticky, blurred top bar with a theme toggle and an optional scroll-progress bar. On narrow screens the links
  * collapse into a panel that drops in with its links staggered, and leaves with
  * an exit animation.
  */
 @Component({
   selector: 'pro-nav-launch',
-  imports: [MotionOneDirective, MotionIfDirective, ProBrandComponent, ProButtonComponent, ProThemeToggleComponent],
+  imports: [MotionOneDirective, MotionIfDirective, ProBrandComponent, ProButtonComponent, ProScrollProgressComponent, ProThemeToggleComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(keydown.escape)': 'closeOnEscape($event)' },
   styles: [`
@@ -24,6 +24,7 @@ export interface NavLink { label: string; href: string }
     .links a { padding: 8px 12px; border-radius: 8px; font-size: 14px; color: var(--pro-muted); transition: color .2s, background .2s; }
     .links a:hover { color: var(--pro-fg); background: var(--pro-surface-2); }
     .actions { display: flex; align-items: center; gap: 8px; }
+    .progress { margin-bottom: -1px; }
     .burger { display: none; position: relative; width: 40px; height: 40px; border: 1px solid var(--pro-border); border-radius: 10px; background: transparent;
       cursor: pointer; place-items: center; }
     .burger span { position: absolute; width: 16px; height: 1.5px; background: var(--pro-fg); border-radius: 2px; }
@@ -47,7 +48,7 @@ export interface NavLink { label: string; href: string }
         </div>
         <div class="actions">
           <pro-theme-toggle />
-          <a class="desk" proButton="ghost" size="sm" href="#">Sign in</a>
+          @if (secondaryCta()) { <a class="desk" proButton="ghost" size="sm" href="#">{{ secondaryCta() }}</a> }
           <a class="desk" proButton="primary" size="sm" href="#">{{ cta() }}</a>
           <button class="burger" type="button" (click)="open.set(!open())"
             [attr.aria-expanded]="open()" aria-controls="pro-nav-panel" [attr.aria-label]="open() ? 'Close menu' : 'Open menu'">
@@ -56,6 +57,7 @@ export interface NavLink { label: string; href: string }
           </button>
         </div>
       </nav>
+      @if (progress()) { <pro-scroll-progress class="progress" /> }
     </div>
     <div *motionIf="open()">
       <div id="pro-nav-panel" class="panel" motionone
@@ -73,6 +75,10 @@ export interface NavLink { label: string; href: string }
 export class ProNavLaunchComponent {
   readonly brand = input('Beacon');
   readonly cta = input('Start free');
+  /** Ghost link before the CTA; empty to hide. */
+  readonly secondaryCta = input('Sign in');
+  /** Show a scroll-progress bar along the bottom edge. */
+  readonly progress = input(false);
   readonly links = input<NavLink[]>([
     { label: 'Product', href: '#features' },
     { label: 'Pricing', href: '#pricing' },

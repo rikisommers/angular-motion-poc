@@ -49,6 +49,7 @@ export class CardComponent {}
 - **Gestures:** `whileHover`, `whileTap` and `whileFocus` animate in and spring back out.
 - **Stagger orchestration:** `staggerChildren`, `delayChildren` and `staggerDirection`. Nested parents orchestrate their own children.
 - **Scroll / in-view:** `runInView="once"` or `"always"`, and `whileInView`.
+- **Scroll-linked values:** `[motionScroll]` maps scroll progress to styles (parallax, progress bars, pinned sections) and exposes `progress()` and `velocity()` signals.
 - **Exit animations:** `*motionIf` and `*motionPresence` keep elements in the DOM until their exit animation finishes. If shown again mid-exit, they animate back in.
 - **Variants:** named, reusable animation states.
 - **Timelines:** sequence several steps on one element.
@@ -186,6 +187,44 @@ export class TimelineExample {
 }
 ```
 
+### Scroll-Linked Values
+`motionScroll` spreads style keyframes across a scroll range, like Framer Motion's `useScroll` + `useTransform`. The keyframes run as a scroll-driven animation (the browser's ScrollTimeline where available), so scrolling never triggers change detection.
+
+```typescript
+import { MotionScrollDirective, SCROLL_THROUGH } from '@hilux/ngx-motion';
+
+@Component({
+  imports: [MotionScrollDirective],
+  template: `
+    <!-- Page progress bar -->
+    <div class="bar" [motionScroll]="{ scaleX: [0, 1] }" scrollTarget="container"></div>
+
+    <!-- Parallax: rises 120px and fades while it crosses the viewport -->
+    <img src="hero.png" [motionScroll]="{ y: [0, -120], opacity: [1, 0] }">
+
+    <!-- Pinned section: read progress as a signal -->
+    <section motionScroll #story="motionScroll" [scrollOffset]="through" style="height: 300vh">
+      <div style="position: sticky; top: 0">{{ story.progress() | percent }}</div>
+    </section>
+  `
+})
+export class ScrollExample {
+  through = SCROLL_THROUGH; // ['start start', 'end end']
+}
+```
+
+| Input | Default | |
+|---|---|---|
+| `motionScroll` | none | Keyframes per style, e.g. `{ y: [0, -100] }`. Leave empty to only track progress. |
+| `scrollTarget` | `'self'` | Element to track, or `'container'` for the whole scroll container. |
+| `scrollContainer` | `'auto'` | Nearest scrollable ancestor, `'page'`, or an element. A scrolling ancestor must be positioned (`position: relative`). |
+| `scrollOffset` | `['start end', 'end start']` | Start and end of the range, in Motion's offset syntax. |
+| `scrollAxis` | `'y'` | `'x'` for horizontal scrollers. |
+| `scrollTransition` | none | Extra options for the keyframes, e.g. `{ times: [0, 0.3, 1] }` or `{ ease: 'easeOut' }`. |
+| `respectReducedMotion` | `true` | With reduced motion the keyframes are not applied. Progress is still tracked. |
+
+`progress()` (0 to 1) and `velocity()` (px/s) are signals on the directive (`exportAs: 'motionScroll'`). Reading them in a template re-renders that view as you scroll, so keep those reads small.
+
 ## Angular Control Flow Integration
 
 Angular's control flow (`@if`, `@for`, etc.) removes elements immediately from the DOM when conditions change. To support exit animations, `@hilux/ngx-motion` provides structural directives that manage the animation lifecycle.
@@ -276,6 +315,10 @@ The directives work seamlessly with Angular's new control flow syntax:
 | `<AnimatePresence>` | `*motionIf` or `*motionPresence` |
 
 ## Changelog
+
+**Unreleased**
+- New `motionScroll` directive for scroll-linked values: keyframes mapped to scroll progress, plus `progress()` and `velocity()` signals. See [Scroll-Linked Values](#scroll-linked-values).
+- A `runInView` element nested inside another motion parent now plays its own children when it scrolls into view. Before, only the element itself animated (so, for example, split-text letters inside an in-view group never appeared).
 
 **2.0.1**
 - `delayChildren` set inside `[transition]` is now honoured, as in Framer Motion. Before, only the `[delayChildren]` input was read.
@@ -402,7 +445,7 @@ No. Animations, timers and gesture listeners run outside Angular's zone.
 Put `motionone` on each `@for` item for enter animations. Wrap items in `*motionPresence` (or `*motionIf`) to animate them out before they are removed. See the [Dynamic List example](https://rikisommers.github.io/angular-motion-poc/examples/dynamic-list).
 
 ### How do I animate on scroll?
-Add `runInView="once"` to play `animate` the first time the element scrolls into view. Use `runInView="always"` to reset it when it leaves and replay it when it returns. See the [Run In View example](https://rikisommers.github.io/angular-motion-poc/examples/in-view).
+Add `runInView="once"` to play `animate` the first time the element scrolls into view. Use `runInView="always"` to reset it when it leaves and replay it when it returns. See the [Run In View example](https://rikisommers.github.io/angular-motion-poc/examples/in-view). To tie styles to the scroll position itself (parallax, progress bars, pinned sections), use [`motionScroll`](#scroll-linked-values).
 
 ## Project Structure
 

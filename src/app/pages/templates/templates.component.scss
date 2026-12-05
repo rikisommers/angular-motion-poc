@@ -1,6 +1,6 @@
 :host { display: block; }
 
-.templates-page { height: 100vh; overflow-y: auto; overflow-x: hidden; }
+.templates-page { position: relative; height: 100vh; overflow-y: auto; overflow-x: hidden; }
 .shell { max-width: 1200px; margin: 0 auto; padding: 120px 24px 120px; }
 
 .intro {
@@ -70,7 +70,8 @@
   p { margin-top: 4px; color: var(--pro-muted); font-size: 14px; line-height: 1.5; max-width: 620px; }
 }
 .block__frame {
-  position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--pro-border); background: var(--pro-bg);
+  /* clip, not hidden: hidden would become the scroll container and break sticky (pinned) previews */
+  position: relative; border-radius: 16px; overflow: clip; border: 1px solid var(--pro-border); background: var(--pro-bg);
   /* A transform makes this the containing block for fixed/sticky children of the preview */
   transform: translateZ(0);
 }

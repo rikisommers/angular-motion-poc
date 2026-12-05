@@ -23,11 +23,13 @@ import { ProBrandComponent, ProStatusDotComponent } from '../../ui';
       <nav aria-label="Footer">
         @for (l of links(); track l) { <a href="#">{{ l }}</a> }
       </nav>
-      <span class="ok"><pro-status-dot [size]="8" />All systems operational</span>
+      @if (note()) { <span class="ok"><pro-status-dot [size]="8" />{{ note() }}</span> }
     </footer>
   `,
 })
 export class ProFooterMinimalComponent {
   readonly brand = input('Beacon');
   readonly links = input(['Pricing', 'Docs', 'Changelog', 'Privacy', 'Terms']);
+  /** Status line with a live dot; empty to hide. */
+  readonly note = input('All systems operational');
 }
