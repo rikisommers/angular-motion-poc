@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { BlockExampleComponent } from '../../components/blocks/block-example/block-example.component';
 import { MotionOneDirective } from 'ngx-motion';
 import { TimelineStep } from 'ngx-motion';
 
 @Component({
   selector: 'app-timeline-example',
-  imports: [CommonModule, BlockExampleComponent, MotionOneDirective],
+  imports: [BlockExampleComponent, MotionOneDirective],
   templateUrl: './timeline-example.component.html'
 })
 export class TimelineExampleComponent {

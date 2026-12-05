@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, OnDestroy } from '@angular/core';
-import { NgFor, NgClass, NgIf } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { MotionOneDirective } from 'ngx-motion';
 
 export interface NavItem {
@@ -11,7 +11,7 @@ export interface NavItem {
 @Component({
   selector: 'app-page-nav',
   standalone: true,
-  imports: [NgFor, NgClass, NgIf, MotionOneDirective],
+  imports: [NgClass, MotionOneDirective],
   templateUrl: './page-nav.component.html',
   styleUrl: './page-nav.component.scss'
 })

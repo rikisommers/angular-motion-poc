@@ -1,5 +1,5 @@
 import { Component, ViewChild, ViewChildren, QueryList } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { BlockExampleComponent } from '../../components/blocks/block-example/block-example.component';
 import { BlockCodeComponent} from '../../components/blocks/block-code/block-code.component';
 import { MotionOneDirective, MotionIfDirective, MotionPresenceDirective } from 'ngx-motion';
@@ -7,7 +7,7 @@ import { PageNavComponent, NavItem } from '../../components/navigation/page-nav/
 
 @Component({
   selector: 'app-docs',
-  imports: [CommonModule, BlockExampleComponent, BlockCodeComponent, MotionOneDirective, MotionIfDirective, MotionPresenceDirective, PageNavComponent],
+  imports: [BlockExampleComponent, BlockCodeComponent, MotionOneDirective, MotionIfDirective, MotionPresenceDirective, PageNavComponent],
   templateUrl: './docs.component.html',
   styleUrl: './docs.component.scss'
 })

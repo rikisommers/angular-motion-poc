@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter, ElementRef, HostListener, OnChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 
 export type ButtonType =
   | 'primary'
@@ -18,7 +18,7 @@ export type SpinnerType = 'default' | 'secondary' | 'error';
 
 @Component({
   selector: 'app-button',
-  imports: [CommonModule],
+  imports: [],
   standalone: true,
   templateUrl: './button.component.html',
   styleUrl: './button.component.scss'

@@ -1,5 +1,5 @@
 import { Component, Input, ViewChild, ElementRef, AfterViewInit, OnChanges, SimpleChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import * as shiki from 'shiki';
 import type { Highlighter } from 'shiki';
 import {ButtonComponent} from '../../base/button/button.component';
@@ -7,7 +7,7 @@ import { ToastService } from '../../../services/toast.service';
 
 @Component({
   selector: 'block-code',
-  imports: [CommonModule, ButtonComponent],
+  imports: [ButtonComponent],
   standalone: true,
   templateUrl: './block-code.component.html',
   styleUrl: './block-code.component.scss'

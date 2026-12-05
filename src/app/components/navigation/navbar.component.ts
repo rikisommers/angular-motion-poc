@@ -2,7 +2,7 @@ import { Component, Input, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { ThemeService } from '../../services/theme.service';
 import { AudioService } from '../../services/audio.service';
-import {CommonModule, NgOptimizedImage} from '@angular/common';
+import { NgOptimizedImage } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { NavbarAwwwardsComponent } from './variants/navbar-awwwards.component';
 import { NavbarApplauseComponent } from './variants/navbar-applause.component';
@@ -23,12 +23,11 @@ interface Page {
   styleUrl: './navbar.component.scss',
   standalone: true,
   imports: [
-    CommonModule,
     RouterModule,
     NavbarAwwwardsComponent,
     NavbarApplauseComponent,
     NgOptimizedImage
-  ]
+]
 })
 export class NavbarComponent implements OnInit {
 

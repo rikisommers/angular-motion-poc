@@ -1,5 +1,5 @@
 import { Component, ViewChild, ViewChildren, QueryList, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { RouterOutlet, RouterLink, RouterLinkActive, Router, ActivatedRoute, NavigationEnd } from '@angular/router';
 import { BlockExampleComponent } from '../../components/blocks/block-example/block-example.component';
 import { MotionOneDirective } from 'ngx-motion';
@@ -14,7 +14,7 @@ interface Breadcrumb {
 
 @Component({
   selector: 'app-examples',
-  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, BlockExampleComponent, MotionOneDirective, PageNavComponent, TileComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, BlockExampleComponent, MotionOneDirective, PageNavComponent, TileComponent],
   templateUrl: './examples.component.html',
   styleUrl: './examples.component.scss'
 })

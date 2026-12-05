@@ -1,5 +1,5 @@
 import { Component, Input, TemplateRef, ViewChild, AfterViewChecked, ElementRef, ChangeDetectorRef, OnInit, OnChanges, SimpleChanges, ContentChild, AfterContentInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { RouterLink } from '@angular/router';
 import { ButtonComponent } from '../../base/button/button.component';
 import { DialogComponent } from '../../base/dialog/dialog.component';
@@ -7,7 +7,7 @@ import { BlockCodeComponent } from '../block-code/block-code.component';
 
 @Component({
   selector: 'block-example',
-  imports: [ CommonModule, RouterLink, ButtonComponent, DialogComponent, BlockCodeComponent],
+  imports: [RouterLink, ButtonComponent, DialogComponent, BlockCodeComponent],
   standalone:true,
   templateUrl: './block-example.component.html',
   styleUrl: './block-example.component.scss'

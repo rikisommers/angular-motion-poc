@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { BlockExampleComponent } from '../../components/blocks/block-example/block-example.component';
 import { MotionOneDirective } from 'ngx-motion';
 
 @Component({
   selector: 'app-focus-tap-example',
-  imports: [CommonModule, BlockExampleComponent, MotionOneDirective],
+  imports: [BlockExampleComponent, MotionOneDirective],
   templateUrl: './focus-tap-example.component.html'
 })
 export class FocusTapExampleComponent {

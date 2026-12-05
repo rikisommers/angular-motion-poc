@@ -1,6 +1,6 @@
 import { Component, Input, Output, EventEmitter, ElementRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
+
 import { RouterModule } from '@angular/router';
 import { MotionOneDirective } from 'ngx-motion';
 
@@ -24,7 +24,7 @@ interface Theme {
   selector: 'app-navbar-applause',
   templateUrl: './navbar-applause.component.html',
   standalone: true,
-  imports: [CommonModule, RouterModule, MotionOneDirective]
+  imports: [RouterModule, MotionOneDirective]
 })
 export class NavbarApplauseComponent {
   @Input() pages: Page[] = [];

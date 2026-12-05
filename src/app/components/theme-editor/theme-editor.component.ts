@@ -1,14 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+
 import { ThemeService } from '../../services/theme.service';
-import { NgFor } from '@angular/common';
+
 import { textAnimationThemes, textHighlightThemes, heroBackgroundThemes, heroCssGradientThemes, heroCssGradientRadialPositionThemes} from '../../utils/theme';
 
 @Component({
   selector: 'app-theme-editor',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule],
   templateUrl: './theme-editor.component.html',
   styleUrls: ['./theme-editor.component.scss'],
 })
