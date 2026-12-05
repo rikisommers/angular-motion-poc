@@ -5,7 +5,8 @@ import { isPlatformBrowser, NgComponentOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { MotionOneDirective } from 'ngx-motion';
-import { ProPageDirective } from '../../pro/shared/pro-page';
+import { ProPageDirective, ProTheme, ProThemeService } from '../../pro/shared/pro-page';
+import { ProBadgeComponent, ProButtonComponent, ProChoiceChipsComponent, ProSegment, ProSegmentedComponent } from '../../pro/ui';
 import { ProWhenVisibleDirective } from '../../pro/shared/when-visible.directive';
 import { COMPONENTS, ProBlock, SECTIONS, TEMPLATES } from '../../pro/registry';
 
@@ -17,7 +18,8 @@ type Tab = 'templates' | 'sections' | 'components';
  */
 @Component({
   selector: 'app-templates',
-  imports: [RouterLink, NgComponentOutlet, MotionOneDirective, ProPageDirective, ProWhenVisibleDirective],
+  imports: [RouterLink, NgComponentOutlet, MotionOneDirective, ProPageDirective, ProWhenVisibleDirective,
+    ProBadgeComponent, ProButtonComponent, ProChoiceChipsComponent, ProSegmentedComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './templates.component.html',
   styleUrl: './templates.component.scss',
@@ -27,6 +29,14 @@ export class TemplatesComponent implements OnDestroy {
   private readonly thumbs = viewChildren<ElementRef<HTMLElement>>('thumb');
   private resize?: ResizeObserver;
   private readonly sanitizer = inject(DomSanitizer);
+
+  readonly themes = inject(ProThemeService);
+  /**
+   * Theme the previews render in. The gallery chrome stays dark; templates
+   * and live thumbnails follow the same stored choice, so opening one keeps it.
+   */
+  readonly previewTheme = computed<ProTheme>(() => this.themes.choice() ?? 'dark');
+  readonly themeOptions: ProSegment<ProTheme>[] = [{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }];
 
   readonly templates = TEMPLATES;
   readonly components = COMPONENTS;

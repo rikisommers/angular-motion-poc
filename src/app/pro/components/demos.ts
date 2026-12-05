@@ -27,7 +27,7 @@ export class SplitTextDemo {}
 
 @Component({
   selector: 'pro-demo-typewriter', imports: [ProTypewriterComponent], changeDetection: ChangeDetectionStrategy.OnPush, styles: [STAGE],
-  template: `<span class="t">Built for <span style="color:var(--pro-accent)"><pro-typewriter [words]="['deploys', 'incidents', 'launches']" /></span></span>`,
+  template: `<span class="t">Built for <span style="color:var(--pro-accent-ink)"><pro-typewriter [words]="['deploys', 'incidents', 'launches']" /></span></span>`,
 })
 export class TypewriterDemo {}
 
@@ -57,7 +57,7 @@ export class GradientDemo {}
 
 @Component({
   selector: 'pro-demo-rotating', imports: [ProRotatingWordsComponent], changeDetection: ChangeDetectionStrategy.OnPush, styles: [STAGE],
-  template: `<span class="t">Made for<br><span style="color:var(--pro-accent)"><pro-rotating-words align="center" [words]="['startups', 'platforms', 'agencies', 'you']" /></span></span>`,
+  template: `<span class="t">Made for<br><span style="color:var(--pro-accent-ink)"><pro-rotating-words align="center" [words]="['startups', 'platforms', 'agencies', 'you']" /></span></span>`,
 })
 export class RotatingDemo {}
 

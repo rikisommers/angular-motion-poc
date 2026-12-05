@@ -32,7 +32,7 @@ import { MotionOneDirective } from 'ngx-motion';
 })
 export class ProGradientTextComponent {
   readonly base = input('var(--pro-fg, #fafafa)');
-  readonly highlight = input('var(--pro-accent, #fff312)');
+  readonly highlight = input('var(--pro-accent-ink, #fff312)');
   /** Seconds per sweep. */
   readonly duration = input(2.4);
   /** Seconds between sweeps. */

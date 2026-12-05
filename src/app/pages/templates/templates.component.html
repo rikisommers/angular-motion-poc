@@ -1,9 +1,9 @@
-<div class="templates-page" proPage>
+<div class="templates-page" proPage="dark" [followChoice]="false">
   <div class="shell">
 
     <header class="intro" motionone [transition]="{ staggerChildren: 0.08 }">
       <span class="eyebrow" motionone [initial]="{ opacity: 0, y: 8 }" [animate]="{ opacity: 1, y: 0 }" [transition]="{ duration: 0.5 }">
-        <span class="pro-tag">Pro</span> Preview
+        <pro-badge>Pro</pro-badge> Preview
       </span>
       <h1 motionone [initial]="{ opacity: 0, y: 12 }" [animate]="{ opacity: 1, y: 0 }" [transition]="{ duration: 0.6 }">Templates</h1>
       <p motionone [initial]="{ opacity: 0, y: 12 }" [animate]="{ opacity: 1, y: 0 }" [transition]="{ duration: 0.6 }">
@@ -12,6 +12,7 @@
       </p>
     </header>
 
+    <div class="bar">
     <!-- Segmented tabs; the highlight springs to the selected one -->
     <div class="tabs" role="tablist" aria-label="Content type">
       <span class="tabs__thumb" aria-hidden="true" motionone
@@ -20,9 +21,14 @@
       @for (t of tabs; track t.id) {
         <button type="button" role="tab" [id]="'tab-' + t.id" [attr.aria-selected]="tab() === t.id" [attr.aria-controls]="'panel-' + t.id"
           (click)="select(t.id)">
-          {{ t.label }} <span class="count">{{ t.count }}</span>
+          {{ t.label }} <span class="tab-count">{{ t.count }}</span>
         </button>
       }
+    </div>
+    <div class="preview-theme">
+      <span id="preview-theme-label">Preview in</span>
+      <pro-segmented label="Preview theme" [options]="themeOptions" [value]="previewTheme()" (valueChange)="themes.set($event)" />
+    </div>
     </div>
 
     @switch (tab()) {
@@ -30,7 +36,7 @@
         <section id="panel-templates" role="tabpanel" aria-labelledby="tab-templates" class="panel">
           @for (t of templates; track t.id) {
             <article class="template" motionone [initial]="{ opacity: 0, y: 16 }" [animate]="{ opacity: 1, y: 0 }" [transition]="{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }">
-              <a class="template__thumb" #thumb [routerLink]="t.route" [attr.aria-label]="'Open the ' + t.title + ' template'">
+              <a class="template__thumb" #thumb [attr.data-pro-theme]="previewTheme()" [routerLink]="t.route" [attr.aria-label]="'Open the ' + t.title + ' template'">
                 <iframe [src]="frameSrc[t.id]" title="" tabindex="-1" loading="lazy" aria-hidden="true"
                   [style.width.px]="thumbWidth" [style.height.px]="thumbWidth * 0.625" [style.transform]="'scale(' + thumbScale() + ')'"></iframe>
                 <span class="template__open">Open live template →</span>
@@ -38,13 +44,13 @@
               <div class="template__body">
                 <div class="row">
                   <h2>{{ t.title }}</h2>
-                  @if (t.tier === 'pro') { <span class="pro-tag">Pro</span> }
+                  @if (t.tier === 'pro') { <pro-badge>Pro</pro-badge> }
                 </div>
                 <p>{{ t.description }}</p>
                 <ul class="uses">
                   @for (s of t.pages ?? sectionTitles(t.sections); track s) { <li>{{ s }}</li> }
                 </ul>
-                <a class="btn" [routerLink]="t.route">View template</a>
+                <a class="open" proButton="accent" [routerLink]="t.route">View template</a>
               </div>
             </article>
           }
@@ -54,21 +60,17 @@
 
       @case ('sections') {
         <section id="panel-sections" role="tabpanel" aria-labelledby="tab-sections" class="panel">
-          <div class="chips" role="group" aria-label="Filter by category">
-            @for (c of categories; track c) {
-              <button type="button" [attr.aria-pressed]="category() === c" (click)="category.set(c)">{{ c }}</button>
-            }
-          </div>
+          <pro-choice-chips label="Filter by category" [options]="categories" [(value)]="category" />
           @for (s of sections(); track s.id) {
             <article class="block" [id]="s.id">
               <div class="block__head">
                 <div>
-                  <div class="row"><h2>{{ s.title }}</h2>@if (s.tier === 'pro') { <span class="pro-tag">Pro</span> }</div>
+                  <div class="row"><h2>{{ s.title }}</h2>@if (s.tier === 'pro') { <pro-badge>Pro</pro-badge> }</div>
                   <p>{{ s.description }}</p>
                 </div>
                 <ul class="uses">@for (u of s.uses; track u) { <li>{{ u }}</li> }</ul>
               </div>
-              <div class="block__frame">
+              <div class="block__frame" [attr.data-pro-theme]="previewTheme()">
                 <ng-container *proWhenVisible="'520px'"><ng-container *ngComponentOutlet="s.component" /></ng-container>
               </div>
             </article>
@@ -80,7 +82,7 @@
         <section id="panel-components" role="tabpanel" aria-labelledby="tab-components" class="panel grid">
           @for (c of components; track c.id) {
             <article class="block block--small">
-              <div class="block__frame">
+              <div class="block__frame" [attr.data-pro-theme]="previewTheme()">
                 <ng-container *proWhenVisible="'220px'">
                   @for (k of [replayKey(c)]; track k) { <ng-container *ngComponentOutlet="c.component" /> }
                 </ng-container>
@@ -89,7 +91,7 @@
                 </button>
               </div>
               <div class="block__foot">
-                <div class="row"><h2>{{ c.title }}</h2>@if (c.tier === 'pro') { <span class="pro-tag">Pro</span> }</div>
+                <div class="row"><h2>{{ c.title }}</h2>@if (c.tier === 'pro') { <pro-badge>Pro</pro-badge> }</div>
                 <p>{{ c.description }}</p>
               </div>
             </article>

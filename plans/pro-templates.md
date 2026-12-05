@@ -200,6 +200,18 @@ Not done yet:
 - Per-item docs pages.
 - Lighthouse pass.
 
+### Light/dark themes and UI primitives (December 2026): built
+
+- **Themes:** `pro-theme.scss` defines a dark and a light token set, scoped by `data-pro-theme`, so they nest.
+  - `proPage="dark|light"` sets a page's default theme. The visitor's choice (`ProThemeService`, stored under `localStorage['pro-theme']` and synced across iframes) overrides it.
+  - `pro-theme-toggle` flips the theme.
+  - Launch defaults to dark and Studio to light; Studio has its own warm palette for each theme.
+  - Accent-coloured text uses `--pro-accent-ink`, which darkens in light mode; `--pro-accent` is for fills.
+- **Primitives** (`src/app/pro/ui`): button, badge, eyebrow, brand, status dot, avatar, card, check list, segmented, email capture, accordion, section, section header, reveal / reveal group, theme toggle, choice chips and arrow link.
+  - Every section and template page is composed from these, plus the text-effect components.
+  - Sections take their copy as inputs.
+- **Gallery:** the chrome stays dark (`[followChoice]="false"`). A "Preview in Dark / Light" switch themes section frames, component frames and live thumbnails, and an opened template keeps the same choice.
+
 
 ## 8. Decisions needed
 

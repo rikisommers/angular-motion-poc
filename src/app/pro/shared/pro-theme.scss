@@ -1,10 +1,17 @@
 /*
- * ngx-motion Pro design tokens.
- * Every Pro section and component reads colours, radii and type from these
- * variables, so a project can re-theme the whole set by overriding them on
- * `.pro` (or any ancestor).
+ * ngx-motion Pro design tokens, in a dark and a light set.
+ *
+ * Every Pro primitive, section and template reads colours, radii and type from
+ * these variables. Themes are scoped by attribute, so they nest: put
+ * data-pro-theme="dark" on any element inside a light page (the terminal in
+ * the terminal hero does this) and everything inside it switches.
+ *
+ * To re-brand, override the variables on `.pro`, on a theme selector, or on any
+ * element: tokens cascade, so a section can carry its own palette (the accent
+ * CTA panel redefines --pro-fg and --pro-bg for its contents).
  */
-.pro {
+.pro,
+[data-pro-theme='dark'] {
   --pro-bg: #0a0a0a;
   --pro-surface: #141414;
   --pro-surface-2: #1a1a1a;
@@ -13,8 +20,35 @@
   --pro-fg: #fafafa;
   --pro-muted: #a1a1aa;
   --pro-subtle: #71717a;
+  /* Accent for fills (buttons, tags, panels); accent-ink for accent-coloured text */
   --pro-accent: #fff312;
   --pro-accent-fg: #09090b;
+  --pro-accent-ink: #fff312;
+  --pro-success: #3ddc84;
+  --pro-danger: #ff5c5c;
+  --pro-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+[data-pro-theme='light'] {
+  --pro-bg: #fafaf9;
+  --pro-surface: #ffffff;
+  --pro-surface-2: #f4f4f5;
+  --pro-border: #e4e4e7;
+  --pro-border-strong: #d4d4d8;
+  --pro-fg: #0a0a0a;
+  --pro-muted: #52525b;
+  --pro-subtle: #71717a;
+  --pro-accent: #fff312;
+  --pro-accent-fg: #09090b;
+  --pro-accent-ink: #6b6400;
+  --pro-success: #16a34a;
+  --pro-danger: #dc2626;
+  --pro-shadow: 0 24px 60px -24px rgba(24, 24, 27, 0.25);
+  color-scheme: light;
+}
+
+.pro {
   --pro-radius: 16px;
   --pro-radius-sm: 10px;
   --pro-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -22,18 +56,23 @@
   background: var(--pro-bg);
   color: var(--pro-fg);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
 
-  h1, h2, h3, h4, h5, h6 { color: inherit; margin: 0; }
-  p { margin: 0; }
-  a { color: inherit; text-decoration: none; }
-  button { font: inherit; color: inherit; }
+  /* Zero-specificity resets, so component styles always win */
+  :where(h1, h2, h3, h4, h5, h6) { color: inherit; margin: 0; }
+  :where(p) { margin: 0; }
+  :where(a) { color: inherit; text-decoration: none; }
+  :where(button) { font: inherit; color: inherit; }
 
   :focus-visible {
-    outline: 2px solid var(--pro-accent);
+    outline: 2px solid var(--pro-fg);
     outline-offset: 3px;
     border-radius: 6px;
   }
 }
+
+/* A nested theme scope paints its own text colour */
+.pro [data-pro-theme] { color: var(--pro-fg); }
 
 /* Screen-reader-only text */
 .pro-sr {
