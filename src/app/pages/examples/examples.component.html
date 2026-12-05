@@ -266,16 +266,15 @@
           [subtitle]="'Animate text with character and word animations.'"
           [tags]="['Fundamentals', 'Text']">
         <div class="flex justify-center items-center w-full h-full">
-          <div
-            motionone
-            [initial]="{ opacity: 0, y: 20 }"
-            [animate]="{ opacity: 1, y: 0 }"
-            [transition]="{ duration: 0.6, ease: 'easeOut', repeat: Infinity, repeatType: 'reverse', repeatDelay: 1 }"
-            class="px-16 py-8 text-lg font-bold text-[#fff] rounded-lg"
-            style="background: linear-gradient(to right, #ec4899, #8b5cf6)"
-          >
-            Text
-          </div>
+          <!-- Letters rise in one after another, then fall away, on a loop -->
+          <span class="flex text-[44px] font-semibold tracking-[-0.03em] text-[#fafafa]" aria-hidden="true">
+            @for (ch of previewLetters; track $index) {
+              <span motionone class="inline-block"
+                [initial]="{ opacity: 0, y: 18 }"
+                [animate]="{ opacity: 1, y: 0 }"
+                [transition]="{ duration: 0.45, ease: 'easeOut', delay: $index * 0.06, repeat: Infinity, repeatType: 'reverse', repeatDelay: 1.2 }">{{ ch }}</span>
+            }
+          </span>
         </div>
         </app-tile>
       </a>

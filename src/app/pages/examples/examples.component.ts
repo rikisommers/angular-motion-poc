@@ -23,6 +23,9 @@ export class ExamplesComponent implements OnInit {
 
   breadcrumbs: Breadcrumb[] = [];
 
+  /** Letters of the Text Animation tile's looping preview. */
+  readonly previewLetters = 'Motion'.split('');
+
   private routeLabels: { [key: string]: string } = {
     'basic': 'Basic Animation',
     'hover': 'Hover Effects',

@@ -12,9 +12,7 @@
     <span motionone
       [initial]="{ opacity: 0, y: -6 }" [animate]="{ opacity: 1, y: 0 }" [transition]="{ duration: 0.5, ease: 'easeOut' }"
       class="flex gap-12 items-center text-[11px] tracking-[0.18em] uppercase text-gray-500 font-[ui-monospace,SFMono-Regular,Menlo,monospace]">
-      <span class="block w-[24px] h-[1px] bg-[#52525b]"></span>
-      ngx-motion 2.0 · Angular 22
-      <span class="block w-[24px] h-[1px] bg-[#52525b]"></span>
+      ngx-motion 2.0
     </span>
 
     <!-- Words never break internally; the line can wrap between them on narrow screens -->
@@ -42,14 +40,14 @@
         [initial]="{ opacity: 0, y: 8 }" [animate]="{ opacity: 1, y: 0 }"
         [whileHover]="{ y: -1 }" [whileTap]="{ scale: 0.97 }"
         [transition]="{ type: 'spring', stiffness: 400, damping: 30 }"
-        class="flex items-center px-20 h-[44px] text-[14px] font-medium rounded-full bg-[#fafafa] !text-[#09090b] no-underline">
+        class="flex items-center px-20 h-[44px] text-[14px] font-medium rounded-full bg-[#FFF312] !text-[#09090b] no-underline hover:bg-[#fff74d] transition-colors">
         Get started
       </a>
       <a routerLink="/examples" motionone
         [initial]="{ opacity: 0, y: 8 }" [animate]="{ opacity: 1, y: 0 }"
         [whileHover]="{ y: -1 }" [whileTap]="{ scale: 0.97 }"
         [transition]="{ type: 'spring', stiffness: 400, damping: 30 }"
-        class="flex items-center px-20 h-[44px] text-[14px] font-medium rounded-full border border-white/[0.14] !text-[#fafafa] no-underline hover:bg-white/[0.04] transition-colors">
+        class="flex items-center px-20 h-[44px] text-[14px] font-medium rounded-full border border-[#FFF312]/40 !text-[#FFF312] no-underline hover:bg-[#FFF312]/[0.08] hover:border-[#FFF312]/70 transition-colors">
         Examples
       </a>
       <button type="button" motionone (click)="copyInstall()"
