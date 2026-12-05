@@ -39,7 +39,7 @@ Install: `npm install @hilux/ngx-motion motion`, then add `MotionOneDirective` t
 - [Scroll-triggered animation](https://rikisommers.github.io/angular-motion-poc/examples/in-view): Play animations when elements scroll into view in Angular with ngx-motion runInView: once, or every time they re-enter.
 - [Showcase](https://rikisommers.github.io/angular-motion-poc/examples/showcase): One scene combining everything ngx-motion does in Angular: nested stagger, per-letter springs, hover and tap gestures, animated selection and exit-then-replay.
 - [Route transitions: elements](https://rikisommers.github.io/angular-motion-poc/examples/routing/overview): Page elements stagger out before the router swaps the page (canDeactivate guard), and the next page's elements stagger in.
-- [Route transitions: page](https://rikisommers.github.io/angular-motion-poc/examples/routing-page/overview): The outgoing page tilts back under a wipe panel, which then reveals the next page and its staggered elements.
+- [Route transitions: page](https://rikisommers.github.io/angular-motion-poc/examples/routing-page/overview): A canDeactivate guard holds navigation while the page container animates out under a cover panel; the router swaps routes, then the new page is revealed and its elements stagger in.
 
 ## Optional
 
