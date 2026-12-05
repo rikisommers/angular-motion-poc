@@ -134,6 +134,43 @@ class SpringHost {
   @ViewChild(MotionOneDirective) dir!: MotionOneDirective;
 }
 
+/** A component that renders projected content inside its own motionone. */
+@Component({
+  selector: 'test-card',
+  standalone: true,
+  imports: [MotionOneDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    @if (true) {
+      <div motionone #inner="motionone" class="card" [initial]="{ opacity: 0 }" [animate]="{ opacity: 1 }"
+        [transition]="{ duration: 0.1, staggerChildren: 0.05 }">
+        <ng-content></ng-content>
+      </div>
+    }
+  `
+})
+class CardComponent {
+  @ViewChild('inner') inner!: MotionOneDirective;
+}
+
+@Component({
+  standalone: true,
+  imports: [MotionOneDirective, CardComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <div motionone #grid="motionone" [transition]="{ staggerChildren: 0.6 }">
+      <test-card>
+        <span motionone class="projected" [initial]="{ opacity: 0 }" [animate]="{ opacity: 1 }" [transition]="{ duration: 0.1 }"></span>
+        <span motionone class="projected" [initial]="{ opacity: 0 }" [animate]="{ opacity: 1 }" [transition]="{ duration: 0.1 }"></span>
+      </test-card>
+    </div>
+  `
+})
+class ProjectionHost {
+  @ViewChild('grid') grid!: MotionOneDirective;
+  @ViewChild(CardComponent) card!: CardComponent;
+}
+
 describe('ngx-motion', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({});
@@ -160,6 +197,19 @@ describe('ngx-motion', () => {
       expect(opacity(third)).toBeGreaterThan(0.9);
     });
 
+    it("adds a child's own transition.delay to its stagger slot", async () => {
+      const fixture = TestBed.createComponent(StaggerHost);
+      fixture.componentInstance.parentTransition = {};
+      fixture.componentInstance.childTransition = { duration: 0.1, delay: 0.5 };
+      document.body.appendChild(fixture.nativeElement);
+      fixture.detectChanges();
+      const child = fixture.nativeElement.querySelector('.child');
+      await sleep(250);
+      expect(opacity(child)).toBeLessThan(0.1);
+      await sleep(600);
+      expect(opacity(child)).toBeGreaterThan(0.9);
+    });
+
     it('does not mutate the child transition input', async () => {
       const shared = { duration: 0.2, delay: 0.1 };
       const fixture = TestBed.createComponent(StaggerHost);
@@ -179,6 +229,20 @@ describe('ngx-motion', () => {
       expect(Array.from(middle.childMotionDirectives).length).toBe(1);
       await sleep(600);
       expect(opacity(fixture.nativeElement.querySelector('.grandchild'))).toBeGreaterThan(0.9);
+    });
+  });
+
+  describe('content projection', () => {
+    it('projected children belong to the motionone they render inside, not the outer one', async () => {
+      const fixture = create(ProjectionHost);
+      await sleep(50);
+      const { grid, card } = fixture.componentInstance;
+      expect(Array.from(grid.childMotionDirectives)).toEqual([card.inner]);
+      expect(card.inner.childMotionDirectives.length).toBe(2);
+      // The outer stagger (0.6s per child) no longer delays the projected elements
+      await sleep(350);
+      fixture.nativeElement.querySelectorAll('.projected').forEach((el: Element) =>
+        expect(opacity(el)).toBeGreaterThan(0.9));
     });
   });
 
