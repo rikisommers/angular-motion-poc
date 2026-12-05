@@ -6,7 +6,13 @@
     <img  src="assets/angularmotion1--light.svg" alt="logo1">
   </a>
 
-  <ul class="c-navbar__menu" role="menu">
+  <ul class="c-navbar__menu" role="menu" #menuList>
+    @if (pill(); as p) {
+      <li class="c-navbar__pill" aria-hidden="true" motionone
+        [initial]="{ x: p.x, width: p.width, opacity: 0 }"
+        [animate]="{ x: p.x, width: p.width, opacity: 1 }"
+        [transition]="{ type: 'spring', stiffness: 380, damping: 36 }"></li>
+    }
 
 <!--    <li>-->
 <!--      <a routerLink="/work" routerLinkActive="active" class="c-navbar__menuitem">Work</a>-->
