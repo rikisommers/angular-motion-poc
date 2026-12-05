@@ -1,9 +1,10 @@
-import { Component, Input, OnInit, OnDestroy, ViewChild, ElementRef, Output, EventEmitter } from '@angular/core';
+import { Component, Input, OnInit, OnDestroy, ViewChild, ElementRef, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-modal',
   standalone:true,
   styleUrl:'./modal.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <dialog #modalDialog [open]="isOpen" class="relative flex flex-col h-vh100]">
       <button class="p-8 bg-red-500 close" (click)="onClose()">X</button>

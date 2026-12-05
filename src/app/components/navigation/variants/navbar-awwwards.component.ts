@@ -1,6 +1,6 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
+
 import { RouterModule } from '@angular/router';
 import { MotionOneDirective } from 'ngx-motion';
 
@@ -24,7 +24,8 @@ interface Theme {
   selector: 'app-navbar-awwwards',
   templateUrl: './navbar-awwwards.component.html',
   standalone: true,
-  imports: [CommonModule, RouterModule, MotionOneDirective]
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [RouterModule, MotionOneDirective]
 })
 export class NavbarAwwwardsComponent {
   @Input() pages: Page[] = [];

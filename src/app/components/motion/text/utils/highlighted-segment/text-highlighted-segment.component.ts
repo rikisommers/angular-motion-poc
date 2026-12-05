@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { NgStyle } from '@angular/common';
 import { themes } from '../../../../../utils/theme';
 import { processItalicText, isItalic } from "../text-formatting.util";
@@ -10,6 +10,7 @@ import { Subscription } from 'rxjs';
   selector: 'app-highlighted-segment',
   standalone: true,
 
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <span 
       class="inline-flex px-4 py-0 rounded-xl" 

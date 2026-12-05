@@ -8,10 +8,17 @@
     "declarationMap": true,
     "inlineSources": true,
     "types": [],
-    "lib": ["ES2022", "dom"],
     "skipLibCheck": true
   },
   "exclude": [
     "**/*.spec.ts"
-  ]
+  ],
+  "angularCompilerOptions": {
+    "extendedDiagnostics": {
+      "checks": {
+        "nullishCoalescingNotNullable": "suppress",
+        "optionalChainNotNullable": "suppress"
+      }
+    }
+  }
 }

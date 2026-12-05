@@ -1,29 +1,27 @@
 import { MotionOneDirective } from 'ngx-motion';
 import { HighlightedSegment } from '../utils/highlighted-segment/text-highlighted-segment.component';
-import { Component, Input, ElementRef, ViewChild } from '@angular/core';
-import { NgFor, NgIf } from '@angular/common';
+import { Component, Input, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+
 import { transform } from 'motion';
 
 @Component({
   selector: 'app-text-anim-line-up',
   standalone: true,
-  imports: [MotionOneDirective, NgFor, NgIf, HighlightedSegment],
+  imports: [MotionOneDirective, HighlightedSegment],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div
       motionone
       [initial]="containerVariants.hidden"
       [animate]="containerVariants.visible"
-    >
+      >
       <span class="inline-block relative overflow-hidden">
-        <ng-container
-          *ngFor="
-            let line of content.split(
-              '
-'
-            );
-            let lineIndex = index
-          "
-        >
+        @for (
+          line of content.split(
+          '
+          '
+          ); track
+          line; let lineIndex = $index) {
           <div
             motionone
             [variants]="lineVariants"
@@ -31,40 +29,39 @@ import { transform } from 'motion';
             [animate]="'visible'"
             style="overflow: hidden; position: relative;"
             class="block leading-snug"
-          >
-            line
-            <ng-container
-              *ngFor="let segment of line.split('__'); let segmentIndex = index"
             >
-              <ng-container
-                *ngIf="isImage(segment, segmentIndex); else textSegment"
-              >
+            line
+            @for (segment of line.split('__'); track segment; let segmentIndex = $index) {
+              @if (isImage(segment, segmentIndex)) {
                 <img
                   [src]="getImageUrl(segment)"
                   [alt]="getAltText(segment)"
                   class="absolute w-[40px] h-0"
                   style="max-width: 40px; height: auto; display: inline-block;"
-                />
-              </ng-container>
-              <ng-template #textSegment>
-                <span *ngIf="isItalic(segment); else regularText">
-                  {{ processItalicText(segment) }}</span
-                >
-                <ng-template #regularText>
-                  <app-highlighted-segment
-                    *ngIf="segmentIndex % 2 !== 0"
-                    [segment]="segment"
-                    [highlight]="highlight"
-                  ></app-highlighted-segment>
-                  <span *ngIf="segmentIndex % 2 === 0">{{ segment }}</span>
-                </ng-template>
-              </ng-template>
-            </ng-container>
-          </div>
-        </ng-container>
-      </span>
-    </div>
-  `,
+                  />
+              } @else {
+                @if (isItalic(segment)) {
+                  <span>
+                    {{ processItalicText(segment) }}</span
+                    >
+                  } @else {
+                    @if (segmentIndex % 2 !== 0) {
+                      <app-highlighted-segment
+                        [segment]="segment"
+                        [highlight]="highlight"
+                      ></app-highlighted-segment>
+                    }
+                    @if (segmentIndex % 2 === 0) {
+                      <span>{{ segment }}</span>
+                    }
+                  }
+                }
+              }
+            </div>
+          }
+        </span>
+      </div>
+    `,
 })
 export class TextAnimLineUpComponent {
   @Input() delay!: number;

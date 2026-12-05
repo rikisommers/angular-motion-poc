@@ -1,95 +1,80 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { HighlightedSegment } from '../utils/highlighted-segment/text-highlighted-segment.component';
 import { motion } from 'framer-motion';
 import { processItalicText, isItalic } from '../utils/text-formatting.util';
-import { NgFor, NgIf } from '@angular/common';
+
 import { MotionOneDirective } from 'ngx-motion';
 import { spring } from 'motion';
 @Component({
   selector: 'app-text-anim-word-x',
   standalone: true,
-  imports: [HighlightedSegment, NgFor, NgIf, MotionOneDirective],
+  imports: [HighlightedSegment, MotionOneDirective],
   template: `
-    <div 
+    <div
       motionone
       [initial]="containerVariants.hidden"
       [animate]="containerVariants.visible"
-    >
-    <span class="grid gap-4 relative">
-      <ng-container
-        *ngFor="
-          let line of (content || '').split(
-            '
-'
-          );
-          let lineIndex = index
-        "
       >
-      <div class="flex items-center gap-2 leading-snug"
-      >
-
-        <ng-container
-          *ngFor="let segment of line.split('__'); let segmentIndex = index"
-            
-
-        >
-
-          <ng-container *ngIf="isImage(segment); else textSegment">
-            <img
-              motionone
-              [variants]="segmentVariants"
-              [initial]="'hidden'"
-              [animate]="'visible'"
-              [src]="getImageUrl(segment)"
-              [alt]="getImageAlt(segment)"
-              class="inline h-[1em]"
-              />
-          </ng-container>
-          <ng-template #textSegment>
-            <ng-container
-              *ngIf="segmentIndex % 2 === 0; else highlightedSegment"
+      <span class="grid gap-4 relative">
+        @for (
+          line of (content || '').split(
+          '
+          '
+          ); track
+          line; let lineIndex = $index) {
+          <div class="flex items-center gap-2 leading-snug"
             >
-              <ng-container *ngIf="isItalic(segment); else regularText">
-                <span
-                  motionone
-                  class="italic"
-                  [innerHTML]="processItalic(segment)"                
-                  [variants]="segmentVariants"
-                  [initial]="'hidden'"
-                  [animate]="'visible'"
-
-                ></span>
-              </ng-container>
-              <ng-template #regularText>
-                <span 
+            @for (segment of line.split('__'); track segment; let segmentIndex = $index) {
+              @if (isImage(segment)) {
+                <img
                   motionone
                   [variants]="segmentVariants"
                   [initial]="'hidden'"
                   [animate]="'visible'"
-                >{{ segment }}</span>
-              </ng-template>
-            </ng-container>
-            <ng-template #highlightedSegment>
-              <span
-              motionone
-              [variants]="segmentVariants"
-                [initial]="'hidden'"
-                  [animate]="'visible'"
-              >
-
-                <app-highlighted-segment
-                  [segment]="segment"
-                  [highlight]="highlight"
-                ></app-highlighted-segment>
-              </span>
-            </ng-template>
-          </ng-template>
-        </ng-container>
-      </div>
-      </ng-container>
-    </span>
+                  [src]="getImageUrl(segment)"
+                  [alt]="getImageAlt(segment)"
+                  class="inline h-[1em]"
+                  />
+              } @else {
+                @if (segmentIndex % 2 === 0) {
+                  @if (isItalic(segment)) {
+                    <span
+                      motionone
+                      class="italic"
+                      [innerHTML]="processItalic(segment)"
+                      [variants]="segmentVariants"
+                      [initial]="'hidden'"
+                      [animate]="'visible'"
+                    ></span>
+                  } @else {
+                    <span
+                      motionone
+                      [variants]="segmentVariants"
+                      [initial]="'hidden'"
+                      [animate]="'visible'"
+                    >{{ segment }}</span>
+                  }
+                } @else {
+                  <span
+                    motionone
+                    [variants]="segmentVariants"
+                    [initial]="'hidden'"
+                    [animate]="'visible'"
+                    >
+                    <app-highlighted-segment
+                      [segment]="segment"
+                      [highlight]="highlight"
+                    ></app-highlighted-segment>
+                  </span>
+                }
+              }
+            }
+          </div>
+        }
+      </span>
     </div>
-  `,
+    `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./text-anim-word-x.component.scss'],
 })
 export class TextAnimWordXComponent implements OnInit {

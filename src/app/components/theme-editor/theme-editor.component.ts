@@ -1,15 +1,16 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+
 import { ThemeService } from '../../services/theme.service';
-import { NgFor } from '@angular/common';
+
 import { textAnimationThemes, textHighlightThemes, heroBackgroundThemes, heroCssGradientThemes, heroCssGradientRadialPositionThemes} from '../../utils/theme';
 
 @Component({
   selector: 'app-theme-editor',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule],
   templateUrl: './theme-editor.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./theme-editor.component.scss'],
 })
 export class ThemeEditorComponent implements OnInit {

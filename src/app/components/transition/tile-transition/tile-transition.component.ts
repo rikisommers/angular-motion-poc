@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MotionOneDirective } from 'ngx-motion';
 import { cubicBezier, spring } from 'motion';
 import { NgTemplateOutlet } from '@angular/common';
@@ -8,6 +8,7 @@ import { NgTemplateOutlet } from '@angular/common';
   imports: [MotionOneDirective],
   templateUrl: './tile-transition.component.html',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './tile-transition.component.scss'
 })
 export class TileTransitionComponent {

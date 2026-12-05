@@ -250,35 +250,45 @@ The directives work seamlessly with Angular's new control flow syntax:
 | `exit` prop | `[exit]` input |
 | `<motion.div>` | `<div motionone>` |
 
+## Upgrading from 1.x
+
+2.0 fixes several behaviours, some of which change how existing animations look:
+
+- **`staggerChildren` defaults to `0`** (was 1 second), matching Framer Motion. Set it explicitly if you relied on the old default.
+- **Stagger delays are applied once.** 1.x applied each child's stagger delay twice, so staggered sequences now run twice as fast; double your `staggerChildren` value to keep the old timing.
+- **Plain child elements are no longer animated with their parent.** 1.x animated every non-`motionone` child to the parent's target too, compounding transforms.
+- **Parents only orchestrate their direct `motionone` children**; nested parents pass the animation down. `childMotionDirectives` is now an array of direct children.
+- **Requires Angular 22+.** `@angular/router` is no longer a peer dependency.
+
 ## Development Setup
 
 ### Prerequisites
-- Node.js 18+
-- Angular 19+
-- Motion One library
+- Node.js 22.22+ or 24.15+ (required by Angular 22)
+- Angular 22+ (for Angular 19, use `@hilux/ngx-motion@1`)
+- `motion` 12, 13 or 14
 
 ### Running the Demo
 ```bash
 # Install dependencies
-yarn install
+npm install
 
 # Start development server
-yarn start
+npm start
 
 # Build the library
-yarn build:lib
+npm run build:lib
 
 # Test library build
-yarn pack:lib
+npm run pack:lib
 ```
 
 ### Building for Production
 ```bash
 # Build demo app
-yarn build
+npm run build
 
 # Build and publish library
-yarn publish:lib
+npm run publish:lib
 ```
 
 ## API Reference

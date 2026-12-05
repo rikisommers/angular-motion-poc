@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { themes } from '../../../utils/theme';
 @Component({
   selector: 'app-background-css-grad',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
   <h1 class="absolute z-50 top-8 left-8">
     CSS gradient</h1>

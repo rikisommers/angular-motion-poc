@@ -7,7 +7,8 @@ export class AudioService {
   private clickSound: HTMLAudioElement;
 
   constructor() {
-    this.clickSound = new Audio('/assets/sounds/click.mp3');
+    // Relative path so it resolves against the base href (/angular-motion-poc/ on GitHub Pages)
+    this.clickSound = new Audio('assets/sounds/click.wav');
   }
 
   playClick(): void {

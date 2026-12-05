@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MotionOneDirective } from 'ngx-motion';
 import { cubicBezier, spring } from 'motion';
 
@@ -7,6 +7,7 @@ import { cubicBezier, spring } from 'motion';
   imports: [MotionOneDirective],
   templateUrl: './page-transition.component.html',
   styleUrl: './page-transition.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
 })
 export class PageTransitionComponent implements OnInit {

@@ -1,11 +1,12 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+
 import { BlockExampleComponent } from '../../components/blocks/block-example/block-example.component';
 import { MotionOneDirective } from 'ngx-motion';
 
 @Component({
   selector: 'app-easings-example',
-  imports: [CommonModule, BlockExampleComponent, MotionOneDirective],
+  imports: [BlockExampleComponent, MotionOneDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './easings-example.component.html'
 })
 export class EasingsExampleComponent {

@@ -1,0 +1,32 @@
+<div class="p-8 h-screen">
+  <block-example
+    title="Springs"
+    description="Physics-based springs via transition { type: 'spring', stiffness, damping }. Replay restarts each animation from its initial state."
+    language="html"
+    [showBreadcrumbs]="true"
+    [exampleTitle]="'Springs'"
+    [prevExample]="prevExample"
+    [nextExample]="nextExample"
+    [codeString]="codeExample"
+  >
+    <div content class="flex flex-col gap-8 justify-center items-center">
+      @for (s of springs; track s.label) {
+        <div class="flex gap-6 items-center w-[320px]">
+          <span class="w-20 text-sm text-gray-300">{{ s.label }}</span>
+          <div
+            motionone
+            [initial]="{ x: -120, opacity: 0 }"
+            [animate]="{ x: 0, opacity: 1 }"
+            [transition]="{ type: 'spring', stiffness: s.stiffness, damping: s.damping }"
+            class="spring-box w-[48px] h-[48px] bg-pink-400 rounded-lg"
+          ></div>
+          <span class="text-xs text-gray-400">stiffness {{ s.stiffness }} · damping {{ s.damping }}</span>
+        </div>
+      }
+      <button type="button" (click)="replay()"
+        class="replay px-16 py-8 text-sm text-white bg-gray-700 rounded-lg hover:bg-gray-600">
+        Replay
+      </button>
+    </div>
+  </block-example>
+</div>

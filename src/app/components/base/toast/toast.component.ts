@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, Input } from '@angular/core';
+import { Component, OnInit, OnDestroy, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ToastService, Toast } from '../../../services/toast.service';
 import { Subscription } from 'rxjs';
@@ -9,6 +9,7 @@ import { MotionOneDirective, MotionIfDirective } from 'ngx-motion';
   imports: [CommonModule, MotionOneDirective, MotionIfDirective],
   standalone: true,
   templateUrl: './toast.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './toast.component.scss'
 })
 export class ToastComponent implements OnInit, OnDestroy {

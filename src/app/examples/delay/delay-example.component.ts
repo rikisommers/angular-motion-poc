@@ -1,16 +1,17 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+
 import { BlockExampleComponent } from '../../components/blocks/block-example/block-example.component';
 import { MotionOneDirective } from 'ngx-motion';
 
 @Component({
   selector: 'app-delay-example',
-  imports: [CommonModule, BlockExampleComponent, MotionOneDirective],
+  imports: [BlockExampleComponent, MotionOneDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './delay-example.component.html'
 })
 export class DelayExampleComponent {
   prevExample = { path: '/examples/focus-tap', title: 'Focus & Tap' };
-  nextExample = { path: '/examples/basic', title: 'Basic Animation' };
+  nextExample = { path: '/examples/spring', title: 'Springs' };
 
   delayItems = Array.from({ length: 16 }, (_, i) => i);
   Infinity = Infinity;

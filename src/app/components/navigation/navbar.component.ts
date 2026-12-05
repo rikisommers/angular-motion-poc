@@ -1,11 +1,8 @@
-import { Component, Input, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { ThemeService } from '../../services/theme.service';
 import { AudioService } from '../../services/audio.service';
-import {CommonModule, NgOptimizedImage} from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { NavbarAwwwardsComponent } from './variants/navbar-awwwards.component';
-import { NavbarApplauseComponent } from './variants/navbar-applause.component';
 import { routes } from '../../app.routes';
 import { Route } from '@angular/router';
 
@@ -22,13 +19,9 @@ interface Page {
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    CommonModule,
-    RouterModule,
-    NavbarAwwwardsComponent,
-    NavbarApplauseComponent,
-    NgOptimizedImage
-  ]
+    RouterModule]
 })
 export class NavbarComponent implements OnInit {
 

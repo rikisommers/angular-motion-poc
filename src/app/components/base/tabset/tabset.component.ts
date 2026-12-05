@@ -1,5 +1,5 @@
-import { Component, Input, Output, EventEmitter, ElementRef, OnInit, AfterViewInit, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, Input, Output, EventEmitter, ElementRef, OnInit, AfterViewInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
+
 import { TabsetItemComponent } from './tabset-item/tabset-item.component';
 
 export interface Tab {
@@ -11,9 +11,10 @@ export type Layout = 'vertical' | 'horizontal';
 
 @Component({
   selector: 'app-tabset',
-  imports: [CommonModule, TabsetItemComponent],
+  imports: [TabsetItemComponent],
   standalone: true,
   templateUrl: './tabset.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './tabset.component.scss'
 })
 export class TabsetComponent implements OnInit, AfterViewInit, OnDestroy {

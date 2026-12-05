@@ -12,13 +12,14 @@
 
   <div class="container">
     <!-- Loading Spinner -->
-    <div
-      *ngIf="in_progress"
-      class="loading-spinner"
-      [attr.data-spinner-type]="spinnerColour">
-      <!-- Simple spinner placeholder - replace with actual spinner component -->
-      <div class="spinner"></div>
-    </div>
+    @if (in_progress) {
+      <div
+        class="loading-spinner"
+        [attr.data-spinner-type]="spinnerColour">
+        <!-- Simple spinner placeholder - replace with actual spinner component -->
+        <div class="spinner"></div>
+      </div>
+    }
 
     <!-- Left Icon -->
     <span
@@ -29,13 +30,14 @@
     </span>
 
     <!-- Label -->
-    <span
-      *ngIf="label"
-      class="label"
-      [attr.data-name]="'label'"
-      [attr.data-in-progress]="in_progress">
-      {{ label }}
-    </span>
+    @if (label) {
+      <span
+        class="label"
+        [attr.data-name]="'label'"
+        [attr.data-in-progress]="in_progress">
+        {{ label }}
+      </span>
+    }
 
     <!-- Default Content Projection -->
     <ng-content></ng-content>

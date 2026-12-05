@@ -1,5 +1,5 @@
-import { Component, Input, signal, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, Input, signal, ElementRef, ViewChild, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
+
 import { RouterModule } from '@angular/router';
 import { MotionOneDirective } from 'ngx-motion';
 
@@ -22,8 +22,9 @@ export interface Post {
 
 @Component({
   selector: 'app-block-tile-monks',
-  imports: [CommonModule, RouterModule, MotionOneDirective],
+  imports: [RouterModule, MotionOneDirective],
   templateUrl: './block-tile-monks.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './block-tile-monks.component.scss'
 })
 export class BlockTileMonksComponent implements AfterViewInit {

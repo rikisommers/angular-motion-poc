@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MotionOneDirective } from 'ngx-motion';
 
 @Component({
@@ -6,6 +6,7 @@ import { MotionOneDirective } from 'ngx-motion';
   imports: [MotionOneDirective],
   standalone: true,
   templateUrl: './timeline.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './timeline.component.scss'
 })
 export class TimelineComponent {

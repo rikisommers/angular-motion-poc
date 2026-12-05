@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, ElementRef, HostListener, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ElementRef, HostListener, ViewChild, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
 
 export type DialogRole = 'dialog' | 'alertdialog';
 
@@ -10,6 +10,7 @@ export type DialogRole = 'dialog' | 'alertdialog';
   selector: 'app-dialog',
   standalone: true,
   templateUrl: './dialog.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dialog.component.scss'
 })
 export class DialogComponent implements AfterViewInit {

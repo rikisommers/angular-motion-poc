@@ -67,6 +67,22 @@ export const routes: Routes = [
     loadComponent: () => import('./examples/delay/delay-example.component').then(m => m.DelayExampleComponent)
   },
   {
+    path: 'examples/spring',
+    loadComponent: () => import('./examples/spring/spring-example.component').then(m => m.SpringExampleComponent)
+  },
+  {
+    path: 'examples/presence',
+    loadComponent: () => import('./examples/presence/presence-example.component').then(m => m.PresenceExampleComponent)
+  },
+  {
+    path: 'examples/dynamic-list',
+    loadComponent: () => import('./examples/dynamic-list/dynamic-list-example.component').then(m => m.DynamicListExampleComponent)
+  },
+  {
+    path: 'examples/in-view',
+    loadComponent: () => import('./examples/in-view/in-view-example.component').then(m => m.InViewExampleComponent)
+  },
+  {
     path: 'tutorials',
     loadComponent: () => import('./pages/tutorials/tutorials.component').then(m => m.TutorialsComponent)
   },

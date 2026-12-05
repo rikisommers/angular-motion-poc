@@ -1,6 +1,7 @@
 {
   "name": "ng-motion-workspace",
   "version": "0.0.10",
+  "private": true,
   "workspaces": [
     "projects/*"
   ],
@@ -20,15 +21,15 @@
     "pack:lib": "ng build ngx-motion && cd dist/ngx-motion && npm pack"
   },
   "dependencies": {
-    "@angular/common": "^19.2.4",
-    "@angular/compiler": "^19.2.4",
-    "@angular/core": "^19.2.4",
-    "@angular/forms": "^19.2.4",
-    "@angular/platform-browser": "^19.2.4",
-    "@angular/platform-browser-dynamic": "^19.2.4",
-    "@angular/platform-server": "^19.2.4",
-    "@angular/router": "^19.2.4",
-    "@angular/ssr": "^19.2.5",
+    "@angular/common": "^22.3.2",
+    "@angular/compiler": "^22.3.2",
+    "@angular/core": "^22.3.2",
+    "@angular/forms": "^22.3.2",
+    "@angular/platform-browser": "^22.3.2",
+    "@angular/platform-browser-dynamic": "^22.3.2",
+    "@angular/platform-server": "^22.3.2",
+    "@angular/router": "^22.3.2",
+    "@angular/ssr": "^22.3.0",
     "express": "^4.18.2",
     "rxjs": "~7.8.0",
     "three": "^0.164.1",
@@ -37,9 +38,9 @@
     "zone.js": "~0.15.0"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^19.2.5",
-    "@angular/cli": "^19.2.5",
-    "@angular/compiler-cli": "^19.2.4",
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.2",
     "@types/express": "^4.17.17",
     "@types/jasmine": "~5.1.0",
     "@types/node": "^18.18.0",
@@ -47,6 +48,7 @@
     "@types/webgl2": "0.0.7",
     "angular-cli-ghpages": "^2.0.3",
     "autoprefixer": "^10.4.21",
+    "istanbul-lib-instrument": "^6.0.3",
     "jasmine-core": "~5.6.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",
@@ -54,10 +56,9 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "motion": "^12.4.10",
-    "ng-packagr": "^19.2.0",
     "postcss": "^8.5.3",
     "shiki": "^3.14.0",
     "tailwindcss": "^3.4.17",
-    "typescript": "~5.7.2"
+    "typescript": "~6.0.3"
   }
 }
