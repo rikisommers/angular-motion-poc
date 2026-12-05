@@ -196,6 +196,16 @@ describe('ngx-motion', () => {
     expect(child.getBoundingClientRect().left - parent.getBoundingClientRect().left).toBeLessThan(1);
   });
 
+  it('a reset mid-animation is not overwritten by the stopped animation', async () => {
+    const fixture = create(TransformHost);
+    const el = fixture.nativeElement.querySelector('.a');
+    await sleep(150); // mid-animation
+    fixture.componentInstance.dir.forceResetToInitial();
+    await sleep(100);
+    expect(opacity(el)).toBeCloseTo(0.5, 2);
+    expect(translateX(el)).toBeCloseTo(100, 0);
+  });
+
   describe('*motionIf / *motionPresence', () => {
     it('motionIf keeps content when shown again during the exit animation', async () => {
       const fixture = create(ToggleHost);

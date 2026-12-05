@@ -62,9 +62,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
 
   // Public method to restart animations
   public restartAnimation() {
-    if (this.controls) {
-      this.controls.stop();
-    }
+    this.cancelForReset();
 
     const initialVariant = this.getVariant(this.initial);
     const initialStyles = extractStyleProperties(initialVariant);
@@ -194,7 +192,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
    * setTimeout outside the Angular zone (so it doesn't trigger change detection),
    * tracked so it is cleared on destroy.
    */
-  private schedule(fn: () => void, ms: number): void {
+  private schedule(fn: () => void, ms: number): any {
     const timeoutId = this.ngZone.runOutsideAngular(() =>
       setTimeout(() => {
         this.activeTimeouts.delete(timeoutId);
@@ -202,6 +200,13 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
       }, ms)
     );
     this.activeTimeouts.add(timeoutId);
+    return timeoutId;
+  }
+
+  private cancelScheduled(timeoutId: any) {
+    if (timeoutId === undefined || timeoutId === null) return;
+    clearTimeout(timeoutId);
+    this.activeTimeouts.delete(timeoutId);
   }
 
   /** Emit animationComplete back inside the zone, and only if someone is listening. */
@@ -316,10 +321,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   }
 
   public forceResetToInitial() {
-    if (this.controls) {
-      this.controls.stop();
-      this.controls = null;
-    }
+    this.cancelForReset();
 
     const initialVariant = this.getVariant(this.initial);
     const initialStyles = extractStyleProperties(initialVariant);
@@ -568,6 +570,26 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
     return !!value && typeof value === 'object' && Object.keys(value).length > 0;
   }
 
+  /**
+   * Cancel running animations before writing reset styles. Motion's stop()
+   * commits the current value on the next frame, which overwrote the reset
+   * (an element leaving the view mid-animation froze half-way); cancel() doesn't.
+   */
+  private cancelForReset() {
+    const cancel = (c: any) => {
+      if (!c) return;
+      try {
+        typeof c.cancel === 'function' ? c.cancel() : c.stop();
+      } catch {
+        // already finished
+      }
+    };
+    cancel(this.controls);
+    this.controls = null;
+    this.childrenControls.forEach(cancel);
+    this.childrenControls = [];
+  }
+
   private stopInView() {
     if (this.inViewStop) {
       this.inViewStop();
@@ -579,7 +601,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   private resetToInitialStylesBatch(directives: MotionOneDirective[]) {
     const elements: HTMLElement[] = [];
     directives.forEach(directive => {
-      if (directive.controls) directive.controls.stop();
+      directive.cancelForReset();
       const styles = extractStyleProperties(directive.getVariant(directive.initial));
       if (Object.keys(styles).length === 0) return;
       const el: HTMLElement = directive.el.nativeElement;
@@ -1004,8 +1026,9 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
         const childDirectives = this.motionChildren;
         this.resetToInitialStylesBatch([this, ...childDirectives]);
 
+        let pending: any = null;
         if (childDirectives.length > 0) {
-          this.schedule(() => {
+          pending = this.schedule(() => {
             const staggerValue = this.getStaggerValue();
             childDirectives.forEach((child, index) => {
               const childAnimateStyles = child.extractStyleProperties(child.getVariant(child.animate));
@@ -1023,7 +1046,11 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
         }
 
         if (this.runInViewRepeat === 'always') {
-          return () => this.resetToInitialStylesBatch([this, ...childDirectives]);
+          // Left before the queued play ran: cancel it so it can't play off-screen
+          return () => {
+            this.cancelScheduled(pending);
+            this.resetToInitialStylesBatch([this, ...childDirectives]);
+          };
         }
         return undefined;
       },
@@ -1037,12 +1064,16 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
       this.el.nativeElement,
       () => {
         this.resetToInitialStylesBatch([this]);
-        this.schedule(() => {
+        const pending = this.schedule(() => {
           this.playAnimation(this.initial, this.animate);
         }, MOTION_DEFAULTS.STAGGER_TIMEOUT);
 
         if (this.runInViewRepeat === 'always') {
-          return () => this.resetToInitialStylesBatch([this]);
+          // Left before the queued play ran: cancel it so it can't play off-screen
+          return () => {
+            this.cancelScheduled(pending);
+            this.resetToInitialStylesBatch([this]);
+          };
         }
         return undefined;
       },
