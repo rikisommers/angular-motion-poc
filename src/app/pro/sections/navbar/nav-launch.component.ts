@@ -14,7 +14,7 @@ export interface NavLink { label: string; href: string }
   selector: 'pro-nav-launch',
   imports: [MotionOneDirective, MotionIfDirective, ProBrandComponent, ProButtonComponent, ProThemeToggleComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '(keydown.escape)': 'open.set(false)' },
+  host: { '(keydown.escape)': 'closeOnEscape($event)' },
   styles: [`
     :host { position: sticky; top: 0; z-index: 40; display: block; }
     .wrap { background: color-mix(in srgb, var(--pro-bg) 72%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -81,6 +81,13 @@ export class ProNavLaunchComponent {
   ]);
 
   readonly open = signal(false);
+
+  /** Esc closes the menu; marked handled so page-level Esc shortcuts leave it alone. */
+  closeOnEscape(event: Event) {
+    if (!this.open()) return;
+    event.preventDefault();
+    this.open.set(false);
+  }
   readonly press = PRESS;
   readonly ease = EASE_OUT;
   readonly item = { opacity: 0, x: -8 };
