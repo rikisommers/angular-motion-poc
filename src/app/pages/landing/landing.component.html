@@ -1,10 +1,9 @@
-<main class="landing overflow-hidden relative w-screen h-screen bg-[#09090b] text-[#fafafa]">
+<main class="landing overflow-hidden relative w-screen h-screen bg-[#0a0a0a] text-[#fafafa]">
 
-  <!-- Backdrop: faint grid + a soft top light (static, so the motion reads clearly) -->
-  <div class="absolute inset-0 pointer-events-none" aria-hidden="true"
-    style="background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 80%); mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 80%);"></div>
-  <div class="absolute inset-0 pointer-events-none" aria-hidden="true"
-    style="background: radial-gradient(800px 360px at 50% -40px, rgba(255,255,255,0.09), transparent 70%);"></div>
+  <!-- Backdrop: drafting-paper grid (fine 32px, stronger every 128px) fading out
+       from the centre, with a faint film grain on top. Static, so motion reads clearly. -->
+  <div class="landing-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+  <div class="landing-grain absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
   <div motionone [transition]="{ staggerChildren: 0.14 }"
     class="flex relative z-10 flex-col gap-32 justify-center items-center px-32 mx-auto h-full text-center max-w-[980px]">
@@ -70,7 +69,7 @@
           [initial]="{ opacity: 0, y: 16 }" [animate]="{ opacity: 1, y: 0 }"
           [whileHover]="{ y: -2 }" [whileTap]="{ scale: 0.98 }"
           [transition]="{ type: 'spring', stiffness: 400, damping: 32 }"
-          class="flex flex-col gap-12 items-start p-16 rounded-xl border border-white/[0.07] bg-white/[0.015] no-underline hover:border-white/[0.18] hover:bg-white/[0.035] transition-colors">
+          class="flex flex-col gap-12 items-start p-16 rounded-xl border border-[#262626] bg-[#141414] no-underline hover:border-[#3a3a3a] hover:bg-[#1a1a1a] transition-colors">
           <span class="flex relative items-center h-[40px] w-full" aria-hidden="true">
             @switch (d.id) {
               @case ('spring') {
