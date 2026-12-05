@@ -3050,7 +3050,7 @@ needle@^3.1.0:
 negotiator@0.6.3:
   version "0.6.3"
 
-ng-packagr@^22.0.0, ng-packagr@^22.3.0:
+ng-packagr@^22.0.0:
   version "22.3.0"
   resolved "https://registry.npmjs.org/ng-packagr/-/ng-packagr-22.3.0.tgz"
   integrity sha512-hua3iDuY2UCzwQBS7Hdrh7zGi0hS+eoMdnHLTyu6ad7lftZwvRGhJcYPMUJYVKPjppk4pih16AzhemcevQ+pdw==

@@ -56,7 +56,6 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "motion": "^12.4.10",
-    "ng-packagr": "^22.3.0",
     "postcss": "^8.5.3",
     "shiki": "^3.14.0",
     "tailwindcss": "^3.4.17",

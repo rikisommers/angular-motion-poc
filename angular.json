@@ -114,20 +114,21 @@
     "ngx-motion": {
       "projectType": "library",
       "root": "projects/ngx-motion",
-      "sourceRoot": "projects/ngx-motion/src",
+      "sourceRoot": "projects/ngx-motion",
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
-            "project": "projects/ngx-motion/ng-package.json"
+            "tsConfig": "projects/ngx-motion/tsconfig.lib.json",
+            "outputPath": "dist/ngx-motion"
           },
           "configurations": {
             "production": {
               "tsConfig": "projects/ngx-motion/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/ngx-motion/tsconfig.lib.json"
+              "compilationMode": "full"
             }
           },
           "defaultConfiguration": "production"
