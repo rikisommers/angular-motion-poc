@@ -1,0 +1,197 @@
+# ngx-motion Pro: premium templates plan
+
+Status: draft, content only. No payments, licensing or gating yet.
+Research date: December 2026.
+
+## 1. What the market looks like
+
+| Product | Free | Paid | Price |
+|---|---|---|---|
+| Motion+ (motion.dev) | Library and basic examples | 570+ example sources, 50 sections, premium components, AI kit | $399 one-time (personal). Business is per developer per year |
+| Aceternity UI Pro | 100+ components | 200+ blocks, 15+ templates, 5 landing pages | $169–$199 one-time. Templates $49–$79 each |
+| Magic UI Pro | 70+ components | 9+ templates (SaaS, AI, portfolio, changelog…), 50+ sections | $199 lifetime |
+| React Bits Pro | Open-source components | 400 page blocks, 18 landing templates | $129–$349 one-time |
+| Tailwind Plus | — | Blocks, templates, Catalyst kit | $299 personal |
+| GSAP | Everything (free since April 2025) | — | Free |
+
+Takeaways:
+- **Give the library away and sell polished, composed content.** Motion, Aceternity and Magic UI all do this. The paid part is full templates and sections, not API features.
+- **Pricing has converged on one-time $129–$399, lifetime updates, and a team tier at roughly 5–10x.**
+- **Delivery has converged on a CLI registry (shadcn-style) plus an AI/MCP kit.** A private GitHub repo is the simpler fallback.
+- **The Angular gap is real.** There's no Angular animated template or block product. spartan/ui and Zard UI are unanimated primitives. An Angular-native premium motion tier has no direct competitor.
+
+Most common categories, by how often they appear across catalogues:
+1. Hero sections.
+2. SaaS / AI landing pages.
+3. Text effects.
+4. Pricing, FAQ, CTA and testimonial/logo marquees.
+5. Bento and feature showcases.
+6. Portfolio and agency sites.
+7. Carousels and galleries.
+8. Cursor and button effects.
+9. Page transitions.
+10. Navigation and mega menus.
+
+**Guardrail: everything must be original.**
+- Motion+'s licence forbids porting or reimplementing its premium APIs and FX.
+- Aceternity and Magic UI designs are their own.
+- We design our own layouts and effects and don't read paid source.
+
+## 2. Product shape
+
+- **Free (today):** single-concept examples (springs, stagger, presence…) and the docs.
+- **Pro (new), three content types:**
+  - **Templates:** full multi-section pages, and multi-page where routing is the point (agency, docs). Each is browsable as a live site.
+  - **Sections:** drop-in blocks such as heroes, pricing, FAQ, bento and testimonials. Templates are built from them.
+  - **Components:** premium interactive pieces such as a text-effects pack, number ticker, marquee, mega menu and morphing dialog.
+
+Library features (scroll-linked values, layout animations…) stay free. Pro sells the craft, not the API.
+
+## 3. Library prerequisites (free, in ngx-motion)
+
+Most "high-end" sections need features ngx-motion doesn't have yet. In priority order, by how much content each one unlocks:
+
+| # | Feature | Unlocks |
+|---|---|---|
+| L1 | **Scroll-linked values**: element/page scroll progress mapped to styles (`useScroll` + `useTransform` equivalent) | Parallax heroes, sticky feature scroll, scroll storytelling, progress bars, scroll-velocity marquee |
+| L2 | **Layout / shared-element animations**: FLIP on layout change, a `layoutId` equivalent across views | Tab and nav indicators, mega menu, expanding cards, morphing dialog, gallery→detail |
+| L3 | **Pointer-driven motion values**: springs that follow the pointer | Magnetic buttons, cursor followers, 3D tilt cards |
+| L4 | **Drag**: constraints, inertia, snap | Draggable carousels, card stacks, sortable lists |
+| L5 | **Utilities**: split text (chars/words/lines with masks), animate number, seamless marquee, SVG `pathLength` | Text-effects pack, tickers, logo walls, line drawings |
+
+L5 can start inside Pro as components and graduate to the library later.
+
+## 4. Content roadmap
+
+Each phase ships something visible, ordered so it never waits on unbuilt library work.
+
+### Phase 1: buildable now (no library work)
+- **Template: SaaS landing ("Launch").**
+  - Navbar with mobile menu (presence).
+  - Hero with split-text reveal.
+  - Logo marquee.
+  - Bento features (`whileInView` stagger).
+  - Pricing with a monthly/yearly toggle (presence swap).
+  - FAQ accordion.
+  - Testimonials.
+  - CTA and footer.
+- **Template: Agency / portfolio ("Studio"),** multi-page. It reuses our route transitions (page and elements) and adds a project grid, a case-study page and a contact page.
+- **Components: Text effects pack:**
+  - split reveal (chars, words, lines)
+  - typewriter
+  - scramble
+  - number ticker
+  - gradient sweep
+  - rotating words
+- **Sections, set 1:**
+  - 3 heroes
+  - 2 pricing
+  - FAQ
+  - testimonial marquee
+  - logo wall
+  - 2 CTAs
+  - 2 footers
+  - navbar with animated mobile menu
+
+### Phase 2: after L1 (scroll-linked values)
+- **Template: product launch / scroll story ("Reveal"):**
+  - pinned sections
+  - scroll-driven product reveal
+  - progress indicator
+  - parallax imagery
+- **Sections:**
+  - parallax hero
+  - sticky feature scroller
+  - scroll-progress header
+  - scroll-velocity marquee
+  - "stats count up on scroll"
+
+### Phase 3: after L2 (layout / shared element)
+- **Components:**
+  - mega menu with a morphing highlight
+  - morphing dialog/popover
+  - animated tabs
+  - expanding cards
+- **Template: gallery / e-commerce ("Gallery").** Grid → detail with a shared-element image transition, plus a cart drawer (presence).
+- **Template: docs / changelog ("Docs")** with animated sidebar, tabs and timeline entries.
+
+### Phase 4: after L3/L4 (pointer and drag)
+- **Components:**
+  - magnetic buttons
+  - cursor follower
+  - 3D tilt cards
+  - draggable carousel
+  - swipe card stack
+- **Template: AI product landing ("Agent")** combining the above with an animated chat demo.
+
+## 5. Quality bar (what makes it "Pro")
+
+Every Pro item must meet this checklist:
+- **Original design** that matches the site's monochrome-plus-yellow look, and themeable via CSS variables.
+- **Self-contained Angular standalone components** with no app-specific services, so they can be copied into any project.
+- **Reduced motion:** honours `prefers-reduced-motion` (falls back to fades or instant states).
+- **Performance:** animates transforms and opacity only, with no layout thrash, and passes a Lighthouse check.
+- **SSR- and prerender-safe**, and correct at 390px wide and on desktop.
+- **Accessible:** focus states, keyboard support, ARIA for menus, dialogs and tabs.
+- **Documented:** a short page per item covering what it is, the techniques used, its inputs, and how to customise it.
+
+## 6. How it lives in this repo (no gating yet)
+
+- A new top-level **Templates** area (`/templates`):
+  - a gallery with category filters and counts
+  - a "Pro" tag
+  - a featured/spotlight item
+  - live preview: full-screen for templates, framed for sections
+- Code layout: `src/app/pro/templates/<name>/`, `src/app/pro/sections/<category>/<name>/` and `src/app/pro/components/<name>/`.
+- A registry with a `tier: 'free' | 'pro'` field, like the examples registry. Later, gating only means hiding the source view and code download for `pro` items.
+- Shared design tokens for Pro content: colours, radii and type scale as CSS variables.
+- Later, not now:
+  - delivery (private repo, or an `ng add`/CLI registry, the Angular equivalent of the shadcn registry)
+  - an MCP/AI kit
+  - payments
+
+## 7. Suggested first milestone
+
+1. Text effects pack (Phase 1 components). It's needed by every hero.
+2. Sections set 1, built from the pack.
+3. The "Launch" SaaS template, assembled from those sections.
+4. The `/templates` gallery page and registry, showing Launch plus the sections.
+
+Library track in parallel: L1, scroll-linked values. It unblocks Phase 2 and is the single biggest gap.
+
+### Milestone 1 status (December 2026): built, not yet released
+
+- **Text effects pack** (`src/app/pro/components/`): split text, typewriter, scramble, number ticker, gradient sweep, rotating words, and marquee (pulled forward from L5).
+- **Sections set 1** (`src/app/pro/sections/`), 14 in all:
+  - navbar
+  - 3 heroes (masked reveal, rotating word, terminal)
+  - logo wall
+  - testimonial marquee
+  - bento features
+  - 2 pricing (tiers, usage slider)
+  - FAQ
+  - 2 CTAs (accent panel, signup)
+  - 2 footers (columns with wordmark, minimal)
+- **Launch template** at `/templates/launch`, a full-page route with the site navbar hidden (`data.bare`).
+- **`/templates` gallery**, with three tabs:
+  - templates, with a live scaled thumbnail
+  - sections, filterable by category and rendered when near the viewport
+  - components, with replay
+- **Registry** in `src/app/pro/registry.ts`, with a `tier` field.
+- **Shared pieces:** `.pro` design tokens (`pro-theme.scss`), and a `proPage` directive that handles reduced motion through Motion's `skipAnimations` and keeps in-page links on the route.
+- **Library fixes found while building**, both covered by specs:
+  - `transition.delayChildren` is now honoured.
+  - A `runInView` parent now runs full orchestration when it enters the viewport: nested children, children's own delays, and in-view children it drives. Before this, it animated its direct children flat.
+
+Not done yet:
+- A source/code view per item.
+- Per-item docs pages.
+- Lighthouse pass.
+
+
+## 8. Decisions needed
+
+- Name: "ngx-motion Pro"? A different brand?
+- Should library features (L1–L4) stay free? Recommended: yes, as Motion does it.
+- Delivery model when we get there: private repo, CLI registry, or both.
+- Price anchor when we get there: one-time, in the $129–$249 range against competitors.

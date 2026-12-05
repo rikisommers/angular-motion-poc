@@ -25,6 +25,18 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/features/features.component').then(m => m.FeaturesComponent)
   },
   {
+    path: 'templates',
+    title: 'Templates',
+    data: { description: 'ngx-motion Pro preview: animated Angular page templates, drop-in sections (heroes, pricing, FAQ, testimonials) and text-effect components.' },
+    loadComponent: () => import('./pages/templates/templates.component').then(m => m.TemplatesComponent)
+  },
+  {
+    path: 'templates/launch',
+    title: 'Launch: SaaS landing template',
+    data: { bare: true, description: 'Launch, an animated SaaS landing page template for Angular built with ngx-motion: masked hero reveal, bento features, pricing switch, testimonial marquee and FAQ.' },
+    loadComponent: () => import('./pro/templates/launch/launch-template.component').then(m => m.LaunchTemplateComponent)
+  },
+  {
     path: 'examples',
     title: 'Examples',
     data: { description: 'Live examples of ngx-motion, the Framer Motion-style animation library for Angular: springs, stagger, gestures, in-view and exit animations.' },

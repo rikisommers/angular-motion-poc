@@ -113,6 +113,23 @@ export class MotionAnimationOptionsService {
   }
 
   /**
+   * Get delayChildren from transition configuration (state transition first,
+   * then the transition input, then the delayChildren input), as in Framer Motion
+   */
+  getDelayChildren(
+    animateState?: VariantWithTransition,
+    transition?: TransitionOptions | Record<string, TransitionOptions>,
+    defaultDelayChildren: number = 0
+  ): number {
+    const stateTransition = animateState?.transition as TransitionOptions;
+    const globalTransition = transition as TransitionOptions;
+
+    const transitionObj: TransitionOptions = stateTransition || globalTransition || {};
+
+    return transitionObj.delayChildren ?? defaultDelayChildren;
+  }
+
+  /**
    * Get stagger direction from transition configuration
    */
   getStaggerDirection(

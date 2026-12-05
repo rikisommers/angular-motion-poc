@@ -210,6 +210,19 @@ describe('ngx-motion', () => {
       expect(opacity(child)).toBeGreaterThan(0.9);
     });
 
+    it('honours delayChildren set inside the transition, as Framer Motion does', async () => {
+      const fixture = TestBed.createComponent(StaggerHost);
+      fixture.componentInstance.parentTransition = { staggerChildren: 0.01, delayChildren: 0.5 };
+      fixture.componentInstance.childTransition = { duration: 0.1 };
+      document.body.appendChild(fixture.nativeElement);
+      fixture.detectChanges();
+      const child = fixture.nativeElement.querySelector('.child');
+      await sleep(250);
+      expect(opacity(child)).toBeLessThan(0.1);
+      await sleep(600);
+      expect(opacity(child)).toBeGreaterThan(0.9);
+    });
+
     it('does not mutate the child transition input', async () => {
       const shared = { duration: 0.2, delay: 0.1 };
       const fixture = TestBed.createComponent(StaggerHost);
