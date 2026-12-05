@@ -183,6 +183,18 @@ Library track in parallel: L1, scroll-linked values. It unblocks Phase 2 and is 
   - `transition.delayChildren` is now honoured.
   - A `runInView` parent now runs full orchestration when it enters the viewport: nested children, children's own delays, and in-view children it drives. Before this, it animated its direct children flat.
 
+### Studio template (December 2026): built
+
+- `/templates/studio`, a multi-page agency site for a fictional studio, Fieldwork. It's on a light theme, done by overriding the `--pro-*` tokens.
+- **Curtain route transition:** the `studioCurtain` canDeactivate guard covers the page with the destination's name, the route swaps, and the shell lifts the curtain on NavigationEnd.
+- **Pages:**
+  - work index, with a hover-driven sticky preview
+  - four prerendered case studies, each with a clip-path cover reveal, in-view sections, stat tickers and a next-project link
+  - about
+  - contact, with spring chips and a presence swap on send
+- Generated SVG cover art, so there are no image assets.
+- Server routes are now registered (`withRoutes(serverRoutes)`), with `getPrerenderParams` for the case studies.
+
 Not done yet:
 - A source/code view per item.
 - Per-item docs pages.
