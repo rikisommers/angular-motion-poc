@@ -135,7 +135,7 @@ export const routes: Routes = [
   {
     path: 'examples/routing-page',
     title: 'Route transitions: page',
-    data: { mode: 'page', description: 'Page transitions in Angular with ngx-motion: the outgoing page tilts back under a wipe panel, which then reveals the next page and its staggered elements.' },
+    data: { mode: 'page', description: 'Page transitions in Angular with ngx-motion: a canDeactivate guard holds navigation while the page container animates out under a cover panel, the router swaps routes, then the new page is revealed and its elements stagger in.' },
     loadComponent: () => import('./examples/routing/routing-example.component').then(m => m.RoutingExampleComponent),
     children: [
       { path: '', redirectTo: 'overview', pathMatch: 'full' },

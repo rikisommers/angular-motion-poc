@@ -1,8 +1,8 @@
 <div
-  class="h-screen bg-[#0a0a0a] w-screen overflow-hidden grid grid-cols-[300px_1fr] gap-4"
+  class="h-screen bg-[#0a0a0a] w-screen overflow-hidden grid grid-cols-1 md:grid-cols-[300px_1fr] gap-4"
   >
 
-  <nav class="overflow-y-auto pt-[8px] h-screen">
+  <nav class="hidden overflow-y-auto pt-[8px] h-screen md:block">
 
 
 
@@ -107,7 +107,7 @@
 </nav>
 <!--    <app-page-nav [content]="navigationContent"></app-page-nav>-->
 <div class="overflow-y-auto h-screen bg-[#0a0a0a]" id="scrollContainer">
-  <div class="flex flex-col gap-64 pb-80 mx-auto pt-120 max-w-container">
+  <div class="flex flex-col gap-64 px-16 pb-80 mx-auto pt-120 max-w-container md:px-0">
 
     <header class="flex flex-col gap-12">
       <h1 class="text-3xl font-bold text-gray-100">ngx-motion documentation</h1>

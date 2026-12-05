@@ -26,3 +26,7 @@
   flex-direction: column;
   height: 100%;
 }
+/* Small screens: prev/next show arrows only (titles wrap and crowd the bar) */
+@media (max-width: 767px) {
+  :host ::ng-deep .example-pager .label { display: none; }
+}

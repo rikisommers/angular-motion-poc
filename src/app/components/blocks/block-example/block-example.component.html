@@ -9,9 +9,9 @@
 
     <!-- Breadcrumbs - positioned absolutely at top left -->
     @if (showBreadcrumbs) {
-      <div class="flex absolute top-0 left-0 z-50 gap-8 items-center p-16">
+      <div class="flex absolute top-0 left-0 z-50 gap-8 items-center p-16 max-md:top-[56px]">
 
-        <a class="flex justify-center items-center p-8 w-40 h-40">
+        <a class="flex justify-center items-center p-8 w-40 h-40 max-md:hidden">
           <img class="object-contain w-full h-full" src="assets/angularmotion1--light.svg" alt="logo1">
         </a>
         
@@ -30,7 +30,7 @@
 
     @if (layout === 'dialog' && codeString) {
     <!-- Above the example content (z-50) so full-frame examples never cover it -->
-    <div class="flex absolute top-0 right-0 z-50 gap-2 p-16">
+    <div class="flex absolute top-0 right-0 z-50 gap-2 p-16 max-md:top-[56px]">
 
       <app-button
         label="Source"
@@ -53,7 +53,7 @@
 
     @if (showBreadcrumbs) {
 
-        <div class="flex absolute right-0 bottom-0 z-50 gap-2 items-center p-16">
+        <div class="example-pager flex absolute right-0 bottom-0 z-50 gap-2 items-center p-16">
           <span class="hidden mr-8 text-xs text-gray-500 md:inline"><kbd class="px-4 rounded border border-gray-600">Esc</kbd> all examples</span>
           @if (prevExample) {
             <a [routerLink]="prevExample.path">
@@ -93,7 +93,7 @@
   #exampleDialog
   dialog_id="block-example-dialog"
   role="dialog">
-  <div class="flex flex-col gap-4 p-8 bg-[#141414] w-[700px] rounded-lg overflow-hidden">
+  <div class="flex flex-col gap-4 p-8 bg-[#141414] w-[700px] max-w-[calc(100vw-24px)] rounded-lg overflow-hidden">
     <div class="flex justify-between items-center pl-8">
       <span class="flex gap-4 items-center text-xs text-gray-400"><i class="material-icons">code</i> Source code
       </span>

@@ -18,6 +18,13 @@
   z-index:var(--z-index-sticky);
   backdrop-filter: blur(10px);
 
+  /* Narrow screens: span the viewport with a small inset */
+  @media (max-width: 860px) {
+    min-width: 0;
+    width: calc(100% - 24px);
+    top: 12px;
+  }
+
   @media (min-width: var(--containerWidth)) {
     min-width:var(--containerWidth);
 
@@ -127,4 +134,11 @@
   }
 
   svg{ width: 14px; height: 14px; }
+}
+
+/* Short label on phones */
+.c-navbar__npm-short{ display: none; }
+@media (max-width: 520px) {
+  .c-navbar__npm-full{ display: none; }
+  .c-navbar__npm-short{ display: inline; }
 }
