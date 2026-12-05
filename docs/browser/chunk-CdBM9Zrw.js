@@ -1,1 +1,0 @@
-import{b as Jy,ht as xa,it as rE,u as Aa}from"./main-LKYGIKFT.js";var s=class e{static ɵfac=function(t){return new(t||e)};static ɵcmp=Jy({type:e,selectors:[[`app-tutorials`]],decls:2,vars:0,template:function(t,p){t&1&&(xa(0,`p`),rE(1,`tutorials works!`),Aa())},encapsulation:2,changeDetection:1})};export{s as TutorialsComponent};

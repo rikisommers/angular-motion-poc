@@ -1,0 +1,7 @@
+import{t as Qr}from"./chunk-Y9v4BPMN.js";import"./chunk-5oMX0pgH.js";import{Y as Va,_ as Bm,_t as pv,j as If,q as SE,u as Xs,v as Bo,x as Df}from"./main-WIIRVT4B.js";var y=()=>({opacity:0,scale:.5});var x=()=>({opacity:1,scale:1});var f=()=>({duration:.5,ease:`easeOut`});var r=class t{codeExample=`<div
+  motionone
+  [initial]="{ opacity: 0, scale: 0.5 }"
+  [animate]="{ opacity: 1, scale: 1 }"
+  [transition]="{ duration: 0.5, ease: 'easeOut' }"
+  class="w-[64px] h-[64px] bg-blue-500 rounded-lg"
+></div>`;static ɵfac=function(e){return new(e||t)};static ɵcmp=pv({type:t,selectors:[[`app-basic-animation-example`]],decls:4,vars:9,consts:[[1,`p-8`,`h-screen`],[`title`,`Basic Animation`,`description`,`Simple fade and scale animations.`,`language`,`html`,3,`showBreadcrumbs`,`exampleTitle`,`codeString`],[`content`,``,1,`flex`,`justify-center`,`items-center`],[`motionone`,``,1,`w-[64px]`,`h-[64px]`,`bg-blue-500`,`rounded-lg`,3,`initial`,`animate`,`transition`]],template:function(e,u){e&1&&(Bo(0,`div`,0)(1,`block-example`,1)(2,`div`,2),Df(3,`div`,3),Va()()()),e&2&&(Bm(),If(`showBreadcrumbs`,!0)(`exampleTitle`,`Basic Animation`)(`codeString`,u.codeExample),Bm(2),If(`initial`,SE(6,y))(`animate`,SE(7,x))(`transition`,SE(8,f)))},dependencies:[Qr,Xs],encapsulation:2,changeDetection:1})};export{r as BasicAnimationExampleComponent};
