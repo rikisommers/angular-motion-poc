@@ -1,1 +1,0 @@
-import{M as Ja,Nt as nI,at as Xa,tt as Uv}from"./main-F2G4IOWR.js";var s=class e{static ɵfac=function(t){return new(t||e)};static ɵcmp=Uv({type:e,selectors:[[`app-tutorials`]],decls:2,vars:0,template:function(t,p){t&1&&(Ja(0,`p`),nI(1,`tutorials works!`),Xa())},encapsulation:2,changeDetection:1})};export{s as TutorialsComponent};
