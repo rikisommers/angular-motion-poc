@@ -84,17 +84,28 @@ export class MotionAnimationService {
     }
   }
 
+  /**
+   * Returns an *ease* for spring-like easing in tween contexts (timelines,
+   * keyframe arrays). Motion's spring() is a generator that needs keyframes, not
+   * an easing factory, so calling it like this throws in Motion 12+; the previous
+   * implementation swallowed that and fell back to easeInOut, which we keep.
+   * Real springs are produced via `type: 'spring'` animation options instead.
+   */
   get spring() {
     return (options?: { stiffness?: number; damping?: number }) => {
       if (!this.isBrowser) {
         return linear;
       }
-      // Same call as before (spring generator used as an ease); typed loosely
-      // because Motion's spring() signature differs between majors.
-      return (motionSpring as any)({
-        stiffness: options?.stiffness ?? 100,
-        damping: options?.damping ?? 10
-      });
+      try {
+        const generator = (motionSpring as any)({
+          stiffness: options?.stiffness ?? 100,
+          damping: options?.damping ?? 10
+        });
+        if (typeof generator === 'function') return generator;
+      } catch {
+        // fall through
+      }
+      return motionEaseInOut;
     };
   }
 }

@@ -5,6 +5,7 @@ import { MotionIfDirective } from './motion-if.directive';
 import { MotionPresenceDirective } from './motion-presence.directive';
 import { MotionTimelineService } from '../services/motion-timeline.service';
 import { MotionAnimationOptionsService } from '../services/motion-animation-options.service';
+import { MotionAnimationService } from '../services/motion-animation.service';
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 const opacity = (el: Element) => parseFloat(getComputedStyle(el).opacity);
@@ -61,6 +62,17 @@ class NestedHost {
 class TransformHost {
   @ViewChild(MotionOneDirective) dir!: MotionOneDirective;
 }
+
+@Component({
+  standalone: true,
+  imports: [MotionOneDirective],
+  template: `
+    <div motionone class="moving" [initial]="{ x: 0 }" [animate]="{ x: 100 }" [transition]="{ duration: 0.2 }">
+      <span class="plain">plain child</span>
+    </div>
+  `
+})
+class PlainChildHost {}
 
 @Component({
   standalone: true,
@@ -168,6 +180,17 @@ describe('ngx-motion', () => {
     });
   });
 
+  it('does not animate plain (non-motionone) children with the parent', async () => {
+    const fixture = create(PlainChildHost);
+    await sleep(500);
+    const parent = fixture.nativeElement.querySelector('.moving');
+    const child = fixture.nativeElement.querySelector('.plain') as HTMLElement;
+    expect(translateX(parent)).toBeCloseTo(100, 0);
+    expect(child.style.transform).toBe('');
+    // Child moves with its parent only: 100px, not 200px
+    expect(child.getBoundingClientRect().left - parent.getBoundingClientRect().left).toBeLessThan(1);
+  });
+
   describe('*motionIf / *motionPresence', () => {
     it('motionIf keeps content when shown again during the exit animation', async () => {
       const fixture = create(ToggleHost);
@@ -221,6 +244,11 @@ describe('ngx-motion', () => {
       expect(timeline.isPerPropertyTransition({ staggerChildren: 0.1 })).toBeFalse();
       expect(timeline.isPerPropertyTransition({})).toBeFalse();
       expect(timeline.isPerPropertyTransition({ opacity: { duration: 0.2 }, x: { duration: 1 } })).toBeTrue();
+    });
+
+    it('spring easing in tween contexts (timelines) does not throw', () => {
+      const ease = TestBed.inject(MotionAnimationService).spring({ stiffness: 200, damping: 15 });
+      expect(typeof ease).toBe('function');
     });
 
     it('turns transition { type: "spring" } into Motion spring options', () => {

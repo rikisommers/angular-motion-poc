@@ -897,15 +897,9 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
       this.initialAnimationPlayed = true;
     }
 
-    // Handle regular DOM children (without motionone directives)
-    if (!isInitialAnimation && this.el.nativeElement.children.length > 0) {
-      const children = Array.from(this.el.nativeElement.children) as HTMLElement[];
-      children.forEach((child) => {
-        if (child.hasAttribute('motionone')) return;
-        const childControl = this.motionAnimation.animate(child, targetStyles, options);
-        this.childrenControls.push(childControl);
-      });
-    }
+    // Note: plain (non-motionone) DOM children are not animated. They used to be
+    // animated to the parent's target styles too, which compounded transforms
+    // (a parent moving to x: 100 moved its children 200px).
   }
 
   private runPerPropertyAnimations(resolvedTargetState: VariantWithTransition) {
