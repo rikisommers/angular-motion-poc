@@ -20,3 +20,4 @@ export * from './reveal.directive';
 export * from './theme-toggle.component';
 export * from './choice-chips.component';
 export * from './arrow-link.component';
+export * from './scroll-progress.component';

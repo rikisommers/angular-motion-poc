@@ -1,7 +1,6 @@
 import {
-  ChangeDetectionStrategy, Component, DestroyRef, ElementRef, PLATFORM_ID, ViewChild, inject, signal,
+  ChangeDetectionStrategy, Component, DestroyRef, ElementRef, ViewChild, inject, signal,
 } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
 import {
   NavigationCancel, NavigationEnd, NavigationError, Router, RouterLink, RouterLinkActive, RouterOutlet,
 } from '@angular/router';
@@ -59,10 +58,6 @@ const CURTAIN_EASE = [0.76, 0, 0.24, 1];
     .sheet a { font-size: 48px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; }
     .curtain { transform: translateY(101%); position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; pointer-events: none; }
     .curtain span { font-size: clamp(48px, 9vw, 128px); font-weight: 600; letter-spacing: -0.05em; }
-    .back { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 10px;
-      border-radius: 999px; font-size: 13px; background: rgba(20, 20, 20, .85); border: 1px solid #262626; color: #d4d4d8;
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-    .back b { font-weight: 600; color: #fff312; }
     .foot { margin-top: 48px; padding: 96px 32px 32px; }
     .foot a { max-width: 1320px; margin: 0 auto; }
     .foot em { font-style: normal; color: var(--studio-inverse-accent); }
@@ -110,19 +105,11 @@ const CURTAIN_EASE = [0.76, 0, 0.24, 1];
         <span>{{ state.label() }}</span>
       </div>
     </div>
-
-    @if (!inFrame) {
-      <a class="back" routerLink="/templates">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
-        <span><b>Pro</b> · Studio template</span>
-      </a>
-    }
   `,
 })
 export class StudioShellComponent {
   readonly state = inject(StudioTransition);
   private readonly router = inject(Router);
-  readonly inFrame = isPlatformBrowser(inject(PLATFORM_ID)) && window.self !== window.top;
 
   @ViewChild('curtain') private curtain?: MotionOneDirective;
   @ViewChild('scroller') private scroller?: ElementRef<HTMLElement>;

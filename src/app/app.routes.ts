@@ -38,6 +38,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pro/templates/launch/launch-template.component').then(m => m.LaunchTemplateComponent)
   },
   {
+    path: 'templates/canvas',
+    title: 'Canvas: infinite gallery template',
+    data: { bare: true, description: 'Canvas, an infinite gallery template for Angular built with ngx-motion: an endless grid you pan in any direction, and works that fly from their tile into a detail view.' },
+    loadComponent: () => import('./pro/templates/canvas/canvas-template.component').then(m => m.CanvasTemplateComponent)
+  },
+  {
     path: 'templates/studio',
     title: 'Studio: agency template',
     data: { bare: true, description: 'Studio, a multi-page agency and portfolio template for Angular built with ngx-motion: curtain route transitions, project index with hover preview, case studies and an animated contact form.' },

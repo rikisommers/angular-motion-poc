@@ -54,7 +54,7 @@
     @if (showBreadcrumbs) {
 
         <div class="example-pager flex absolute right-0 bottom-0 z-50 gap-2 items-center p-16">
-          <span class="hidden mr-8 text-xs text-gray-500 md:inline"><kbd class="px-4 rounded border border-gray-600">Esc</kbd> all examples</span>
+          <a routerLink="/examples" class="hidden mr-8 text-xs text-gray-500 transition-colors hover:text-gray-200 md:inline"><kbd class="px-4 rounded border border-gray-600">Esc</kbd> all examples</a>
           @if (prevExample) {
             <a [routerLink]="prevExample.path">
               <app-button

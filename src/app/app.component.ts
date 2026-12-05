@@ -1,12 +1,13 @@
-import { Component, OnInit, ViewChild, ChangeDetectionStrategy, signal } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy, Type, signal } from '@angular/core';
 import { ActivatedRouteSnapshot, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { ThemeService } from './services/theme.service';
 import { themes } from './utils/theme';
 import { ModalComponent } from "./components/base/modal/modal.component";
 import { NavbarComponent } from "./components/navigation/navbar.component";
+import { NgComponentOutlet } from "@angular/common";
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NavbarComponent],
+  imports: [RouterOutlet, NavbarComponent, NgComponentOutlet],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.scss'
@@ -16,6 +17,8 @@ export class AppComponent implements OnInit {
 
   /** Routes with data.bare (full-page templates) bring their own navigation. */
   readonly bare = signal(false);
+  /** Template pager, loaded the first time a template route opens (keeps it out of the main bundle). */
+  readonly pager = signal<Type<unknown> | null>(null);
 
   constructor(private themeService: ThemeService, private router: Router) {
     this.router.events.subscribe(e => {
@@ -24,6 +27,9 @@ export class AppComponent implements OnInit {
       let bare = false;
       while (route) { bare = bare || !!route.data?.['bare']; route = route.firstChild; }
       this.bare.set(bare);
+      if (bare && !this.pager()) {
+        import('./pages/templates/template-pager.component').then(m => this.pager.set(m.TemplatePagerComponent));
+      }
     });
   }
 

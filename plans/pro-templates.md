@@ -93,7 +93,7 @@ Each phase ships something visible, ordered so it never waits on unbuilt library
   - 2 footers
   - navbar with animated mobile menu
 
-### Phase 2: after L1 (scroll-linked values)
+### Phase 2: after L1 (scroll-linked values). L1 and the scroll sections built, December 2026
 - **Template: product launch / scroll story ("Reveal"):**
   - pinned sections
   - scroll-driven product reveal
@@ -212,6 +212,31 @@ Not done yet:
   - Sections take their copy as inputs.
 - **Gallery:** the chrome stays dark (`[followChoice]="false"`). A "Preview in Dark / Light" switch themes section frames, component frames and live thumbnails, and an opened template keeps the same choice.
 
+### L1 scroll-linked values (December 2026): built
+
+- **Library (free):** `motionScroll` directive in ngx-motion.
+  - It maps keyframes to scroll progress as a scroll-driven animation, and exposes `progress()` and `velocity()` signals.
+  - Targets: the element itself, the whole container, or another element. Offsets come from Motion; `SCROLL_WHILE_VISIBLE` and `SCROLL_THROUGH` are provided.
+  - It auto-detects the nearest scroll container and warns in dev mode if that container isn't positioned. It respects reduced motion.
+  - Not released yet (README "Unreleased").
+- **Library fix:** a `runInView` element nested in another motion parent now plays its own children. This had broken the split-text heading in the CTA panel, Launch included.
+- **Sections:** parallax hero, pinned scroll story (exposes progress for a projected visual), horizontal scroll track, velocity marquee, and a `pro-scroll-progress` primitive (also an option on the navbar).
+- **Template:** a scroll-story template ("Reveal", a desk-lamp product page) was built, then dropped: too specific, and the lamp visual was weak. The sections stay; a better subject for a scroll-story template is still to be chosen.
+- **Template pager:** every template has the examples-style overlay pager (prev / next / all templates, Esc). No top nav.
+- **Bundle note:** Motion's scroll modules (about 8 kB) land in `main` once any lazy chunk uses `scroll()`. esbuild places them there because `main` already imports Motion's entry point. The initial total is about 515 kB against the 520 kB budget.
+### Canvas template (December 2026): built
+
+- `/templates/canvas`: Open Field, a fictional online exhibition of 30 generated works (seeded SVG, no image assets).
+- **`pro-infinite-grid` (reusable component):**
+  - An endless plane: items repeat in every direction.
+  - Pan with the wheel or trackpad on both axes, drag with inertia, or the arrow keys. Tiles take keyboard focus and pan into view.
+  - Only the visible window of tiles is rendered. Panning moves one transformed plane outside change detection, and tiles re-render only when the view crosses a cell boundary.
+  - Tile content comes from an `ng-template`.
+- **Detail view:**
+  - The chosen work flies from its tile into the detail layout (FLIP with ngx-motion springs).
+  - Prev/next with the buttons or the arrow keys; Esc or the backdrop closes.
+  - On close it flies back to the nearest tile showing the current work.
+  - Esc is captured, so it closes the detail view before the page pager sees it.
 
 ## 8. Decisions needed
 

@@ -5,3 +5,7 @@
 <div class="app-container">
   <router-outlet></router-outlet>
 </div>
+<!-- Full-page templates: prev / next / back to the grid, like the examples pager -->
+@if (bare() && pager(); as p) {
+  <ng-container *ngComponentOutlet="p" />
+}

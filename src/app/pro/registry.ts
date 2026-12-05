@@ -13,21 +13,18 @@ import { ProCtaPanelComponent } from './sections/cta/cta-panel.component';
 import { ProCtaSignupComponent } from './sections/cta/cta-signup.component';
 import { ProFooterColumnsComponent } from './sections/footer/footer-columns.component';
 import { ProFooterMinimalComponent } from './sections/footer/footer-minimal.component';
+import { ProHeroParallaxComponent } from './sections/hero/hero-parallax.component';
+import { ProScrollStoryComponent } from './sections/scroll/scroll-story.component';
+import { ProHorizontalScrollComponent } from './sections/scroll/horizontal-scroll.component';
+import { ProVelocityMarqueeComponent } from './sections/scroll/velocity-marquee.component';
 import {
   GradientDemo, MarqueeDemo, RotatingDemo, ScrambleDemo, SplitTextDemo, TickerDemo, TypewriterDemo,
 } from './components/demos';
 
-/**
- * Everything in the Templates area. `tier` is the only thing payment gating
- * would read later (e.g. hide source for 'pro'); nothing is gated today.
- */
-export type Tier = 'free' | 'pro';
+import { ProTemplate, TEMPLATES, Tier } from './templates.list';
 
-export interface ProTemplate {
-  id: string; tier: Tier; title: string; description: string; route: string; sections: string[];
-  /** For multi-page templates: the pages it ships. */
-  pages?: string[];
-}
+export type { ProTemplate, Tier };
+export { TEMPLATES };
 
 export interface ProBlock {
   id: string; tier: Tier; title: string; description: string; category: string;
@@ -36,22 +33,6 @@ export interface ProBlock {
   /** ngx-motion features it leans on, shown as tags. */
   uses: string[];
 }
-
-export const TEMPLATES: ProTemplate[] = [
-  {
-    id: 'launch', tier: 'pro', title: 'Launch',
-    description: 'SaaS landing page for a fictional status-page product: hero, logos, bento features, pricing, testimonials, FAQ and footer.',
-    route: '/templates/launch',
-    sections: ['navbar-launch', 'hero-reveal', 'logo-wall', 'bento', 'pricing-tiers', 'testimonial-marquee', 'faq', 'cta-panel', 'footer-columns'],
-  },
-  {
-    id: 'studio', tier: 'pro', title: 'Studio',
-    description: 'Multi-page agency site on a light theme: curtain route transitions, a project index with hover preview, case studies, about and an animated contact brief.',
-    route: '/templates/studio',
-    sections: [],
-    pages: ['Work index', 'Case study ×4', 'Studio', 'Contact'],
-  },
-];
 
 export const SECTIONS: ProBlock[] = [
   { id: 'navbar-launch', tier: 'pro', category: 'Navigation', title: 'Sticky navbar', component: ProNavLaunchComponent,
@@ -62,6 +43,14 @@ export const SECTIONS: ProBlock[] = [
     description: 'Split layout with an email capture and a live incident timeline that posts update by update.', uses: ['rotating words', 'stagger', 'number ticker'] },
   { id: 'hero-terminal', tier: 'pro', category: 'Hero', title: 'Hero: terminal', component: ProHeroTerminalComponent,
     description: 'Developer hero: a command types itself, the output prints line by line, the key phrase shimmers.', uses: ['typewriter', 'delayChildren', 'gradient sweep'] },
+  { id: 'hero-parallax', tier: 'pro', category: 'Hero', title: 'Hero: parallax layers', component: ProHeroParallaxComponent,
+    description: 'Copy, visual and glow leave at different speeds as the hero scrolls away.', uses: ['motionScroll', 'split text'] },
+  { id: 'scroll-story', tier: 'pro', category: 'Scroll', title: 'Pinned scroll story', component: ProScrollStoryComponent,
+    description: 'A sticky stage whose captions cross-fade with the scroll; project a visual and drive it from the story progress.', uses: ['motionScroll', 'progress signal', 'sticky'] },
+  { id: 'horizontal-scroll', tier: 'pro', category: 'Scroll', title: 'Horizontal scroll track', component: ProHorizontalScrollComponent,
+    description: 'The section pins and its cards slide sideways, one pixel across for every pixel down.', uses: ['motionScroll', 'sticky'] },
+  { id: 'velocity-marquee', tier: 'pro', category: 'Scroll', title: 'Velocity marquee', component: ProVelocityMarqueeComponent,
+    description: 'Oversized marquee rows that skew with your scroll speed and settle when you stop.', uses: ['scroll velocity', 'marquee'] },
   { id: 'logo-wall', tier: 'pro', category: 'Social proof', title: 'Logo wall', component: ProLogoWallComponent,
     description: 'Bordered grid of wordmarks that fades up tile by tile on first view.', uses: ['runInView', 'stagger'] },
   { id: 'testimonial-marquee', tier: 'pro', category: 'Social proof', title: 'Testimonial marquee', component: ProTestimonialMarqueeComponent,
