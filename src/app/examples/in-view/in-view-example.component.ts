@@ -11,7 +11,7 @@ import { MotionOneDirective } from 'ngx-motion';
 })
 export class InViewExampleComponent {
   prevExample = { path: '/examples/dynamic-list', title: 'Dynamic List' };
-  nextExample = { path: '/examples/basic', title: 'Basic Animation' };
+  nextExample = { path: '/examples/showcase', title: 'Showcase' };
 
   codeExample = `<!-- Animates the first time it scrolls into view -->
 <div

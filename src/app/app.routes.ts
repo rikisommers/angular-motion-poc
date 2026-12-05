@@ -83,6 +83,10 @@ export const routes: Routes = [
     loadComponent: () => import('./examples/in-view/in-view-example.component').then(m => m.InViewExampleComponent)
   },
   {
+    path: 'examples/showcase',
+    loadComponent: () => import('./examples/showcase/showcase-example.component').then(m => m.ShowcaseExampleComponent)
+  },
+  {
     path: 'tutorials',
     loadComponent: () => import('./pages/tutorials/tutorials.component').then(m => m.TutorialsComponent)
   },

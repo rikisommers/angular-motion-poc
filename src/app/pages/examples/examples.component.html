@@ -79,6 +79,10 @@
           <a routerLink="/examples/in-view" routerLinkActive="active"
           class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900">Run In View</a>
         </li>
+        <li class="flex">
+          <a routerLink="/examples/showcase" routerLinkActive="active"
+          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900">Showcase</a>
+        </li>
       </ul>
 
 
@@ -112,6 +116,23 @@
 
     <!-- Show tiles grid on landing page -->
     <div class="grid grid-cols-1 gap-16 p-16 w-full md:grid-cols-2 lg:grid-cols-3 pt-100">
+
+      <a routerLink="/examples/showcase" class="no-underline grid__item">
+        <app-tile
+          [title]="'Showcase'"
+          [subtitle]="'Everything together in one scene.'"
+          [tags]="['New', 'Featured']">
+        <div class="flex justify-center items-center w-full h-full">
+          <div motionone [transition]="{ staggerChildren: 0.12 }" class="flex gap-6 items-end h-[56px]">
+            @for (h of [40, 70, 100, 60, 85]; track $index) {
+              <div motionone class="w-10 rounded-t bg-violet-400 origin-bottom" [style.height.%]="h"
+                [initial]="{ scaleY: 0.2 }" [animate]="{ scaleY: 1 }"
+                [transition]="{ duration: 0.7, ease: 'easeInOut', repeat: Infinity, repeatType: 'reverse' }"></div>
+            }
+          </div>
+        </div>
+        </app-tile>
+      </a>
 
       <a routerLink="/examples/basic" class="no-underline grid__item">
         <app-tile
