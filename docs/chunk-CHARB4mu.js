@@ -1,1 +1,0 @@
-import{O as Ha,_t as pv,h as Ba,it as bE}from"./main-WIIRVT4B.js";var s=class e{static ɵfac=function(t){return new(t||e)};static ɵcmp=pv({type:e,selectors:[[`app-tutorials`]],decls:2,vars:0,template:function(t,p){t&1&&(Ha(0,`p`),bE(1,`tutorials works!`),Ba())},encapsulation:2,changeDetection:1})};export{s as TutorialsComponent};
