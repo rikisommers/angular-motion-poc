@@ -10,8 +10,6 @@ import { MotionOneDirective } from 'ngx-motion';
   templateUrl: './easings-example.component.html'
 })
 export class EasingsExampleComponent {
-  prevExample = { path: '/examples/variants', title: 'Variants' };
-  nextExample = { path: '/examples/timeline', title: 'Timeline' };
 
   codeExample = `<div
   motionone

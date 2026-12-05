@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { ButtonComponent } from '../../base/button/button.component';
 import { DialogComponent } from '../../base/dialog/dialog.component';
 import { BlockCodeComponent } from '../block-code/block-code.component';
+import { neighbours } from '../../../examples/examples.registry';
 
 @Component({
   selector: 'block-example',
@@ -25,10 +26,11 @@ export class BlockExampleComponent implements OnInit {
   @Input() onRetrigger?: () => void;
   @Input() showBreadcrumbs: boolean = false;
   @Input() exampleTitle?: string;
-  @Input() prevExample?: { path: string; title: string };
-  @Input() nextExample?: { path: string; title: string };
-
   private readonly router = inject(Router);
+
+  /** Prev/next follow the order of the examples grid (see examples.registry.ts). */
+  get prevExample() { return neighbours(this.router.url).prev; }
+  get nextExample() { return neighbours(this.router.url).next; }
 
   ngOnInit(): void {
   }

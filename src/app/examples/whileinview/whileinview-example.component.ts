@@ -10,8 +10,6 @@ import { MotionOneDirective } from 'ngx-motion';
   templateUrl: './whileinview-example.component.html'
 })
 export class WhileinviewExampleComponent {
-  prevExample = { path: '/examples/timeline', title: 'Timeline' };
-  nextExample = { path: '/examples/stagger', title: 'Stagger Children' };
 
   codeExample = `<div
   motionone

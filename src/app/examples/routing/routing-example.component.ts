@@ -29,12 +29,6 @@ export class RoutingExampleComponent {
   readonly description = this.mode === 'page'
     ? 'The page container tilts back and softens while a panel wipes over it; the panel then reveals the next page, whose elements stagger in.'
     : 'The page stays put while its elements animate. A canDeactivate guard staggers the current page\'s elements out before the router swaps it; the next page\'s elements stagger in.';
-  readonly prevExample = this.mode === 'page'
-    ? { path: '/examples/routing', title: 'Route Transitions: Elements' }
-    : { path: '/examples/in-view', title: 'Run In View' };
-  readonly nextExample = this.mode === 'page'
-    ? { path: '/examples/showcase', title: 'Showcase' }
-    : { path: '/examples/routing-page', title: 'Route Transitions: Page' };
 
   readonly tabs = ROUTING_TABS.map(path => ({ path, label: path[0].toUpperCase() + path.slice(1) }));
   /** Index of the active tab: moves on click so the indicator leads the page change. */

@@ -10,8 +10,6 @@ import { MotionOneDirective } from 'ngx-motion';
   templateUrl: './stagger-example.component.html'
 })
 export class StaggerExampleComponent {
-  prevExample = { path: '/examples/whileinview', title: 'WhileInView' };
-  nextExample = { path: '/examples/repeat', title: 'Repeat' };
 
   staggerWords = ['Staggered', 'text', 'animation', 'example'];
 

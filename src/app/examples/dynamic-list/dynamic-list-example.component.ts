@@ -10,8 +10,6 @@ import { MotionOneDirective } from 'ngx-motion';
   templateUrl: './dynamic-list-example.component.html'
 })
 export class DynamicListExampleComponent {
-  prevExample = { path: '/examples/presence', title: 'Exit Animations' };
-  nextExample = { path: '/examples/in-view', title: 'Run In View' };
 
   private nextId = 4;
   items = signal([1, 2, 3]);

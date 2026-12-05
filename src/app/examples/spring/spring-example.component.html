@@ -5,26 +5,29 @@
     language="html"
     [showBreadcrumbs]="true"
     [exampleTitle]="'Springs'"
-    [prevExample]="prevExample"
-    [nextExample]="nextExample"
     [codeString]="codeExample"
   >
-    <div content class="flex flex-col gap-8 justify-center items-center">
+    <div content class="flex flex-col gap-24 justify-center items-center">
       @for (s of springs; track s.label) {
-        <div class="flex gap-6 items-center w-[320px]">
-          <span class="w-20 text-sm text-gray-300">{{ s.label }}</span>
-          <div
-            motionone
-            [initial]="{ x: -120, opacity: 0 }"
-            [animate]="{ x: 0, opacity: 1 }"
-            [transition]="{ type: 'spring', stiffness: s.stiffness, damping: s.damping }"
-            class="spring-box w-[48px] h-[48px] bg-pink-400 rounded-lg"
-          ></div>
-          <span class="text-xs text-gray-400">stiffness {{ s.stiffness }} · damping {{ s.damping }}</span>
+        <div class="flex gap-24 items-center w-[520px]">
+          <div class="flex flex-col gap-4 w-[170px] shrink-0">
+            <span class="text-sm font-medium text-gray-100">{{ s.label }}</span>
+            <span class="text-xs text-gray-400">stiffness {{ s.stiffness }} · damping {{ s.damping }}</span>
+          </div>
+          <div class="flex relative flex-1 items-center h-[48px]">
+            <span class="absolute inset-x-0 top-1/2 h-[1px] bg-white/10"></span>
+            <div
+              motionone
+              [initial]="{ x: 0, opacity: 0 }"
+              [animate]="{ x: 278, opacity: 1 }"
+              [transition]="{ type: 'spring', stiffness: s.stiffness, damping: s.damping }"
+              class="spring-box relative w-[48px] h-[48px] bg-pink-400 rounded-lg"
+            ></div>
+          </div>
         </div>
       }
       <button type="button" (click)="replay()"
-        class="replay px-16 py-8 text-sm text-white bg-gray-700 rounded-lg hover:bg-gray-600">
+        class="replay px-16 py-8 mt-8 text-sm text-gray-100 bg-gray-700 rounded-lg hover:bg-gray-600">
         Replay
       </button>
     </div>

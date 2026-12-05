@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import { Router, RouterOutlet, RouterLink, NavigationEnd } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { ThemeService } from './services/theme.service';
 import { themes } from './utils/theme';
 import { ModalComponent } from "./components/base/modal/modal.component";
@@ -13,20 +13,11 @@ import { NavbarComponent } from "./components/navigation/navbar.component";
 })
 export class AppComponent implements OnInit {
   @ViewChild(ModalComponent) modalComponent!: ModalComponent;
-  showNavbar = true;
 
   constructor(private themeService: ThemeService, private router: Router) {}
 
   ngOnInit() {
     this.setTheme('light');
-    // Set initial state
-    this.updateNavbarVisibility(this.router.url);
-    // Update on navigation
-    this.router.events.subscribe(event => {
-      if (event instanceof NavigationEnd) {
-        this.updateNavbarVisibility(event.urlAfterRedirects || event.url);
-      }
-    });
   }
 
   setTheme(themeKey: string) {
@@ -47,11 +38,5 @@ export class AppComponent implements OnInit {
   }
   onModalStateChange(isOpen: boolean) {
     console.log(`Modal is now ${isOpen ? 'open' : 'closed'}`);
-  }
-
-  private updateNavbarVisibility(url: string) {
-    // Hide when navigating to a child route under /examples (e.g., /examples/basic)
-    const isExamplesChild = /^\/examples\/.+/.test(url);
-    this.showNavbar = !isExamplesChild;
   }
 }

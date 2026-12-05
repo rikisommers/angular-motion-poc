@@ -1,6 +1,6 @@
 .c-navbar{
   position: fixed;
-  top:1rem;
+  top:calc(1rem + 8px);
   margin: 0 auto;
   left:50%;
   transform: translateX(-50%);

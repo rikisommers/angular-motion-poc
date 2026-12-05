@@ -10,8 +10,6 @@ import { MotionOneDirective } from 'ngx-motion';
   templateUrl: './focus-tap-example.component.html'
 })
 export class FocusTapExampleComponent {
-  prevExample = { path: '/examples/repeat', title: 'Repeat' };
-  nextExample = { path: '/examples/delay', title: 'Delay' };
 
   codeExample = `<div
   motionone

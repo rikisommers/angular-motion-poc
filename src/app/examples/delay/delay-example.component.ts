@@ -10,8 +10,6 @@ import { MotionOneDirective } from 'ngx-motion';
   templateUrl: './delay-example.component.html'
 })
 export class DelayExampleComponent {
-  prevExample = { path: '/examples/focus-tap', title: 'Focus & Tap' };
-  nextExample = { path: '/examples/spring', title: 'Springs' };
 
   delayItems = Array.from({ length: 16 }, (_, i) => i);
   Infinity = Infinity;

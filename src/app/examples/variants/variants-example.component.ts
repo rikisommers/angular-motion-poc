@@ -10,8 +10,6 @@ import { MotionOneDirective } from 'ngx-motion';
   templateUrl: './variants-example.component.html'
 })
 export class VariantsExampleComponent {
-  prevExample = { path: '/examples/text-animation', title: 'Text Animation' };
-  nextExample = { path: '/examples/easings', title: 'Easings' };
 
   squareVariants = {
     idle: { scale: 1, rotate: 0, backgroundColor: '#3b82f6' },
