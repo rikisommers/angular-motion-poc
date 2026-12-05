@@ -1,13 +1,14 @@
 import {
-    Injectable,
-    Inject,
-    signal,
-    PLATFORM_ID,
-    NgZone,
-    OnDestroy,
-    WritableSignal
-  } from '@angular/core';
-  import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+  Injectable,
+  Inject,
+  signal,
+  PLATFORM_ID,
+  NgZone,
+  OnDestroy,
+  WritableSignal,
+  DOCUMENT
+} from '@angular/core';
+  import { isPlatformBrowser } from '@angular/common';
   import { Subject, Observable, timer } from 'rxjs';
   import { take, map } from 'rxjs/operators';
   
