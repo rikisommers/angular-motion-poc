@@ -1,0 +1,1 @@
+import{Rt as oc,Ut as rE,Wt as rc,j as EI}from"./main-IO6VN2SZ.js";var s=class e{static ɵfac=function(t){return new(t||e)};static ɵcmp=rE({type:e,selectors:[[`app-tutorials`]],decls:2,vars:0,template:function(t,p){t&1&&(rc(0,`p`),EI(1,`tutorials works!`),oc())},encapsulation:2,changeDetection:1})};export{s as TutorialsComponent};
