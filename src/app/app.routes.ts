@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { AppComponent } from './app.component';
+import { animateLeave } from './examples/routing/route-guard';
 export const routes: Routes = [
   {
     path: '',
@@ -8,107 +9,163 @@ export const routes: Routes = [
   },
   {
     path: 'work',
+    data: { noindex: true },
     loadComponent: () => import('./pages/work/work.component').then(m => m.WorkComponent)
   },
   {
     path: 'docs',
+    title: 'Documentation',
+    data: { description: 'How to install and use ngx-motion: declarative initial/animate/exit states, springs, gestures, stagger, scroll-triggered and exit animations for Angular 22+.' },
     loadComponent: () => import('./pages/docs/docs.component').then(m => m.DocsComponent)
   },
   {
     path: 'features',
+    data: { noindex: true },
     loadComponent: () => import('./pages/features/features.component').then(m => m.FeaturesComponent)
   },
   {
     path: 'examples',
+    title: 'Examples',
+    data: { description: 'Live examples of ngx-motion, the Framer Motion-style animation library for Angular: springs, stagger, gestures, in-view and exit animations.' },
     loadComponent: () => import('./pages/examples/examples.component').then(m => m.ExamplesComponent)
   },
   {
     path: 'examples/basic',
+    title: 'Basic animation',
+    data: { description: 'Fade, move and scale an element in Angular with ngx-motion: set [initial] and [animate] states on any element with the motionone directive.' },
     loadComponent: () => import('./examples/basic-animation/basic-animation-example.component').then(m => m.BasicAnimationExampleComponent)
   },
   {
     path: 'examples/hover',
+    title: 'Hover animations',
+    data: { description: "Spring-driven hover effects in Angular with ngx-motion's whileHover input: scale, lift, rotate and colour changes that animate back on leave." },
     loadComponent: () => import('./examples/hover/hover-example.component').then(m => m.HoverExampleComponent)
   },
   {
     path: 'examples/text-animation',
+    title: 'Text animation',
+    data: { description: 'Animate text letter by letter and word by word in Angular with ngx-motion, using staggered children and spring transitions.' },
     loadComponent: () => import('./examples/text-animation/text-animation-example.component').then(m => m.TextAnimationExampleComponent)
   },
   {
     path: 'examples/variants',
+    title: 'Variants',
+    data: { description: 'Reusable named animation states in Angular with ngx-motion variants: switch an element between states by name.' },
     loadComponent: () => import('./examples/variants/variants-example.component').then(m => m.VariantsExampleComponent)
   },
   {
     path: 'examples/easings',
+    title: 'Easings',
+    data: { description: 'Compare easing curves in Angular with ngx-motion: ease-in, ease-out, cubic-bezier arrays and spring physics side by side.' },
     loadComponent: () => import('./examples/easings/easings-example.component').then(m => m.EasingsExampleComponent)
   },
   {
     path: 'examples/timeline',
+    title: 'Timeline animations',
+    data: { description: 'Sequence multi-step animations on one element in Angular with the ngx-motion timeline input.' },
     loadComponent: () => import('./examples/timeline/timeline-example.component').then(m => m.TimelineExampleComponent)
   },
   {
     path: 'examples/whileinview',
+    title: 'While in view',
+    data: { description: "Animate elements in Angular while they are in the viewport with ngx-motion's whileInView input." },
     loadComponent: () => import('./examples/whileinview/whileinview-example.component').then(m => m.WhileinviewExampleComponent)
   },
   {
     path: 'examples/stagger',
+    title: 'Stagger children',
+    data: { description: 'Staggered list and grid animations in Angular with ngx-motion: staggerChildren, delayChildren and nested orchestration.' },
     loadComponent: () => import('./examples/stagger/stagger-example.component').then(m => m.StaggerExampleComponent)
   },
   {
     path: 'examples/repeat',
+    title: 'Repeat and loop',
+    data: { description: 'Infinite and repeating animations in Angular with ngx-motion: repeat, loop, reverse and mirror.' },
     loadComponent: () => import('./examples/repeat/repeat-example.component').then(m => m.RepeatExampleComponent)
   },
   {
     path: 'examples/focus-tap',
+    title: 'Focus and tap',
+    data: { description: "Press and focus feedback in Angular with ngx-motion's whileTap and whileFocus inputs." },
     loadComponent: () => import('./examples/focus-tap/focus-tap-example.component').then(m => m.FocusTapExampleComponent)
   },
   {
     path: 'examples/delay',
+    title: 'Delay',
+    data: { description: 'Control animation start times in Angular with ngx-motion delays and delayChildren.' },
     loadComponent: () => import('./examples/delay/delay-example.component').then(m => m.DelayExampleComponent)
   },
   {
     path: 'examples/spring',
+    title: 'Spring animations',
+    data: { description: 'Physics-based spring animations in Angular with ngx-motion: tune stiffness and damping for bounce and settle.' },
     loadComponent: () => import('./examples/spring/spring-example.component').then(m => m.SpringExampleComponent)
   },
   {
     path: 'examples/presence',
+    title: 'Exit animations',
+    data: { description: 'Animate elements out before Angular removes them, using ngx-motion *motionIf. Toggling back mid-exit animates them in again.' },
     loadComponent: () => import('./examples/presence/presence-example.component').then(m => m.PresenceExampleComponent)
   },
   {
     path: 'examples/dynamic-list',
+    title: 'Dynamic list',
+    data: { description: 'Animate items in and out as an Angular @for list changes, with ngx-motion enter and exit animations.' },
     loadComponent: () => import('./examples/dynamic-list/dynamic-list-example.component').then(m => m.DynamicListExampleComponent)
   },
   {
     path: 'examples/in-view',
+    title: 'Scroll-triggered animation',
+    data: { description: 'Play animations when elements scroll into view in Angular with ngx-motion runInView: once, or every time they re-enter.' },
     loadComponent: () => import('./examples/in-view/in-view-example.component').then(m => m.InViewExampleComponent)
   },
   {
+    path: 'examples/routing',
+    title: 'Route transitions',
+    data: { description: 'Animated route transitions in Angular with ngx-motion: a canDeactivate guard plays each page\'s exit animation before the router swaps it, and the next page staggers in.' },
+    loadComponent: () => import('./examples/routing/routing-example.component').then(m => m.RoutingExampleComponent),
+    children: [
+      { path: '', redirectTo: 'overview', pathMatch: 'full' },
+      { path: 'overview', canDeactivate: [animateLeave], loadComponent: () => import('./examples/routing/routing-pages').then(m => m.RoutingOverviewPage) },
+      { path: 'activity', canDeactivate: [animateLeave], loadComponent: () => import('./examples/routing/routing-pages').then(m => m.RoutingActivityPage) },
+      { path: 'settings', canDeactivate: [animateLeave], loadComponent: () => import('./examples/routing/routing-pages').then(m => m.RoutingSettingsPage) },
+    ]
+  },
+  {
     path: 'examples/showcase',
+    title: 'Showcase',
+    data: { description: 'One scene combining everything ngx-motion does in Angular: nested stagger, per-letter springs, hover and tap gestures, animated selection and exit-then-replay.' },
     loadComponent: () => import('./examples/showcase/showcase-example.component').then(m => m.ShowcaseExampleComponent)
   },
   {
     path: 'tutorials',
+    data: { noindex: true },
     loadComponent: () => import('./pages/tutorials/tutorials.component').then(m => m.TutorialsComponent)
   },
   {
     path: 'work',
+    data: { noindex: true },
     loadComponent: () => import('./pages/work/work.component').then(m => m.WorkComponent)
   },
     {
       path: 'blog',
+      data: { noindex: true },
       loadComponent: () => import('./pages/blog/blog.component').then(m => m.BlogComponent)
     },
 
     {
       path: 'flashcards',
+      data: { noindex: true },
       component: AppComponent
     },
     {
       path: 'timeline',
+      data: { noindex: true },
       loadComponent: () => import('./pages/timeline/timeline.component').then(m => m.TimelineComponent)
     },
     {
       path: 'punch',
+      data: { noindex: true },
       loadComponent: () => import('./pages/punch/punch.component').then(m => m.PunchComponent)
     },
     // Wildcard route to catch all routes

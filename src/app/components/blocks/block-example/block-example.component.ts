@@ -1,6 +1,6 @@
-import { Component, Input, TemplateRef, ViewChild, AfterViewChecked, ElementRef, ChangeDetectorRef, OnInit, OnChanges, SimpleChanges, ContentChild, AfterContentInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, HostListener, inject, Input, TemplateRef, ViewChild, AfterViewChecked, ElementRef, ChangeDetectorRef, OnInit, OnChanges, SimpleChanges, ContentChild, AfterContentInit, ChangeDetectionStrategy } from '@angular/core';
 
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ButtonComponent } from '../../base/button/button.component';
 import { DialogComponent } from '../../base/dialog/dialog.component';
 import { BlockCodeComponent } from '../block-code/block-code.component';
@@ -28,9 +28,28 @@ export class BlockExampleComponent implements OnInit {
   @Input() prevExample?: { path: string; title: string };
   @Input() nextExample?: { path: string; title: string };
 
-  constructor() {}
+  private readonly router = inject(Router);
 
   ngOnInit(): void {
+  }
+
+  /**
+   * Esc on an example page goes back to the examples grid. An open source
+   * dialog handles Esc itself first (and marks the event handled), and Esc
+   * inside a form field is left alone.
+   */
+  @HostListener('document:keydown.escape', ['$event'])
+  onEscape(event: Event): void {
+    if (!this.showBreadcrumbs || event.defaultPrevented) return;
+    if (this.exampleDialog?.isOpen) {
+      event.preventDefault();
+      this.exampleDialog.closeDialog();
+      return;
+    }
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+    event.preventDefault();
+    this.router.navigateByUrl('/examples');
   }
 
   async toggleDialog(): Promise<void> {
