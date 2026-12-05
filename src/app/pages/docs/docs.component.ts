@@ -152,7 +152,26 @@ export class DocsComponent {
 </div>`;
 
   // Getting started code snippets
-  gettingStartedInstallCode = `npm install @hilux/ngx-motion motion\n\n# or with yarn\nyarn add @hilux/ngx-motion motion`;
+  gettingStartedInstallCode = `npm install @hilux/ngx-motion motion\n\n# Angular 19: use the 1.x line\nnpm install @hilux/ngx-motion@1 motion`;
+
+  animateCode = `<div
+  motionone
+  [initial]="{ opacity: 0, x: -100, rotate: -45 }"
+  [animate]="{ opacity: 1, x: 0, rotate: 0 }"
+  [transition]="{ duration: 0.6, ease: 'easeOut' }"
+  class="w-[64px] h-[64px] bg-blue-500 rounded-lg"
+></div>`;
+
+  animateViewCode = `<!-- play once, the first time it scrolls into view -->
+<div motionone runInView="once"
+  [initial]="{ opacity: 0, y: 60 }"
+  [animate]="{ opacity: 1, y: 0 }"></div>
+
+<!-- reset on leave, replay on return -->
+<div motionone runInView="always"
+  [initial]="{ opacity: 0, y: 60 }"
+  [animate]="{ opacity: 1, y: 0 }"
+  [transition]="{ duration: 0.6, ease: 'easeOut' }"></div>`;
 
   gettingStartedImportCode = `import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';

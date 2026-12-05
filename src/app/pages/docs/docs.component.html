@@ -118,8 +118,14 @@
 
       <article class="flex flex-col gap-12">
         <h3 class="text-xl font-semibold text-gray-100">Installation (npm)</h3>
-        <p class="text-sm text-gray-400">Install the Angular Motion directives package and its Motion One peer dependency.</p>
+        <p class="text-sm text-gray-400">Install the Angular Motion directives package and its Motion peer dependency.</p>
         <block-code [code]="gettingStartedInstallCode" language="bash" />
+        <ul class="flex flex-col gap-4 text-sm text-gray-400 list-disc list-inside">
+          <li><span class="text-gray-200">Angular 22+</span> (<code class="text-gray-200">&#64;angular/core</code> and <code class="text-gray-200">&#64;angular/common</code>)</li>
+          <li><span class="text-gray-200">motion</span> 12, 13 or 14</li>
+          <li>Node 22.22+ or 24.15+</li>
+          <li>On Angular 19, install <code class="text-gray-200">&#64;hilux/ngx-motion&#64;1</code> instead.</li>
+        </ul>
       </article>
 
       <article class="flex flex-col gap-12">
@@ -127,6 +133,37 @@
         <p class="text-sm text-gray-400">Import the directives into your standalone component and apply <code class="text-gray-200">motionone</code> in templates.</p>
         <block-code [code]="gettingStartedImportCode" language="typescript" />
       </article>
+    </article>
+
+    <article class="flex flex-col gap-16" id="animate">
+      <h2 class="text-2xl font-bold text-gray-100">Animate</h2>
+      <p class="text-sm text-gray-400">Set a starting state with <code class="text-gray-200">[initial]</code> and a target with <code class="text-gray-200">[animate]</code>. The element animates as soon as it renders.</p>
+      <block-code [code]="animateCode" language="html" />
+      <block-example title="Animate" description="Animates from initial to animate on render." class="aspect-video" [codeString]="animateCode" language="html" layout="inline">
+        <div content class="flex items-center justify-center min-h-[300px]">
+          <div motionone
+            [initial]="{ opacity: 0, x: -100, rotate: -45 }"
+            [animate]="{ opacity: 1, x: 0, rotate: 0 }"
+            [transition]="{ duration: 0.6, ease: 'easeOut' }"
+            class="w-[64px] h-[64px] bg-blue-500 rounded-lg"></div>
+        </div>
+      </block-example>
+    </article>
+
+    <article class="flex flex-col gap-16" id="animateView">
+      <h2 class="text-2xl font-bold text-gray-100">AnimateView</h2>
+      <p class="text-sm text-gray-400">Add <code class="text-gray-200">runInView</code> to play <code class="text-gray-200">[animate]</code> only when the element scrolls into view. <code class="text-gray-200">"once"</code> plays the first time; <code class="text-gray-200">"always"</code> resets when it leaves and replays when it returns.</p>
+      <block-code [code]="animateViewCode" language="html" />
+      <block-example title="AnimateView" description="runInView='always': scroll away and back to replay." class="aspect-video" [codeString]="animateViewCode" language="html" layout="inline">
+        <div content class="flex items-center justify-center min-h-[300px]">
+          <div motionone
+            runInView="always"
+            [initial]="{ opacity: 0, y: 60 }"
+            [animate]="{ opacity: 1, y: 0 }"
+            [transition]="{ duration: 0.6, ease: 'easeOut' }"
+            class="w-[64px] h-[64px] bg-emerald-500 rounded-lg"></div>
+        </div>
+      </block-example>
     </article>
 
     <article class="flex flex-col gap-16" id="hover">
