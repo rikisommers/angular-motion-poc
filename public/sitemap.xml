@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/</loc></url>
   <url><loc>https://rikisommers.github.io/angular-motion-poc/docs</loc></url>
   <url><loc>https://rikisommers.github.io/angular-motion-poc/examples</loc></url>
   <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/basic</loc></url>

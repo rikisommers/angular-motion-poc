@@ -1,0 +1,124 @@
+<main class="landing overflow-hidden relative w-screen h-screen bg-[#09090b] text-[#fafafa]">
+
+  <!-- Backdrop: faint grid + a soft top light (static, so the motion reads clearly) -->
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true"
+    style="background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 80%); mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 80%);"></div>
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true"
+    style="background: radial-gradient(800px 360px at 50% -40px, rgba(255,255,255,0.09), transparent 70%);"></div>
+
+  <div motionone [transition]="{ staggerChildren: 0.14 }"
+    class="flex relative z-10 flex-col gap-32 justify-center items-center px-32 mx-auto h-full text-center max-w-[980px]">
+
+    <span motionone
+      [initial]="{ opacity: 0, y: -6 }" [animate]="{ opacity: 1, y: 0 }" [transition]="{ duration: 0.5, ease: 'easeOut' }"
+      class="flex gap-12 items-center text-[11px] tracking-[0.18em] uppercase text-gray-500 font-[ui-monospace,SFMono-Regular,Menlo,monospace]">
+      <span class="block w-[24px] h-[1px] bg-[#52525b]"></span>
+      ngx-motion 2.0 · Angular 22
+      <span class="block w-[24px] h-[1px] bg-[#52525b]"></span>
+    </span>
+
+    <!-- Words never break internally; the line can wrap between them on narrow screens -->
+    <h1 motionone [transition]="{ staggerChildren: 0.03 }"
+      class="m-0 text-[#fafafa] text-[88px] leading-[0.95] font-semibold tracking-[-0.045em] max-md:text-[56px]"
+      aria-label="Motion for Angular">
+      @for (word of headline; track $index) {
+        <span class="inline-block whitespace-nowrap" aria-hidden="true">@for (ch of word; track $index) {<span motionone class="inline-block"
+            [initial]="{ opacity: 0, y: 32 }"
+            [animate]="{ opacity: 1, y: 0 }"
+            [transition]="{ type: 'spring', stiffness: 200, damping: 22 }">{{ ch }}</span>}</span>{{ ' ' }}
+      }
+    </h1>
+
+    <p motionone
+      [initial]="{ opacity: 0, y: 8 }" [animate]="{ opacity: 1, y: 0 }" [transition]="{ duration: 0.6, ease: 'easeOut' }"
+      class="m-0 max-w-[560px] text-[18px] leading-[1.5] text-gray-400">
+      Framer Motion-style animation for Angular. Springs, gestures, stagger and exit animations,
+      declared in your templates and run by Motion.
+    </p>
+
+    <!-- Calls to action + install -->
+    <div motionone [transition]="{ staggerChildren: 0.06 }" class="flex flex-wrap gap-12 justify-center items-center">
+      <a routerLink="/docs" motionone
+        [initial]="{ opacity: 0, y: 8 }" [animate]="{ opacity: 1, y: 0 }"
+        [whileHover]="{ y: -1 }" [whileTap]="{ scale: 0.97 }"
+        [transition]="{ type: 'spring', stiffness: 400, damping: 30 }"
+        class="flex items-center px-20 h-[44px] text-[14px] font-medium rounded-full bg-[#fafafa] !text-[#09090b] no-underline">
+        Get started
+      </a>
+      <a routerLink="/examples" motionone
+        [initial]="{ opacity: 0, y: 8 }" [animate]="{ opacity: 1, y: 0 }"
+        [whileHover]="{ y: -1 }" [whileTap]="{ scale: 0.97 }"
+        [transition]="{ type: 'spring', stiffness: 400, damping: 30 }"
+        class="flex items-center px-20 h-[44px] text-[14px] font-medium rounded-full border border-white/[0.14] !text-[#fafafa] no-underline hover:bg-white/[0.04] transition-colors">
+        Examples
+      </a>
+      <button type="button" motionone (click)="copyInstall()"
+        [initial]="{ opacity: 0, y: 8 }" [animate]="{ opacity: 1, y: 0 }"
+        [whileTap]="{ scale: 0.98 }"
+        [transition]="{ type: 'spring', stiffness: 400, damping: 30 }"
+        [attr.aria-label]="'Copy install command: ' + install"
+        class="flex gap-12 items-center px-16 h-[44px] text-[13px] max-md:text-[12px] whitespace-nowrap rounded-full border border-white/[0.07] bg-white/[0.02] text-gray-300 cursor-pointer font-[ui-monospace,SFMono-Regular,Menlo,monospace] hover:border-white/[0.14] transition-colors">
+        <span class="text-gray-500">$</span>
+        <span>{{ install }}</span>
+        <span class="text-[11px] text-gray-500 w-[44px] text-right">{{ copied() ? 'copied' : 'copy' }}</span>
+      </button>
+    </div>
+
+    <!-- Topic chips: each loops a tiny demo of its topic and links to the example -->
+    <nav motionone [transition]="{ staggerChildren: 0.06, delayChildren: 0.1 }"
+      class="grid grid-cols-4 gap-12 pt-24 w-full max-w-[720px] max-md:grid-cols-2" aria-label="Featured examples">
+      @for (d of demos; track d.id) {
+        <a [routerLink]="d.link" motionone
+          [initial]="{ opacity: 0, y: 16 }" [animate]="{ opacity: 1, y: 0 }"
+          [whileHover]="{ y: -2 }" [whileTap]="{ scale: 0.98 }"
+          [transition]="{ type: 'spring', stiffness: 400, damping: 32 }"
+          class="flex flex-col gap-12 items-start p-16 rounded-xl border border-white/[0.07] bg-white/[0.015] no-underline hover:border-white/[0.18] hover:bg-white/[0.035] transition-colors">
+          <span class="flex relative items-center h-[40px] w-full" aria-hidden="true">
+            @switch (d.id) {
+              @case ('spring') {
+                <span class="absolute left-0 right-[8px] top-1/2 h-[1px] bg-[#27272a]"></span>
+                <span motionone class="block relative w-[10px] h-[10px] rounded-full bg-[#fafafa]"
+                  [initial]="{ x: 0 }"
+                  [animate]="{ x: [0, 108, 88, 100, 95, 97] }"
+                  [transition]="{ duration: 1.6, ease: 'easeOut', repeat: Infinity, repeatType: 'loop', repeatDelay: 0.9 }"></span>
+              }
+              @case ('stagger') {
+                <span class="flex gap-[6px] items-end h-[28px]">
+                  @for (i of bars; track i) {
+                    <span motionone class="block w-[6px] h-[28px] rounded-[1px] origin-bottom bg-[#fafafa]"
+                      [initial]="{ scaleY: 0.15, opacity: 0.25 }"
+                      [animate]="{ scaleY: 1, opacity: 1 }"
+                      [transition]="{ duration: 0.35, ease: 'easeOut', repeat: Infinity, repeatType: 'reverse', repeatDelay: 1.1, delay: i * 0.07 }"></span>
+                  }
+                </span>
+              }
+              @case ('gesture') {
+                <span class="flex relative justify-center items-center w-[56px] h-[24px]">
+                  <span motionone class="absolute inset-0 rounded-full border border-[#fafafa]"
+                    [initial]="{ opacity: 0, scale: 1 }"
+                    [animate]="{ opacity: [0, 0, 0.5, 0], scale: [1, 1, 1, 1.35] }"
+                    [transition]="{ duration: 1.8, ease: 'easeOut', repeat: Infinity, repeatType: 'loop', repeatDelay: 0.4 }"></span>
+                  <span motionone class="block w-[56px] h-[24px] rounded-full bg-[#fafafa]"
+                    [initial]="{ scale: 1 }"
+                    [animate]="{ scale: [1, 1, 0.9, 1] }"
+                    [transition]="{ duration: 1.8, ease: 'easeInOut', repeat: Infinity, repeatType: 'loop', repeatDelay: 0.4 }"></span>
+                </span>
+              }
+              @case ('presence') {
+                <span class="flex gap-[6px] items-center">
+                  <span class="block w-[16px] h-[16px] rounded-[4px] border border-[#3f3f46]"></span>
+                  <span motionone class="block w-[16px] h-[16px] rounded-[4px] bg-[#fafafa]"
+                    [initial]="{ opacity: 0, y: 6, scale: 0.8 }"
+                    [animate]="{ opacity: [0, 1, 1, 0], y: [6, 0, 0, -6], scale: [0.8, 1, 1, 0.8] }"
+                    [transition]="{ duration: 2.4, ease: 'easeInOut', repeat: Infinity, repeatType: 'loop' }"></span>
+                  <span class="block w-[16px] h-[16px] rounded-[4px] border border-[#3f3f46]"></span>
+                </span>
+              }
+            }
+          </span>
+          <span class="text-[14px] font-medium text-[#fafafa]">{{ d.title }}</span>
+        </a>
+      }
+    </nav>
+  </div>
+</main>
