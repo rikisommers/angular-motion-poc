@@ -7,6 +7,7 @@
     [exampleTitle]="'Delay'"
     [prevExample]="prevExample"
     [nextExample]="nextExample"
+    [codeString]="codeExample"
   >
     <div content class="flex gap-8 justify-center items-center">
       @for (item of delayItems; track item; let i = $index) {
@@ -27,10 +28,6 @@
         </div>
       }
     </div>
-
-    <ng-template #code>
-      {{ codeExample }}
-    </ng-template>
   </block-example>
 </div>
 

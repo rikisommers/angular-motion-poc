@@ -14,7 +14,7 @@ import { BlockCodeComponent } from '../block-code/block-code.component';
   styleUrl: './block-example.component.scss'
 })
 export class BlockExampleComponent implements OnInit {
-  @ViewChild('exampleDialog') exampleDialog!: DialogComponent;
+  @ViewChild('exampleDialog') exampleDialog?: DialogComponent;
 
   @Input() title?: string;
   @Input() description?: string;
@@ -34,6 +34,8 @@ export class BlockExampleComponent implements OnInit {
   }
 
   async toggleDialog(): Promise<void> {
+    // The dialog only exists when there is code to show
+    if (!this.exampleDialog) return;
     if (this.exampleDialog.isOpen) {
       await this.exampleDialog.closeDialog();
     } else {
