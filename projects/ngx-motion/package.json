@@ -4,17 +4,26 @@
   "exports": {
     ".": "./src/public-api.ts"
   },
-  "description": "Angular directive for Motion One animations",
+  "description": "Framer Motion-style animations for Angular: declarative initial/animate/exit states, springs, gestures, stagger, scroll-triggered and exit animations. Built on Motion.",
   "author": "Hilux",
   "keywords": [
     "angular",
     "animation",
+    "angular-animation",
     "motion",
-    "directive",
+    "framer-motion",
     "motion-one",
+    "spring",
+    "stagger",
+    "gesture",
+    "scroll-animation",
+    "in-view",
+    "exit-animation",
+    "page-transition",
+    "directive",
     "ngx"
   ],
-  "homepage": "https://github.com/rikisommers/angular-motion-poc",
+  "homepage": "https://rikisommers.github.io/angular-motion-poc/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rikisommers/angular-motion-poc.git"
@@ -40,5 +49,8 @@
     "publish:lib": "ng build && cd dist/ngx-motion && npm publish",
     "pack:lib": "ng build && cd dist/ngx-motion && npm pack"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "bugs": {
+    "url": "https://github.com/rikisommers/angular-motion-poc/issues"
+  }
 }

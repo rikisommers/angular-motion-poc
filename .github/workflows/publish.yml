@@ -66,12 +66,20 @@ jobs:
       - name: Build ngx-motion library
         run: npm run build:lib
 
-      - name: Build Angular app
+      - name: Build Angular app (pre-renders every route to static HTML)
         run: npm run build -- --base-href=/angular-motion-poc/
+
+      - name: Prepare GitHub Pages output
+        run: |
+          # Unknown URLs fall back to the client-side app
+          cp dist/angular-motion-poc/browser/index.csr.html dist/angular-motion-poc/browser/404.html
+          # Serve files as-is (no Jekyll processing)
+          touch dist/angular-motion-poc/browser/.nojekyll
 
       - name: Deploy to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: dist/angular-motion-poc
+          # The application builder writes the site to browser/
+          folder: dist/angular-motion-poc/browser
           branch: main
           target-folder: docs

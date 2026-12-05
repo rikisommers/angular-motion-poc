@@ -1,0 +1,46 @@
+# ngx-motion
+
+> ngx-motion (npm: @hilux/ngx-motion) is an Angular animation library with a Framer Motion-style declarative API. Add the `motionone` directive to any element and set `[initial]`, `[animate]` and `[exit]` states as plain objects. It supports spring physics, hover/tap/focus gestures (`whileHover`, `whileTap`, `whileFocus`), staggered children (`staggerChildren`), scroll-triggered animation (`runInView`, `whileInView`), exit animations (`*motionIf`, `*motionPresence`), variants and timelines. Built on Motion (motion.dev). Requires Angular 22+ and motion 12–14; use @hilux/ngx-motion@1 for Angular 19.
+
+Install: `npm install @hilux/ngx-motion motion`, then add `MotionOneDirective` to a standalone component's `imports`.
+
+```html
+<div motionone
+  [initial]="{ opacity: 0, y: 40 }"
+  [animate]="{ opacity: 1, y: 0 }"
+  [whileHover]="{ scale: 1.05 }"
+  [transition]="{ type: 'spring', stiffness: 300, damping: 20 }">
+  Hello
+</div>
+```
+
+## Docs
+
+- [Documentation](https://rikisommers.github.io/angular-motion-poc/docs): installation, inputs, transitions, variants, stagger, timelines and exit animations
+- [README](https://github.com/rikisommers/angular-motion-poc/blob/main/README.md): full API reference, FAQ, Framer Motion comparison and 1.x → 2.0 upgrade notes
+- [npm package](https://www.npmjs.com/package/@hilux/ngx-motion)
+
+## Examples
+
+- [Basic animation](https://rikisommers.github.io/angular-motion-poc/examples/basic): Fade, move and scale an element in Angular with ngx-motion: set [initial] and [animate] states on any element with the motionone directive.
+- [Hover animations](https://rikisommers.github.io/angular-motion-poc/examples/hover): Spring-driven hover effects in Angular with ngx-motion's whileHover input: scale, lift, rotate and colour changes that animate back on leave.
+- [Text animation](https://rikisommers.github.io/angular-motion-poc/examples/text-animation): Animate text letter by letter and word by word in Angular with ngx-motion, using staggered children and spring transitions.
+- [Variants](https://rikisommers.github.io/angular-motion-poc/examples/variants): Reusable named animation states in Angular with ngx-motion variants: switch an element between states by name.
+- [Easings](https://rikisommers.github.io/angular-motion-poc/examples/easings): Compare easing curves in Angular with ngx-motion: ease-in, ease-out, cubic-bezier arrays and spring physics side by side.
+- [Timeline animations](https://rikisommers.github.io/angular-motion-poc/examples/timeline): Sequence multi-step animations on one element in Angular with the ngx-motion timeline input.
+- [While in view](https://rikisommers.github.io/angular-motion-poc/examples/whileinview): Animate elements in Angular while they are in the viewport with ngx-motion's whileInView input.
+- [Stagger children](https://rikisommers.github.io/angular-motion-poc/examples/stagger): Staggered list and grid animations in Angular with ngx-motion: staggerChildren, delayChildren and nested orchestration.
+- [Repeat and loop](https://rikisommers.github.io/angular-motion-poc/examples/repeat): Infinite and repeating animations in Angular with ngx-motion: repeat, loop, reverse and mirror.
+- [Focus and tap](https://rikisommers.github.io/angular-motion-poc/examples/focus-tap): Press and focus feedback in Angular with ngx-motion's whileTap and whileFocus inputs.
+- [Delay](https://rikisommers.github.io/angular-motion-poc/examples/delay): Control animation start times in Angular with ngx-motion delays and delayChildren.
+- [Spring animations](https://rikisommers.github.io/angular-motion-poc/examples/spring): Physics-based spring animations in Angular with ngx-motion: tune stiffness and damping for bounce and settle.
+- [Exit animations](https://rikisommers.github.io/angular-motion-poc/examples/presence): Animate elements out before Angular removes them, using ngx-motion *motionIf. Toggling back mid-exit animates them in again.
+- [Dynamic list](https://rikisommers.github.io/angular-motion-poc/examples/dynamic-list): Animate items in and out as an Angular @for list changes, with ngx-motion enter and exit animations.
+- [Scroll-triggered animation](https://rikisommers.github.io/angular-motion-poc/examples/in-view): Play animations when elements scroll into view in Angular with ngx-motion runInView: once, or every time they re-enter.
+- [Showcase](https://rikisommers.github.io/angular-motion-poc/examples/showcase): One scene combining everything ngx-motion does in Angular: nested stagger, per-letter springs, hover and tap gestures, animated selection and exit-then-replay.
+- [Route transitions](https://rikisommers.github.io/angular-motion-poc/examples/routing/overview): Animated route transitions in Angular with ngx-motion: a canDeactivate guard plays each page's exit animation before the router swaps it, and the next page staggers in.
+
+## Optional
+
+- [Source code](https://github.com/rikisommers/angular-motion-poc)
+- [Motion documentation](https://motion.dev/)
