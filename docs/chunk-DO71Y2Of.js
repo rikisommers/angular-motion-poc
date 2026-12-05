@@ -1,0 +1,13 @@
+import{t as Qr}from"./chunk-Bqt5wu-c.js";import"./chunk-CRS0q5J3.js";import{Bt as sI,Ct as hE,D as Ey,Jt as vo,N as Ka,Nt as nI,Ot as mE,Pt as nc,Qt as zo,_ as to,bt as gE,ct as Yf,it as Wf,pt as aI,tt as Uv}from"./main-F2G4IOWR.js";var D=()=>({staggerChildren:.1});var C=t=>({opacity:0,x:t});var E=()=>({opacity:1,x:0});var k=()=>({type:`spring`,stiffness:300,damping:20});function I(t,i){if(t&1&&(zo(0,`li`,7),nI(1),Ka()),t&2){let e=i.$implicit;Wf(`initial`,aI(4,C,-40))(`animate`,sI(6,E))(`transition`,sI(7,k)),Ey(),nc(` Item `,e,` `)}}var _=class t{nextId=4;items=vo([1,2,3]);add(){let i=this.nextId++;this.items.update(e=>[...e,i])}reset(){this.nextId=4,this.items.set([1,2,3])}codeExample=`<!-- Initial items stagger in; items added later animate in on their own -->
+<ul motionone [transition]="{ staggerChildren: 0.1 }">
+  @for (item of items(); track item) {
+    <li
+      motionone
+      [initial]="{ opacity: 0, x: -40 }"
+      [animate]="{ opacity: 1, x: 0 }"
+      [transition]="{ type: 'spring', stiffness: 300, damping: 20 }"
+    >
+      Item {{ item }}
+    </li>
+  }
+</ul>`;static ɵfac=function(e){return new(e||t)};static ɵcmp=Uv({type:t,selectors:[[`app-dynamic-list-example`]],decls:11,vars:5,consts:[[1,`p-8`,`h-screen`],[`title`,`Dynamic List`,`description`,`The initial items stagger in. Items added later animate in on their own instead of waiting for the parent.`,`language`,`html`,3,`showBreadcrumbs`,`exampleTitle`,`codeString`],[`content`,``,1,`flex`,`flex-col`,`gap-8`,`items-center`,`min-h-[360px]`],[1,`flex`,`gap-4`],[`type`,`button`,1,`add`,`px-16`,`py-8`,`text-sm`,`text-white`,`bg-gray-700`,`rounded-lg`,`hover:bg-gray-600`,3,`click`],[`type`,`button`,1,`px-16`,`py-8`,`text-sm`,`text-white`,`bg-gray-700`,`rounded-lg`,`hover:bg-gray-600`,3,`click`],[`motionone`,``,1,`flex`,`flex-col`,`gap-2`,`w-[240px]`,3,`transition`],[`motionone`,``,1,`list-item`,`px-12`,`py-8`,`text-black`,`bg-sky-300`,`rounded-md`,3,`initial`,`animate`,`transition`]],template:function(e,m){e&1&&(zo(0,`div`,0)(1,`block-example`,1)(2,`div`,2)(3,`div`,3)(4,`button`,4),Yf(`click`,function(){return m.add()}),nI(5,`Add item`),Ka(),zo(6,`button`,5),Yf(`click`,function(){return m.reset()}),nI(7,`Reset`),Ka()(),zo(8,`ul`,6),gE(9,I,2,8,`li`,7,hE),Ka()()()()),e&2&&(Ey(),Wf(`showBreadcrumbs`,!0)(`exampleTitle`,`Dynamic List`)(`codeString`,m.codeExample),Ey(7),Wf(`transition`,sI(4,D)),Ey(),mE(m.items()))},dependencies:[Qr,to],encapsulation:2,changeDetection:1})};export{_ as DynamicListExampleComponent};
