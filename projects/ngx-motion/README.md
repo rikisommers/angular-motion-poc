@@ -275,6 +275,12 @@ The directives work seamlessly with Angular's new control flow syntax:
 | `transition={{ type: 'spring' }}` | `[transition]="{ type: 'spring' }"` |
 | `<AnimatePresence>` | `*motionIf` or `*motionPresence` |
 
+## Changelog
+
+**2.0.1**
+- `delayChildren` set inside `[transition]` is now honoured, as in Framer Motion. Before, only the `[delayChildren]` input was read.
+- A `runInView` parent now orchestrates its children fully when it scrolls into view: stagger slots, `delayChildren`, each child's own `delay`, and nested children. Before, its direct children animated flat, grandchildren never played, and an in-view child inside it never played.
+
 ## Upgrading from 1.x
 
 2.0 fixes several behaviours, some of which change how existing animations look:
