@@ -6,7 +6,7 @@ import { routes } from './app.routes';
 
 function inRoutingExample(route: ActivatedRouteSnapshot): boolean {
   for (let r: ActivatedRouteSnapshot | null = route.root; r; r = r.firstChild) {
-    if (r.routeConfig?.path === 'examples/routing') return true;
+    if (r.routeConfig?.path === 'examples/routing' || r.routeConfig?.path === 'examples/routing-page') return true;
   }
   return false;
 }

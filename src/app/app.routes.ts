@@ -120,8 +120,20 @@ export const routes: Routes = [
   },
   {
     path: 'examples/routing',
-    title: 'Route transitions',
-    data: { description: 'Animated route transitions in Angular with ngx-motion: a canDeactivate guard plays each page\'s exit animation before the router swaps it, and the next page staggers in.' },
+    title: 'Route transitions: elements',
+    data: { mode: 'elements', description: 'Animated route transitions in Angular with ngx-motion: a canDeactivate guard staggers each page\'s elements out before the router swaps it, and the next page\'s elements stagger in.' },
+    loadComponent: () => import('./examples/routing/routing-example.component').then(m => m.RoutingExampleComponent),
+    children: [
+      { path: '', redirectTo: 'overview', pathMatch: 'full' },
+      { path: 'overview', canDeactivate: [animateLeave], loadComponent: () => import('./examples/routing/routing-pages').then(m => m.RoutingOverviewPage) },
+      { path: 'activity', canDeactivate: [animateLeave], loadComponent: () => import('./examples/routing/routing-pages').then(m => m.RoutingActivityPage) },
+      { path: 'settings', canDeactivate: [animateLeave], loadComponent: () => import('./examples/routing/routing-pages').then(m => m.RoutingSettingsPage) },
+    ]
+  },
+  {
+    path: 'examples/routing-page',
+    title: 'Route transitions: page',
+    data: { mode: 'page', description: 'Page transitions in Angular with ngx-motion: the outgoing page tilts back under a wipe panel, which then reveals the next page and its staggered elements.' },
     loadComponent: () => import('./examples/routing/routing-example.component').then(m => m.RoutingExampleComponent),
     children: [
       { path: '', redirectTo: 'overview', pathMatch: 'full' },

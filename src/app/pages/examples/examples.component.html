@@ -81,7 +81,11 @@
         </li>
         <li class="flex">
           <a routerLink="/examples/routing" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Route Transitions</a>
+          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Route Transitions: Elements</a>
+        </li>
+        <li class="flex">
+          <a routerLink="/examples/routing-page" routerLinkActive="active"
+          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Route Transitions: Page</a>
         </li>
         <li class="flex">
           <a routerLink="/examples/showcase" routerLinkActive="active"
@@ -175,8 +179,8 @@
 
       <a routerLink="/examples/routing" class="no-underline grid__item">
         <app-tile
-          [title]="'Route Transitions'"
-          [subtitle]="'Enter and exit animations between child routes.'"
+          [title]="'Route Transitions: Elements'"
+          [subtitle]="'Page elements stagger out and in between routes.'"
           [tags]="['New', 'Routing']">
         <div class="flex justify-center items-center pb-[80px] w-full h-full" aria-hidden="true">
           <div class="overflow-hidden relative w-[180px] h-[110px] rounded-lg border border-white/10 bg-[#0b0b12]">
@@ -193,6 +197,29 @@
               [transition]="{ duration: 2.4, ease: 'easeInOut', repeat: Infinity, repeatType: 'loop' }">
               <span class="h-[22px] rounded bg-sky-400/60"></span><span class="h-[22px] rounded bg-sky-400/30"></span><span class="h-[22px] rounded bg-sky-400/20"></span>
             </div>
+          </div>
+        </div>
+        </app-tile>
+      </a>
+
+      <a routerLink="/examples/routing-page" class="no-underline grid__item">
+        <app-tile
+          [title]="'Route Transitions: Page'"
+          [subtitle]="'The page tilts back under a wipe, then reveals the next.'"
+          [tags]="['New', 'Routing']">
+        <div class="flex justify-center items-center pb-[80px] w-full h-full" aria-hidden="true" style="perspective: 600px">
+          <div class="overflow-hidden relative w-[180px] h-[110px] rounded-lg border border-white/10 bg-[#0b0b12]">
+            <div motionone class="flex absolute inset-[8px] flex-col gap-[6px] origin-top"
+              [initial]="{ scale: 1, rotateX: 0, opacity: 1 }"
+              [animate]="{ scale: [1, 1, 0.9, 0.9, 1], rotateX: [0, 0, 8, 8, 0], opacity: [1, 1, 0.6, 0.6, 1] }"
+              [transition]="{ duration: 2.6, ease: 'easeInOut', repeat: Infinity, repeatType: 'loop' }">
+              <span class="h-[10px] w-[60px] rounded bg-white/20"></span>
+              <span class="h-[26px] rounded bg-violet-400/50"></span><span class="h-[26px] rounded bg-violet-400/25"></span>
+            </div>
+            <div motionone class="absolute inset-0 bg-[#1c1c27]"
+              [initial]="{ y: '101%' }"
+              [animate]="{ y: ['101%', '101%', '0%', '0%', '-101%'] }"
+              [transition]="{ duration: 2.6, ease: 'easeInOut', repeat: Infinity, repeatType: 'loop' }"></div>
           </div>
         </div>
         </app-tile>

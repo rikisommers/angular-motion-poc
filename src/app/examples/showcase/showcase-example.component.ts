@@ -23,7 +23,7 @@ interface Topic {
   templateUrl: './showcase-example.component.html'
 })
 export class ShowcaseExampleComponent implements OnDestroy {
-  prevExample = { path: '/examples/routing', title: 'Route Transitions' };
+  prevExample = { path: '/examples/routing-page', title: 'Route Transitions: Page' };
   nextExample = { path: '/examples/basic', title: 'Basic Animation' };
 
   readonly Infinity = Infinity;

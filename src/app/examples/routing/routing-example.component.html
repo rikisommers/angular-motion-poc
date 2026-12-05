@@ -1,10 +1,10 @@
 <div class="p-8 h-screen">
   <block-example
-    title="Route transitions"
-    description="Child routes with enter and exit animations. A canDeactivate guard plays the current page's exit before the router swaps it, and the next page slides in from the direction you're travelling."
+    [title]="title"
+    [description]="description"
     language="typescript"
     [showBreadcrumbs]="true"
-    [exampleTitle]="'Route Transitions'"
+    [exampleTitle]="title"
     [prevExample]="prevExample"
     [nextExample]="nextExample"
     [codeString]="codeExample"
@@ -25,8 +25,13 @@
               [attr.aria-current]="active() === i ? 'page' : null">{{ t.label }}</a>
           }
         </nav>
-        <div class="overflow-hidden relative flex-1 px-24 pb-24">
+        <div class="overflow-hidden relative flex-1 px-24 pb-24" style="perspective: 1000px">
           <router-outlet />
+          @if (mode === 'page') {
+            <div motionone #wipe="motionone" aria-hidden="true"
+              class="wipe absolute inset-0 z-20 rounded-t-xl pointer-events-none bg-[#1c1c27]"
+              [initial]="{ y: '101%' }"></div>
+          }
         </div>
       </div>
     </div>

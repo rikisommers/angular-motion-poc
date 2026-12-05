@@ -7,11 +7,26 @@ import { CanDeactivateFn } from '@angular/router';
 /** Tab order used to pick the slide direction. */
 export const ROUTING_TABS = ['overview', 'activity', 'settings'] as const;
 
-/** Shared between the guard (which knows where we're going) and the pages. */
+/**
+ * 'elements': the page stays put; its elements stagger out, the next page's stagger in.
+ * 'page': the page container tilts back under a wipe panel, then the next page is revealed.
+ */
+export type RouteTransitionMode = 'elements' | 'page';
+
+/** A panel that covers the outgoing page and reveals the incoming one. */
+export interface WipePanel {
+  cover(): Promise<void>;
+  reveal(): void;
+}
+
+/** Shared between the guard (which knows where we're going), the example shell and the pages. */
 @Injectable({ providedIn: 'root' })
 export class RouteTransitionState {
   /** 1 = moving forward through the tabs, -1 = back, 0 = elsewhere. */
   readonly direction = signal(0);
+  readonly mode = signal<RouteTransitionMode>('elements');
+  /** Registered by the 'page' example shell. */
+  wipe: WipePanel | null = null;
 }
 
 export interface LeavingPage {

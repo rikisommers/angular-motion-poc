@@ -9,9 +9,10 @@ const SPRING = { type: 'spring', stiffness: 380, damping: 30 };
   imports: [MotionOneDirective],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <section motionone class="page flex flex-col gap-16" data-page="overview"
-      [initial]="enterFrom" [animate]="{ opacity: 1, x: 0 }"
-      [transition]="{ duration: 0.3, ease: 'easeOut', staggerChildren: 0.06 }">
+    <section motionone class="page flex flex-col gap-16 origin-top" data-page="overview"
+      [initial]="enterFrom" [animate]="{ opacity: 1, scale: 1, y: 0 }"
+      [delayChildren]="transition.mode() === 'page' ? 0.25 : 0"
+      [transition]="{ duration: 0.6, ease: [0.33, 1, 0.68, 1], staggerChildren: 0.06 }">
       <h3 motionone class="text-lg font-semibold text-[#f5f5f7]"
         [initial]="{ opacity: 0, y: 12 }" [animate]="{ opacity: 1, y: 0 }" [transition]="spring">Overview</h3>
       <div motionone class="grid grid-cols-3 gap-12" [transition]="{ staggerChildren: 0.07 }">
@@ -48,9 +49,10 @@ export class RoutingOverviewPage extends AnimatedPage {
   imports: [MotionOneDirective],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <section motionone class="page flex flex-col gap-16" data-page="activity"
-      [initial]="enterFrom" [animate]="{ opacity: 1, x: 0 }"
-      [transition]="{ duration: 0.3, ease: 'easeOut', staggerChildren: 0.06 }">
+    <section motionone class="page flex flex-col gap-16 origin-top" data-page="activity"
+      [initial]="enterFrom" [animate]="{ opacity: 1, scale: 1, y: 0 }"
+      [delayChildren]="transition.mode() === 'page' ? 0.25 : 0"
+      [transition]="{ duration: 0.6, ease: [0.33, 1, 0.68, 1], staggerChildren: 0.06 }">
       <h3 motionone class="text-lg font-semibold text-[#f5f5f7]"
         [initial]="{ opacity: 0, y: 12 }" [animate]="{ opacity: 1, y: 0 }" [transition]="spring">Activity</h3>
       <ul motionone class="flex flex-col gap-8" [transition]="{ staggerChildren: 0.06 }">
@@ -83,9 +85,10 @@ export class RoutingActivityPage extends AnimatedPage {
   imports: [MotionOneDirective],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <section motionone class="page flex flex-col gap-16" data-page="settings"
-      [initial]="enterFrom" [animate]="{ opacity: 1, x: 0 }"
-      [transition]="{ duration: 0.3, ease: 'easeOut', staggerChildren: 0.06 }">
+    <section motionone class="page flex flex-col gap-16 origin-top" data-page="settings"
+      [initial]="enterFrom" [animate]="{ opacity: 1, scale: 1, y: 0 }"
+      [delayChildren]="transition.mode() === 'page' ? 0.25 : 0"
+      [transition]="{ duration: 0.6, ease: [0.33, 1, 0.68, 1], staggerChildren: 0.06 }">
       <h3 motionone class="text-lg font-semibold text-[#f5f5f7]"
         [initial]="{ opacity: 0, y: 12 }" [animate]="{ opacity: 1, y: 0 }" [transition]="spring">Settings</h3>
       <div motionone class="flex flex-col gap-8" [transition]="{ staggerChildren: 0.06 }">
