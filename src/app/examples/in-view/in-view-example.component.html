@@ -1,0 +1,42 @@
+<div class="p-8 h-screen">
+  <block-example
+    title="Run In View"
+    description="runInView='once' animates the first time the element scrolls into view; runInView='always' resets when it leaves and replays when it returns. Scroll this box down, then back up and down again."
+    language="html"
+    [showBreadcrumbs]="true"
+    [exampleTitle]="'Run In View'"
+    [prevExample]="prevExample"
+    [nextExample]="nextExample"
+    [codeString]="codeExample"
+  >
+    <div content class="in-view-scroller flex flex-col items-center w-full h-[420px] overflow-y-auto">
+      <p class="py-32 text-sm text-gray-400">Scroll down ↓</p>
+      <div class="shrink-0 h-[600px]"></div>
+      <div class="flex gap-16">
+        <div class="flex flex-col gap-4 items-center">
+          <div
+            motionone
+            runInView="once"
+            [initial]="{ opacity: 0, y: 60 }"
+            [animate]="{ opacity: 1, y: 0 }"
+            [transition]="{ duration: 0.6 }"
+            class="in-view-once w-[120px] h-[120px] bg-orange-300 rounded-xl"
+          ></div>
+          <span class="text-sm text-gray-300">once</span>
+        </div>
+        <div class="flex flex-col gap-4 items-center">
+          <div
+            motionone
+            runInView="always"
+            [initial]="{ opacity: 0, y: 60 }"
+            [animate]="{ opacity: 1, y: 0 }"
+            [transition]="{ duration: 0.6 }"
+            class="in-view-always w-[120px] h-[120px] bg-violet-300 rounded-xl"
+          ></div>
+          <span class="text-sm text-gray-300">always</span>
+        </div>
+      </div>
+      <div class="shrink-0 h-[600px]"></div>
+    </div>
+  </block-example>
+</div>

@@ -1,0 +1,33 @@
+<div class="p-8 h-screen">
+  <block-example
+    title="Exit Animations"
+    description="*motionIf plays the exit animation before removing the element. Toggle again while it's leaving and it animates back in instead of disappearing."
+    language="html"
+    [showBreadcrumbs]="true"
+    [exampleTitle]="'Exit Animations'"
+    [prevExample]="prevExample"
+    [nextExample]="nextExample"
+    [codeString]="codeExample"
+  >
+    <div content class="flex flex-col gap-8 justify-center items-center min-h-[260px]">
+      <button type="button" (click)="toggle()"
+        class="toggle px-16 py-8 text-sm text-white bg-gray-700 rounded-lg hover:bg-gray-600">
+        {{ show() ? 'Hide' : 'Show' }}
+      </button>
+      <div class="h-[140px] flex items-center">
+        <div *motionIf="show()">
+          <div
+            motionone
+            [initial]="{ opacity: 0, scale: 0.6, y: 40 }"
+            [animate]="{ opacity: 1, scale: 1, y: 0 }"
+            [exit]="{ opacity: 0, scale: 0.6, y: 40, transition: { duration: 0.6 } }"
+            [transition]="{ duration: 0.4 }"
+            class="presence-card flex justify-center items-center w-[120px] h-[120px] text-black bg-emerald-300 rounded-xl"
+          >
+            Card
+          </div>
+        </div>
+      </div>
+    </div>
+  </block-example>
+</div>

@@ -11,7 +11,7 @@
     "noFallthroughCasesInSwitch": true,
     "paths": {
       "ngx-motion": [
-        "./dist/ngx-motion"
+        "./projects/ngx-motion/src/public-api"
       ],
       "@hilux/ngx-motion": [
         "./projects/ngx-motion/src/public-api"
