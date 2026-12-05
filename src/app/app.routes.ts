@@ -3,8 +3,10 @@ import { animateLeave } from './examples/routing/route-guard';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'docs', // Redirects to the 'home' path
-    pathMatch: 'full'
+    pathMatch: 'full',
+    title: 'Framer Motion-style animations for Angular',
+    data: { description: 'ngx-motion brings Framer Motion-style animation to Angular: springs, gestures, stagger, scroll and exit animations, declared in your templates. Angular 22+.' },
+    loadComponent: () => import('./pages/landing/landing.component').then(m => m.LandingComponent)
   },
   {
     path: 'work',

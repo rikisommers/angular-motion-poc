@@ -1,10 +1,10 @@
 @if (route) {
   <a [routerLink]="route" class="flex overflow-hidden relative flex-col w-full h-full no-underline bg-gray-900 rounded-xl rounded-2xl border border-gray-800 transition-colors cursor-pointer group hover:border-gray-700" motionone
     [initial]="{ opacity: 0, y: 8 }"
-    [animate]="{ opacity: 1, y: 0 }"
+    [animate]="enter"
     [whileHover]="{ y: -2 }"
     [whileTap]="{ scale: 0.995 }"
-    [transition]="{ duration: 0.5, ease: 'easeOut' }">
+    [transition]="{ duration: 0.25, ease: 'easeOut' }">
     <div class="aspect-square">
       @if (tags) {
       <div class="flex absolute top-6 left-6 z-10 flex-wrap gap-2 p-8">
@@ -34,10 +34,10 @@
 } @else {
   <div class="flex overflow-hidden relative flex-col w-full h-full no-underline bg-gray-900 rounded-xl rounded-2xl border border-gray-800 transition-colors group hover:border-gray-700" motionone
     [initial]="{ opacity: 0, y: 8 }"
-    [animate]="{ opacity: 1, y: 0 }"
+    [animate]="enter"
     [whileHover]="{ y: -2 }"
     [whileTap]="{ scale: 0.995 }"
-    [transition]="{ duration: 0.5, ease: 'easeOut' }">
+    [transition]="{ duration: 0.25, ease: 'easeOut' }">
     <div class="aspect-square">
       @if (tags) {
       <div class="flex absolute top-6 left-6 z-10 flex-wrap gap-2 p-8">

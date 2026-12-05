@@ -31,6 +31,18 @@ import { resolveVariant } from '../utils/variant.utils';
 
 let uniqueIdCounter = 0;
 
+/** Element → its motionone directive, to find the nearest one in the DOM. */
+const directiveByElement = new WeakMap<Element, MotionOneDirective>();
+
+/** Nearest motionone on an ancestor of `el`, searching no higher than `stop` (exclusive). */
+function nearestMotionAncestor(el: Element, stop: Element): MotionOneDirective | undefined {
+  for (let node = el.parentElement; node && node !== stop; node = node.parentElement) {
+    const found = directiveByElement.get(node);
+    if (found) return found;
+  }
+  return undefined;
+}
+
 @Directive({
   selector: '[motionone]',
   standalone: true,
@@ -91,7 +103,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
    * Children register with it so a parent only orchestrates its *direct*
    * motion children; grandchildren are orchestrated by their own parent.
    */
-  private readonly parentMotion = inject(MotionOneDirective, { optional: true, skipSelf: true });
+  private parentMotion = inject(MotionOneDirective, { optional: true, skipSelf: true });
   private readonly motionChildren: MotionOneDirective[] = [];
   /** Set once this directive has wired up its children (see initChildren). */
   private childrenInitialized = false;
@@ -158,6 +170,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
     this.elementId = `motion-${uniqueIdCounter++}`;
 
     this.parentMotion?.motionChildren.push(this);
+    directiveByElement.set(this.el.nativeElement, this);
 
     if (isPlatformBrowser(this.platformId)) {
       // Only give the element an id if it doesn't already have one
@@ -259,6 +272,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   private initChildren() {
     if (this.childrenInitialized) return;
     this.childrenInitialized = true;
+    this.rehomeProjectedChildren();
 
     const children = this.motionChildren;
     this.childrenCount = children.length;
@@ -294,6 +308,39 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
     }
   }
 
+  /**
+   * DI registers content projected into a component (`<ng-content>`) with the
+   * motionone around the component, not with the motionone the content is
+   * rendered inside. Framer Motion uses the rendered tree, so hand each such
+   * child to its nearest motionone ancestor in the DOM. Only ancestors inside
+   * this element count (content moved elsewhere, e.g. an overlay, stays put).
+   */
+  private rehomeProjectedChildren() {
+    const host = this.el.nativeElement as HTMLElement;
+    for (const child of [...this.motionChildren]) {
+      const owner = nearestMotionAncestor(child.el.nativeElement, host);
+      if (!owner || owner === this) continue;
+      this.motionChildren.splice(this.motionChildren.indexOf(child), 1);
+      child.parentMotion = owner;
+      owner.adoptChild(child);
+    }
+  }
+
+  /** Take over a child rehomed from an outer motionone (see rehomeProjectedChildren). */
+  private adoptChild(child: MotionOneDirective) {
+    const list = this.motionChildren;
+    // Keep DOM order, which is the stagger order
+    const at = list.findIndex(c =>
+      !!(child.el.nativeElement.compareDocumentPosition(c.el.nativeElement) & Node.DOCUMENT_POSITION_FOLLOWING));
+    list.splice(at === -1 ? list.length : at, 0, child);
+    if (this.childrenInitialized) {
+      // Too late to be orchestrated: play like any child added after init
+      child.isChild = false;
+      if (child.isRunInViewEnabled) child.setupInViewAnimation();
+      else child.playAnimation(child.initial, child.animate);
+    }
+  }
+
   /** Children this directive plays itself (in-view children play themselves when there's no stagger). */
   private childrenToPlay(): MotionOneDirective[] {
     return this.getStaggerValue() === 0
@@ -303,8 +350,9 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
 
   /** Called by the parent when it's this child's turn in the stagger. */
   private playAsChild() {
-    // The parent's stagger already decided when this starts; ignore the child's own delay
-    this.staggerDelay = 0;
+    // The parent's timer already applied the stagger slot; the child's own
+    // transition.delay (if any) is added on top of it rather than discarded
+    this.staggerDelay = undefined;
     try {
       if (this.motionChildren.length > 0) {
         this.initChildren();
@@ -506,6 +554,8 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
       }
     });
     this.childrenControls = [];
+
+    directiveByElement.delete(this.el.nativeElement);
 
     // Detach from parent; children clean up in their own ngOnDestroy
     if (this.parentMotion) {
