@@ -9,7 +9,8 @@
   justify-content: flex-start;
   align-items: center;
   gap: 8px;
-  background-color: color-mix(in srgb, var(--surface2), transparent 80%);
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   max-width:var(--containerWidth);
   min-width:800px;
 
@@ -39,7 +40,7 @@
   object-fit: contain;
   border-radius: var(--borderRadius);
   overflow: hidden;
-  background-color: rgba(131, 230, 247, 0.1);
+  background-color: rgba(255, 255, 255, 0.06);
   cursor: pointer;
   padding:8px;
 
@@ -103,4 +104,27 @@
 .c-navbar__menuitem{
   position: relative;
   z-index: 1;
+}
+
+/* External link pinned to the far right of the bar */
+.c-navbar__npm{
+  margin-left: auto;
+  margin-right: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--button-padding-y) var(--button-padding-x);
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  border-radius: var(--button-border-radius);
+  color: #a1a1aa;
+  text-decoration: none;
+  transition: color 200ms ease, background-color 200ms ease;
+
+  &:hover{
+    color: #fafafa;
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+
+  svg{ width: 14px; height: 14px; }
 }

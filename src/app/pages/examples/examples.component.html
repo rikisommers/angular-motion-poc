@@ -1,11 +1,8 @@
 <div
-  class="h-screen bg-gray-800 w-screen overflow-hidden grid grid-cols-[300px_1fr] gap-4"
+  class="h-screen bg-[#0a0a0a] w-screen overflow-hidden grid grid-cols-[300px_1fr] gap-4"
 >
 
-<nav class="overflow-y-auto h-screen">
-  <div class="sticky top-16 p-16 mx-16 my-16 rounded-lg backdrop-blur-lg bg-slate-800/40">
-    <img  src="assets/angularmotion1--light.svg" alt="logo1">
-  </div>
+<nav class="overflow-y-auto pt-[8px] h-screen">
 
       <ul class="flex sticky top-24 flex-col gap-2 p-16 text-white">
         <li class="flex flex-col gap-2">
@@ -14,23 +11,23 @@
         </li>
         <li class="flex">
           <a routerLink="/examples/basic" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Basic Animation</a>
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Basic Animation</a>
         </li>
         <li class="flex">
           <a routerLink="/examples/hover" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Hover Effects</a>
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Hover Effects</a>
         </li>
         <li class="flex">
           <a routerLink="/examples/text-animation" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Text Animation</a>
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Text Animation</a>
         </li>
         <li class="flex">
           <a routerLink="/examples/variants" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Variants</a>
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Variants</a>
         </li>
         <li class="flex">
           <a routerLink="/examples/easings" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Easings</a>
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Easings</a>
         </li>
       </ul>
 
@@ -41,55 +38,55 @@
         </li>
         <li class="flex">
           <a routerLink="/examples/timeline" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Timeline</a>
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Timeline</a>
         </li>
         <li class="flex">
           <a routerLink="/examples/whileinview" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">WhileInView</a>
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">WhileInView</a>
         </li>
         <li class="flex">
           <a routerLink="/examples/stagger" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Stagger Children</a>
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Stagger Children</a>
         </li>
         <li class="flex">
           <a routerLink="/examples/repeat" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Repeat</a>
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Repeat</a>
         </li>
         <li class="flex">
           <a routerLink="/examples/focus-tap" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Focus & Tap</a>
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Focus & Tap</a>
         </li>
         <li class="flex">
           <a routerLink="/examples/delay" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Delay</a>
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Delay</a>
         </li>
         <li class="flex">
           <a routerLink="/examples/spring" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Springs</a>
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Springs</a>
         </li>
         <li class="flex">
           <a routerLink="/examples/presence" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Exit Animations</a>
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Exit Animations</a>
         </li>
         <li class="flex">
           <a routerLink="/examples/dynamic-list" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Dynamic List</a>
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Dynamic List</a>
         </li>
         <li class="flex">
           <a routerLink="/examples/in-view" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Run In View</a>
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Run In View</a>
         </li>
         <li class="flex">
           <a routerLink="/examples/routing" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Route Transitions: Elements</a>
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Route Transitions: Elements</a>
         </li>
         <li class="flex">
           <a routerLink="/examples/routing-page" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Route Transitions: Page</a>
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Route Transitions: Page</a>
         </li>
         <li class="flex">
           <a routerLink="/examples/showcase" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Showcase</a>
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Showcase</a>
         </li>
       </ul>
 
@@ -97,7 +94,7 @@
     </nav>
 <!--    <app-page-nav [content]="navigationContent"></app-page-nav>-->
 
-  <div class="overflow-y-auto relative h-screen bg-gray-800" id="scrollContainer">
+  <div class="overflow-y-auto relative h-screen bg-[#0a0a0a]" id="scrollContainer">
 
     <!-- <div class="flex absolute top-0 left-0 z-50 gap-16 p-16 mx-16">
 
@@ -140,7 +137,7 @@
           [title]="'Showcase'"
           [subtitle]="'Everything together in one scene.'"
           [tags]="['New', 'Featured']">
-        <div class="showcase-preview overflow-hidden relative w-full h-full bg-[#09090b]" aria-hidden="true">
+        <div class="showcase-preview overflow-hidden relative w-full h-full bg-[#141414]" aria-hidden="true">
           <div class="absolute inset-0"
             style="background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 28px 28px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 20%, transparent 80%); mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 20%, transparent 80%);"></div>
           <div class="flex relative flex-col gap-12 justify-center items-start mx-auto pb-[96px] w-[230px] h-full">

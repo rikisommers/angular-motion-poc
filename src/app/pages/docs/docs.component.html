@@ -1,11 +1,8 @@
 <div
-  class="h-screen bg-gray-800 w-screen overflow-hidden grid grid-cols-[300px_1fr] gap-4"
+  class="h-screen bg-[#0a0a0a] w-screen overflow-hidden grid grid-cols-[300px_1fr] gap-4"
   >
 
-  <nav class="overflow-y-auto h-screen">
-    <div class="sticky top-16 p-16 mx-16 my-16 rounded-lg backdrop-blur-lg bg-slate-800/40">
-      <img  src="assets/angularmotion1--light.svg" alt="logo1">
-    </div>
+  <nav class="overflow-y-auto pt-[8px] h-screen">
 
 
 
@@ -18,7 +15,7 @@
 
       <li class="flex">
         <a href="#getting-started"
-          class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }"
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }"
         (click)="onNavClick($event, '#getting-started')">Getting Started</a>
       </li>
 
@@ -34,24 +31,24 @@
 
 
       <li class="flex">
-        <a href="#animate" class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#animate')">Animate</a>
+        <a href="#animate" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#animate')">Animate</a>
       </li>
 
       <li class="flex">
-        <a href="#variants" class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#variants')">Variants</a>
+        <a href="#variants" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#variants')">Variants</a>
       </li>
 
       <li class="flex">
-        <a href="#easings" class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#easings')">Easings</a>
+        <a href="#easings" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#easings')">Easings</a>
       </li>
 
 
       <li class="flex">
-        <a href="#timeline" class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#timeline')">Timeline</a>
+        <a href="#timeline" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#timeline')">Timeline</a>
       </li>
 
       <li class="flex">
-        <a class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }"
+        <a class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }"
         href="#animateView" (click)="onNavClick($event, '#animateView')">AnimateView</a>
       </li>
 
@@ -63,14 +60,14 @@
       </li>
 
       <li class="flex">
-        <a class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }"
+        <a class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }"
         href="#hover" (click)="onNavClick($event, '#hover')">Hover</a>
       </li>
       <li class="flex">
-        <a href="#focus" class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#focus')">Focus & Tap</a>
+        <a href="#focus" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#focus')">Focus & Tap</a>
       </li>
       <li class="flex">
-        <a href="#whileInView" class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#whileInView')">WhileInView</a>
+        <a href="#whileInView" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#whileInView')">WhileInView</a>
       </li>
     </ul>
 
@@ -80,28 +77,28 @@
         <h5 class="px-16 py-8 text-xs font-normal text-gray-400 uppercase">Utils</h5>
       </li>
       <li class="flex">
-        <a href="#delay" class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#delay')">Delay</a>
+        <a href="#delay" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#delay')">Delay</a>
       </li>
 
 
       <li class="flex">
-        <a href="#staggerChildren" class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#staggerChildren')">Stagger Children</a>
+        <a href="#staggerChildren" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#staggerChildren')">Stagger Children</a>
       </li>
 
       <li class="flex">
-        <a href="#exitAnimations" class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#exitAnimations')">Exit Animations</a>
+        <a href="#exitAnimations" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#exitAnimations')">Exit Animations</a>
       </li>
 
       <li class="flex">
-        <a href="#repeat" class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#repeat')">Repeat</a>
+        <a href="#repeat" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#repeat')">Repeat</a>
       </li>
 
       <!-- <li class="flex">
-      <a href="#spring" class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#spring')">Spring</a>
+      <a href="#spring" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#spring')">Spring</a>
     </li> -->
 
     <!-- <li class="flex">
-    <a class="px-16 py-8 w-full text-gray-100 bg-gray-800 rounded-lg transition-colors hover:bg-gray-900" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }"
+    <a class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }"
     href="#splittext" (click)="onNavClick($event, '#splittext')">Split Text - todo</a>
   </li> -->
 
@@ -109,7 +106,7 @@
 </ul>
 </nav>
 <!--    <app-page-nav [content]="navigationContent"></app-page-nav>-->
-<div class="overflow-y-auto h-screen bg-gray-800" id="scrollContainer">
+<div class="overflow-y-auto h-screen bg-[#0a0a0a]" id="scrollContainer">
   <div class="flex flex-col gap-64 pb-80 mx-auto pt-120 max-w-container">
 
     <header class="flex flex-col gap-12">

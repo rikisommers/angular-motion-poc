@@ -1,5 +1,5 @@
 @if (route) {
-  <a [routerLink]="route" class="flex overflow-hidden relative flex-col w-full h-full no-underline bg-gray-900 rounded-xl rounded-2xl border border-gray-800 transition-colors cursor-pointer group hover:border-gray-700" motionone
+  <a [routerLink]="route" class="flex overflow-hidden relative flex-col w-full h-full no-underline bg-[#141414] rounded-xl rounded-2xl border border-[#262626] transition-colors cursor-pointer group hover:border-[#3a3a3a]" motionone
     [initial]="{ opacity: 0, y: 8 }"
     [animate]="enter"
     [whileHover]="{ y: -2 }"
@@ -9,7 +9,7 @@
       @if (tags) {
       <div class="flex absolute top-6 left-6 z-10 flex-wrap gap-2 p-8">
           @for (tag of tags; track tag) {
-          <span class="px-8 py-2 text-xs text-gray-400 bg-gray-800 rounded-lg">{{ tag }}</span>
+          <span class="px-8 py-2 text-xs text-gray-400 bg-[#262626] rounded-lg">{{ tag }}</span>
           }
       </div>
       }
@@ -21,7 +21,7 @@
       <ng-content></ng-content>
     </div>
 
-    <div class="flex absolute bottom-0 left-0 flex-col gap-2 p-16 w-full bg-gray-950/40">
+    <div class="flex absolute bottom-0 left-0 flex-col gap-2 p-16 w-full bg-[#000]/40">
       @if (title) {
       <h3 class="text-lg font-bold text-gray-100">{{ title }}</h3>
       }
@@ -32,7 +32,7 @@
     </div>
   </a>
 } @else {
-  <div class="flex overflow-hidden relative flex-col w-full h-full no-underline bg-gray-900 rounded-xl rounded-2xl border border-gray-800 transition-colors group hover:border-gray-700" motionone
+  <div class="flex overflow-hidden relative flex-col w-full h-full no-underline bg-[#141414] rounded-xl rounded-2xl border border-[#262626] transition-colors group hover:border-[#3a3a3a]" motionone
     [initial]="{ opacity: 0, y: 8 }"
     [animate]="enter"
     [whileHover]="{ y: -2 }"
@@ -42,7 +42,7 @@
       @if (tags) {
       <div class="flex absolute top-6 left-6 z-10 flex-wrap gap-2 p-8">
           @for (tag of tags; track tag) {
-          <span class="px-8 py-2 text-xs text-gray-400 bg-gray-800 rounded-lg">{{ tag }}</span>
+          <span class="px-8 py-2 text-xs text-gray-400 bg-[#262626] rounded-lg">{{ tag }}</span>
           }
       </div>
       }
@@ -54,7 +54,7 @@
       <ng-content></ng-content>
     </div>
 
-    <div class="flex absolute bottom-0 left-0 flex-col gap-2 p-16 w-full bg-gray-950/40">
+    <div class="flex absolute bottom-0 left-0 flex-col gap-2 p-16 w-full bg-[#000]/40">
       @if (title) {
       <h3 class="text-lg font-bold text-gray-100">{{ title }}</h3>
       }
