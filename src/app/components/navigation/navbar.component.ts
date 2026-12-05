@@ -2,10 +2,7 @@ import { Component, Input, OnInit, ElementRef, ViewChild, ChangeDetectionStrateg
 import { Router } from '@angular/router';
 import { ThemeService } from '../../services/theme.service';
 import { AudioService } from '../../services/audio.service';
-import { NgOptimizedImage } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { NavbarAwwwardsComponent } from './variants/navbar-awwwards.component';
-import { NavbarApplauseComponent } from './variants/navbar-applause.component';
 import { routes } from '../../app.routes';
 import { Route } from '@angular/router';
 
@@ -24,11 +21,7 @@ interface Page {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    RouterModule,
-    NavbarAwwwardsComponent,
-    NavbarApplauseComponent,
-    NgOptimizedImage
-]
+    RouterModule]
 })
 export class NavbarComponent implements OnInit {
 

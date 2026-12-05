@@ -1,13 +1,12 @@
 // src/app/components/post/post-intro/post-intro.component.ts
 import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
-import { AnimatedTextComponent } from '../../motion/text/animated-text.component';
 import { ThemeService } from '../../../services/theme.service';
 import { TextAnimLineUpComponent } from '../../motion/text/text-anim-line-up/text-line-up.component';
 @Component({
   selector: 'app-post-intro',
   standalone: true,
-  imports: [AnimatedTextComponent, TextAnimLineUpComponent],
+  imports: [TextAnimLineUpComponent],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
 

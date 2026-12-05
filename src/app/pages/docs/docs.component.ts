@@ -3,11 +3,11 @@ import { Component, ViewChild, ViewChildren, QueryList, ChangeDetectionStrategy 
 import { BlockExampleComponent } from '../../components/blocks/block-example/block-example.component';
 import { BlockCodeComponent} from '../../components/blocks/block-code/block-code.component';
 import { MotionOneDirective, MotionIfDirective, MotionPresenceDirective } from 'ngx-motion';
-import { PageNavComponent, NavItem } from '../../components/navigation/page-nav/page-nav.component';
+import { NavItem } from '../../components/navigation/page-nav/page-nav.component';
 
 @Component({
   selector: 'app-docs',
-  imports: [BlockExampleComponent, BlockCodeComponent, MotionOneDirective, MotionIfDirective, MotionPresenceDirective, PageNavComponent],
+  imports: [BlockExampleComponent, BlockCodeComponent, MotionOneDirective, MotionIfDirective, MotionPresenceDirective],
   templateUrl: './docs.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './docs.component.scss'

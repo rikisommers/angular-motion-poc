@@ -4,10 +4,9 @@ import { ThemeService } from './services/theme.service';
 import { themes } from './utils/theme';
 import { ModalComponent } from "./components/base/modal/modal.component";
 import { NavbarComponent } from "./components/navigation/navbar.component";
-import { ToastComponent } from "./components/base/toast/toast.component";
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NavbarComponent, ToastComponent],
+  imports: [RouterOutlet, NavbarComponent],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.scss'

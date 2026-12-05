@@ -1,9 +1,8 @@
 import { Component, ViewChild, ViewChildren, QueryList, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
-import { RouterOutlet, RouterLink, RouterLinkActive, Router, ActivatedRoute, NavigationEnd } from '@angular/router';
-import { BlockExampleComponent } from '../../components/blocks/block-example/block-example.component';
+import { RouterLink, RouterLinkActive, Router, ActivatedRoute, NavigationEnd } from '@angular/router';
 import { MotionOneDirective } from 'ngx-motion';
-import { PageNavComponent, NavItem } from '../../components/navigation/page-nav/page-nav.component';
+import { NavItem } from '../../components/navigation/page-nav/page-nav.component';
 import { filter, map } from 'rxjs/operators';
 import { TileComponent } from '../../components/base/tile/tile/tile.component';
 
@@ -14,7 +13,7 @@ interface Breadcrumb {
 
 @Component({
   selector: 'app-examples',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, BlockExampleComponent, MotionOneDirective, PageNavComponent, TileComponent],
+  imports: [RouterLink, RouterLinkActive, MotionOneDirective, TileComponent],
   templateUrl: './examples.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './examples.component.scss'
