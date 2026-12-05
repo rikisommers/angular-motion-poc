@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { AppComponent } from './app.component';
 import { animateLeave } from './examples/routing/route-guard';
 export const routes: Routes = [
   {
@@ -151,12 +150,6 @@ export const routes: Routes = [
       path: 'blog',
       data: { noindex: true },
       loadComponent: () => import('./pages/blog/blog.component').then(m => m.BlogComponent)
-    },
-
-    {
-      path: 'flashcards',
-      data: { noindex: true },
-      component: AppComponent
     },
     {
       path: 'timeline',

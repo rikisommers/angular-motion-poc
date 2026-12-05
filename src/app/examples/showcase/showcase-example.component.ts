@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, signal, computed, OnDestroy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, signal, computed, OnDestroy, ViewChildren, QueryList } from '@angular/core';
 
 import { BlockExampleComponent } from '../../components/blocks/block-example/block-example.component';
 import { MotionOneDirective, MotionIfDirective } from 'ngx-motion';
@@ -33,8 +33,8 @@ export class ShowcaseExampleComponent implements OnDestroy {
     {
       id: 'spring', index: '01', title: 'Springs', api: 'type: spring',
       blurb: 'Physical motion that settles naturally.',
-      detail: 'Stiffness sets how hard the spring pulls, damping how quickly it settles. Hover the stage: same distance, three different personalities, and they spring back when you leave.',
-      code: `[transition]="{ type: 'spring', stiffness: 300 }"`,
+      detail: 'Stiffness sets how hard the spring pulls, damping how quickly it settles. Same distance, three different personalities. Hover the stage to replay.',
+      code: `[transition]="{ type: 'spring', stiffness: 30, damping: 3.5 }"`,
     },
     {
       id: 'stagger', index: '02', title: 'Stagger', api: 'staggerChildren',
@@ -57,9 +57,9 @@ export class ShowcaseExampleComponent implements OnDestroy {
   ];
 
   readonly springs = [
-    { label: 'stiffness 120 · damping 14', stiffness: 120, damping: 14 },
-    { label: 'stiffness 300 · damping 12', stiffness: 300, damping: 12 },
-    { label: 'stiffness 700 · damping 30', stiffness: 700, damping: 30 },
+    { label: 'stiffness 18 · damping 5', stiffness: 18, damping: 5 },
+    { label: 'stiffness 30 · damping 3.5', stiffness: 30, damping: 3.5 },
+    { label: 'stiffness 60 · damping 14', stiffness: 60, damping: 14 },
   ];
   readonly grid = Array.from({ length: 36 }, (_, i) => i);
 
@@ -70,15 +70,19 @@ export class ShowcaseExampleComponent implements OnDestroy {
   readonly selected = computed(() => this.topics.find(t => t.id === this.selectedId())!);
   readonly stageKey = computed(() => `${this.selectedId()}-${this.run()}`);
   readonly toastOpen = signal(true);
-  /** Springs stage: released while hovered or focused. */
-  readonly springsOut = signal(false);
+  /** The three spring dots, replayed in place on hover/focus. */
+  @ViewChildren('springDot') private springDots?: QueryList<MotionOneDirective>;
 
   private replayTimer?: ReturnType<typeof setTimeout>;
 
   select(id: TopicId) {
     this.selectedId.set(id);
-    this.springsOut.set(false);
     this.run.update(n => n + 1);
+  }
+
+  /** Reset the dots to their start and play the springs again. */
+  replaySprings() {
+    this.springDots?.forEach(dot => dot.restartAnimation());
   }
 
   replay() {
@@ -124,12 +128,12 @@ export class ShowcaseExampleComponent implements OnDestroy {
 
     <!-- Stage: re-created on every selection, so its enter animations replay -->
     <ng-container *keyed="stageKey()">
-      <!-- Springs: released on hover, same distance, three springs -->
-      <div (mouseenter)="springsOut.set(true)" (mouseleave)="springsOut.set(false)">
+      <!-- Springs: play on load, replay in place on hover -->
+      <div (mouseenter)="replaySprings()">
       @for (s of springs; track s.label) {
-        <span motionone
+        <span motionone #springDot="motionone"
           [initial]="{ x: 0 }"
-          [animate]="{ x: springsOut() ? 288 : 0 }"
+          [animate]="{ x: 288 }"
           [transition]="{ type: 'spring', stiffness: s.stiffness, damping: s.damping }"></span>
       }
       </div>

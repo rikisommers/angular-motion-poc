@@ -139,20 +139,18 @@
                 @switch (selected().id) {
                   @case ('spring') {
                     <div class="spring-stage flex flex-col gap-16 p-16 -m-16 w-[332px] rounded-lg outline-none cursor-crosshair focus-visible:ring-1 focus-visible:ring-white/30"
-                      tabindex="0" aria-label="Spring demo: hover or focus to release the springs"
-                      (mouseenter)="springsOut.set(true)" (mouseleave)="springsOut.set(false)"
-                      (focus)="springsOut.set(true)" (blur)="springsOut.set(false)">
-                      <span class="text-[11px] text-gray-500 transition-opacity font-[ui-monospace,SFMono-Regular,Menlo,monospace]"
-                        [style.opacity]="springsOut() ? 0 : 1">Hover to release ↗</span>
+                      tabindex="0" aria-label="Spring demo: hover or focus to replay"
+                      (mouseenter)="replaySprings()" (focus)="replaySprings()">
+                      <span class="text-[11px] text-gray-500 font-[ui-monospace,SFMono-Regular,Menlo,monospace]">Hover to replay ↻</span>
                       @for (s of springs; track s.label) {
                         <div class="flex flex-col gap-8">
                           <span class="text-[11px] text-gray-500 font-[ui-monospace,SFMono-Regular,Menlo,monospace]">{{ s.label }}</span>
                           <div class="flex relative items-center h-[12px]">
                             <span class="absolute inset-x-0 top-1/2 h-[1px] bg-[#27272a]"></span>
                             <span class="absolute right-[5px] top-0 w-[1px] h-[12px] bg-[#52525b]"></span>
-                            <span motionone class="spring-dot block relative w-[12px] h-[12px] rounded-full bg-[#fafafa]"
+                            <span motionone #springDot="motionone" class="spring-dot block relative w-[12px] h-[12px] rounded-full bg-[#fafafa]"
                               [initial]="{ x: 0 }"
-                              [animate]="{ x: springsOut() ? 288 : 0 }"
+                              [animate]="{ x: 288 }"
                               [transition]="{ type: 'spring', stiffness: s.stiffness, damping: s.damping }"></span>
                           </div>
                         </div>
