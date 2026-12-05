@@ -48,22 +48,13 @@ export class MotionIfDirective implements OnDestroy {
     }
   }
 
-  private playEnter() {
-    this.motionDirectives = this.findMotionDirectives(this.currentView);
-    this.motionDirectives.forEach(directive => directive.runInitAnimation?.());
-  }
-
   private enter() {
-    // Create the view
+    // Each motionone in the new view starts its own enter animation, and parents
+    // orchestrate their children (stagger). Previously this also replayed every
+    // descendant at once on the next tick, which flattened any stagger.
     this.currentView = this.viewContainer.createEmbeddedView(this.templateRef);
     this.hasView = true;
     this.cdr.detectChanges();
-
-    // Find all motion directives in the created view once it has rendered
-    const view = this.currentView;
-    setTimeout(() => {
-      if (this.currentView === view && !this.exiting) this.playEnter();
-    }, 0);
   }
 
   /**
@@ -77,7 +68,10 @@ export class MotionIfDirective implements OnDestroy {
       this.exitTimeout = null;
     }
     this.exiting = false;
-    this.playEnter();
+    // Only the elements that ran an exit animation need to come back
+    this.motionDirectives
+      .filter(directive => directive.exit && Object.keys(directive.exit).length > 0)
+      .forEach(directive => directive.runInitAnimation());
   }
 
   private exit() {
