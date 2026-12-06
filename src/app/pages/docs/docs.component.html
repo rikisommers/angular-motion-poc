@@ -23,6 +23,29 @@
     </ul>
 
     <ul class="flex flex-col gap-2 p-16 text-white">
+      <li class="flex">
+        <h5 class="px-16 py-8 text-xs font-normal text-gray-400 uppercase">Interaction &amp; Layout</h5>
+      </li>
+      <li class="flex">
+        <a href="#scroll" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#scroll')">Scroll-Linked</a>
+      </li>
+      <li class="flex">
+        <a href="#pointer" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#pointer')">Pointer</a>
+      </li>
+      <li class="flex">
+        <a href="#drag" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#drag')">Drag</a>
+      </li>
+      <li class="flex">
+        <a href="#pan" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#pan')">Pan &amp; Swipe</a>
+      </li>
+      <li class="flex">
+        <a href="#reorder" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#reorder')">Reorder</a>
+      </li>
+      <li class="flex">
+        <a href="#layout" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#layout')">Layout</a>
+      </li>
+    </ul>
+    <ul class="flex flex-col gap-2 p-16 text-white">
 
 
       <li class="flex">
@@ -115,7 +138,8 @@
         <strong class="text-gray-200">ngx-motion</strong> (<code class="text-gray-200">&#64;hilux/ngx-motion</code>) brings a Framer Motion-style API to Angular.
         Add the <code class="text-gray-200">motionone</code> directive to any element and describe its <code class="text-gray-200">initial</code>,
         <code class="text-gray-200">animate</code> and <code class="text-gray-200">exit</code> states. You also get spring physics, hover, tap and focus gestures,
-        staggered children, scroll-triggered animation and exit animations. It's built on Motion (motion.dev) and requires Angular 22+.
+        staggered children, scroll-triggered animation and exit animations, plus scroll-linked values, pointer effects, drag, pan and swipe,
+        drag-to-reorder lists and layout animations (see <a href="#scroll" class="text-gray-200 underline" (click)="onNavClick($event, '#scroll')">Interaction &amp; Layout</a>). It's built on Motion (motion.dev) and requires Angular 22+.
       </p>
     </header>
 
@@ -766,6 +790,8 @@
         </div>
       </block-example>
     </article>
+
+    <docs-interaction />
 
   </div>
 </div>

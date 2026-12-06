@@ -353,9 +353,21 @@ Like Framer Motion's `layout` and `layoutId`. Change the layout however you like
 ```
 
 - `motionLayout`: what animates. Empty (the default) animates position and size, `"position"` only moves (size changes jump, so text never stretches), and `"size"` only resizes.
-- `motionLayoutId`: a shared id. When an element with the same id appears (in the same render or soon after the old one is removed), it starts from the old one's position and size. Works on its own or with `motionLayout`.
+- `motionLayoutId`: a shared id. When an element with the same id appears (in the same render or soon after the old one is removed), it starts from the old one's position and size. Works on its own or with `motionLayout`, and across scroll containers.
+- Shared elements that stay mounted, like a thumbnail and its lightbox: while both are mounted the newer one is shown and the older one hidden (`visibility: hidden`). Remove the newer one and the older one reappears and flies back from where it was:
+
+```html
+@for (p of photos; track p.id) {
+  <button class="thumb" [motionLayoutId]="p.id" (click)="open.set(p)"><img [src]="p.src" /></button>
+}
+@if (open(); as p) {
+  <div class="lightbox" [motionLayoutId]="p.id" (click)="open.set(null)"><img [src]="p.src" /></div>
+}
+```
 - `layoutTransition`: the transition (a spring by default). `layoutAnimationStart` and `layoutAnimationComplete` are emitted, and `animating()` is a signal, via `exportAs: 'motionLayout'`.
-- Size is animated with scale. Mark content inside with `motionLayoutCorrect` and it is counter-scaled, so text keeps its size while the box grows or shrinks: `<li motionLayout><span motionLayoutCorrect>{{ item }}</span></li>`. Or use `"position"` to animate position only.
+- Size is animated with scale. Corner radii (in px) are corrected so they stay round. Mark content inside with `motionLayoutCorrect` and it is counter-scaled, so text keeps its size while the box grows or shrinks: `<li motionLayout><span motionLayoutCorrect>{{ item }}</span></li>`. Or use `"position"` to animate position only.
+- Every layout element is measured after every render, so elements whose own component wasn't re-rendered (OnPush siblings) still animate when something else pushes them. There is no `LayoutGroup` to add.
+- While it moves the element has the class `motion-layout-animating`, for example to raise it above its neighbours with `z-index`.
 - Layout animations use the element's `transform`, so don't give it a CSS transform of its own; wrap it instead.
 - Interrupted animations continue from where the element is drawn. Resizing the window re-measures without animating, and with reduced motion nothing animates.
 
@@ -453,8 +465,14 @@ The directives work seamlessly with Angular's new control flow syntax:
 | `<Reorder.Group values onReorder>` / `<Reorder.Item value>` | `[(motionReorderGroup)]` / `[motionReorderItem]` |
 | `layout`, `layout="position"` | `motionLayout`, `motionLayout="position"` |
 | `layoutId` | `motionLayoutId` |
+| `<LayoutGroup>` | not needed: every layout element is measured after every render |
 
 ## Changelog
+
+**2.3.0**
+- Shared layout elements that stay mounted: while two elements with the same `motionLayoutId` are mounted, the newer one is shown and the older hidden, and when the newer one is removed the older one flies back from it (thumbnail and lightbox).
+- Layout animations keep corner radii round while scaling, and add the class `motion-layout-animating` while an element moves.
+- Fixed: a window resize no longer leaves a shared element starting from its pre-resize position, and a late frame after a layout animation finished can no longer leave a small offset behind.
 
 **2.2.0**
 - New layout animations: `motionLayout` animates elements to their new position and size after any layout change (with `motionLayoutCorrect` to keep content from stretching), and `motionLayoutId` makes shared-element transitions. See [Layout Animations](#layout-animations).

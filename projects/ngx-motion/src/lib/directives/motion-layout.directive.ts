@@ -9,26 +9,55 @@ interface Offset { x: number; y: number; sx: number; sy: number; }
 
 const NONE: Offset = { x: 0, y: 0, sx: 1, sy: 1 };
 const LAYOUT_SPRING = { type: 'spring', stiffness: 300, damping: 34, mass: 1 };
+const CORNERS = ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'] as const;
+
+/** What the registry needs from a member. @internal */
+interface Member {
+  /** Become the visible one again and fly in from where the last lead was (viewport box). */
+  resume(from: Box | undefined): void;
+  setHidden(hidden: boolean): void;
+}
 
 /**
- * Where each shared layout id was last seen (its visual box, in viewport
- * coordinates so it holds across scroll containers), so a new element with
- * the same id can start from there.
+ * Shared layout ids. For each id: the mounted elements (the newest one, the
+ * lead, is shown and the others are hidden) and where the id was last drawn,
+ * in viewport coordinates so it holds across scroll containers.
  * @internal
  */
 @Injectable({ providedIn: 'root' })
 export class MotionLayoutRegistry {
   private readonly seen = new Map<string, { owner: object; box: Box }>();
+  private readonly stacks = new Map<string, Member[]>();
+
   record(id: string, owner: object, box: Box) { this.seen.set(id, { owner, box }); }
   /** The box another element left for this id, if any. */
   from(id: string, owner: object): Box | undefined {
     const s = this.seen.get(id);
     return s && s.owner !== owner ? s.box : undefined;
   }
-  release(id: string, owner: object) {
-    // Keep the box for a moment: the element taking over usually mounts in the same render
-    const s = this.seen.get(id);
-    if (s?.owner === owner) setTimeout(() => { if (this.seen.get(id) === s) this.seen.delete(id); }, 1000);
+
+  /** A new element with this id: it leads, and the one it took over from is hidden. */
+  join(id: string, m: Member) {
+    const stack = this.stacks.get(id) ?? [];
+    stack.at(-1)?.setHidden(true);
+    stack.push(m);
+    this.stacks.set(id, stack);
+  }
+
+  /** An element with this id is going: if it led, the one before it comes back from its box. */
+  leave(id: string, m: Member) {
+    const stack = this.stacks.get(id) ?? [];
+    const wasLead = stack.at(-1) === m;
+    const i = stack.indexOf(m);
+    if (i >= 0) stack.splice(i, 1);
+    if (!stack.length) this.stacks.delete(id);
+    const last = this.seen.get(id);
+    if (wasLead && stack.length) {
+      stack.at(-1)!.resume(last?.owner === m ? last.box : undefined);
+    } else if (last?.owner === m) {
+      // Keep the box for a moment: the element taking over usually mounts in the same render
+      setTimeout(() => { if (this.seen.get(id) === last) this.seen.delete(id); }, 1000);
+    }
   }
 }
 
@@ -37,7 +66,7 @@ export class MotionLayoutRegistry {
  *
  *   <!-- Glides to its new place (and size) whenever the layout changes -->
  *   <li motionLayout>…</li>
- *   <div motionLayout="position">only moves; size changes jump (good for text)</div>
+ *   <div motionLayout="position">only moves; size changes jump</div>
  *
  *   <!-- Shared element: a new element with the same id starts where the old one was -->
  *   @for (tab of tabs; track tab) {
@@ -49,21 +78,30 @@ export class MotionLayoutRegistry {
  * After every render it measures the element's layout box (offsets, so
  * transforms and scrolling don't count). When the box has changed, it jumps
  * back to where it was drawn (FLIP) and springs to the new place: x/y for
- * position, scaleX/scaleY for size. Interrupted animations continue from
- * where they are. Resizing the window re-measures without animating, and
- * with reduced motion it doesn't animate.
+ * position, scaleX/scaleY for size. Every element is measured after every
+ * render, so siblings that weren't re-rendered animate too (no LayoutGroup
+ * needed). Interrupted animations continue from where they are. Resizing the
+ * window re-measures without animating, and with reduced motion it doesn't
+ * animate.
  *
- * - Size changes scale the element, so content would stretch while it
- *   moves. Mark descendants with `motionLayoutCorrect` to counter-scale them
- *   (they keep their own size), or use "position".
+ * Shared ids: while two elements with the same id are mounted (a thumbnail
+ * and its open lightbox), the newer one is shown and the older one hidden;
+ * when the newer one is removed, the older one reappears and flies back from
+ * where it was.
+ *
+ * - Size changes scale the element. Corner radii are corrected; mark content
+ *   with `motionLayoutCorrect` to counter-scale it (it keeps its own size),
+ *   or use "position".
  * - Uses transform (centre origin); don't give the element a CSS transform
  *   of its own, wrap it instead.
+ * - Has the class `motion-layout-animating` while it moves (to raise it with
+ *   a z-index, for example).
  */
 @Directive({
   selector: '[motionLayout], [motionLayoutId]',
   exportAs: 'motionLayout',
 })
-export class MotionLayoutDirective {
+export class MotionLayoutDirective implements Member {
   /** What animates: both (default, also for an empty attribute), 'position' or 'size'. */
   readonly motionLayout = input<'position' | 'size' | 'both' | '' | boolean>('');
   /** Shared layout id: an element with the same id that appears takes over from this one. */
@@ -83,8 +121,17 @@ export class MotionLayoutDirective {
   private shift = { x: 0, y: 0 };
   private cur: Offset = NONE;
   private controls?: { stop(): void };
+  private run?: object;
   /** Measure again without animating (after a window resize). */
   private resnap = false;
+  /** The id this element joined the registry with. */
+  private joined: string | null = null;
+  /** Fly in from here (a viewport box) at the next update: the lead with our id went away. */
+  private resumeFrom: Box | undefined;
+  /** Corner radii (px) while scaling; null when there are none to correct. */
+  private radii: number[] | null = null;
+  /** The element's own inline border-radius, put back afterwards. */
+  private inlineRadius = '';
   private readonly reduced = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   constructor() {
@@ -98,8 +145,12 @@ export class MotionLayoutDirective {
       this.resnap = true;
       this.controls?.stop();
       this.controls = undefined;
+      if (this.run) { this.run = undefined; this._animating.set(false); }
       if (this.cur !== NONE) this.apply(NONE);
       this.prev = this.measure() ?? this.prev;
+      // Shared ids hand over from where this is now, not from before the resize
+      const id = this.motionLayoutId();
+      if (id && this.prev) this.registry.record(id, this, this.shifted(this.visual(this.prev)));
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => (this.resnap = false));
     };
@@ -108,9 +159,19 @@ export class MotionLayoutDirective {
       window.removeEventListener('resize', resize);
       cancelAnimationFrame(raf);
       this.controls?.stop();
-      const id = this.motionLayoutId();
-      if (id) this.registry.release(id, this);
+      if (this.joined) this.registry.leave(this.joined, this);
     });
+  }
+
+  /** @internal */
+  setHidden(hidden: boolean) {
+    this.el.style.visibility = hidden ? 'hidden' : '';
+  }
+
+  /** @internal */
+  resume(from: Box | undefined) {
+    this.setHidden(false);
+    this.resumeFrom = from;
   }
 
   private mode() {
@@ -145,10 +206,18 @@ export class MotionLayoutDirective {
   }
 
   private update(box: Box | null) {
+    const id = this.motionLayoutId() || null;
+    if (id !== this.joined) {
+      if (this.joined) this.registry.leave(this.joined, this);
+      if (id) this.registry.join(id, this);
+      this.joined = id;
+    }
     if (!box) return;
-    const id = this.motionLayoutId();
     let from: Box | undefined;
-    if (!this.prev) {
+    if (this.resumeFrom) {
+      from = this.shifted(this.resumeFrom, -1);
+      this.resumeFrom = undefined;
+    } else if (!this.prev) {
       const seen = id && this.registry.from(id, this);
       if (seen) from = this.shifted(seen, -1);
     } else if (!same(this.prev, box)) {
@@ -169,24 +238,40 @@ export class MotionLayoutDirective {
     };
     if (Math.abs(start.x) < 0.5 && Math.abs(start.y) < 0.5 && Math.abs(start.sx - 1) < 0.005 && Math.abs(start.sy - 1) < 0.005) return;
     this.controls?.stop();
+    if (!this.radii) this.readRadii();
     this.apply(start);
     if (!this._animating()) { this._animating.set(true); this.layoutAnimationStart.emit(); }
     const id = this.motionLayoutId();
+    // This run's token: updates from a run that finished or was replaced are ignored
+    const run = {};
+    this.run = run;
     const controls = this.motion.animate(0, 1, {
       ...this.layoutTransition(),
       onUpdate: (p: number) => {
+        if (this.run !== run) return;
         this.apply(lerp(start, NONE, p));
         if (id && this.prev) this.registry.record(id, this, this.shifted(this.visual(this.prev)));
       },
     });
     this.controls = controls;
     Promise.resolve(controls).then(() => {
-      if (this.controls !== controls) return;
+      if (this.run !== run) return;
+      this.run = undefined;
       this.controls = undefined;
       this.apply(NONE);
       this._animating.set(false);
       this.layoutAnimationComplete.emit();
     }, () => {});
+  }
+
+  /** The element's own corner radii in px (percentages scale with the box already, so they're left alone). */
+  private readRadii() {
+    if (this.mode() === 'position') return;
+    const cs = getComputedStyle(this.el);
+    const r = CORNERS.map(c => cs[`border${c}Radius`]);
+    if (r.some(v => v.includes('%'))) return;
+    const px = r.map(v => parseFloat(v) || 0);
+    if (px.some(v => v > 0)) { this.radii = px; this.inlineRadius = this.el.style.borderRadius; }
   }
 
   /**
@@ -196,10 +281,19 @@ export class MotionLayoutDirective {
    */
   private apply(o: Offset) {
     this.cur = o;
-    this.el.style.transform = o === NONE ? '' : `translate(${o.x}px, ${o.y}px) scale(${o.sx}, ${o.sy})`;
+    const still = o === NONE;
+    this.el.style.transform = still ? '' : `translate(${o.x}px, ${o.y}px) scale(${o.sx}, ${o.sy})`;
+    this.el.classList.toggle('motion-layout-animating', !still);
     if (this.mode() === 'position') return;
+    const flat = still || (o.sx === 1 && o.sy === 1);
+    // Corners keep their shape: each radius divided by the scale on its axis
+    if (this.radii) {
+      const r = this.radii;
+      this.el.style.borderRadius = flat ? this.inlineRadius : `${r.map(v => `${v / o.sx}px`).join(' ')} / ${r.map(v => `${v / o.sy}px`).join(' ')}`;
+      if (still) this.radii = null;
+    }
     // Counter-scale marked content so it keeps its size while the box scales
-    const inverse = o === NONE || (o.sx === 1 && o.sy === 1) ? '' : `scale(${1 / o.sx}, ${1 / o.sy})`;
+    const inverse = flat ? '' : `scale(${1 / o.sx}, ${1 / o.sy})`;
     this.el.querySelectorAll<HTMLElement>('[motionLayoutCorrect]').forEach(c => (c.style.transform = inverse));
   }
 }

@@ -68,6 +68,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pro/templates/canvas/canvas-template.component').then(m => m.CanvasTemplateComponent)
   },
   {
+    path: 'templates/album',
+    title: 'Album: photo library template',
+    data: { bare: true, description: 'Album, a photo library template for Angular built with ngx-motion: filters and grid sizes re-flow with layout animations, and photos grow out of the grid into a lightbox and fly back.' },
+    loadComponent: () => import('./pro/templates/album/album-template.component').then(m => m.AlbumTemplateComponent)
+  },
+  {
     path: 'templates/shop',
     title: 'Shop: e-commerce template',
     data: { bare: true, ownTransitions: true, description: 'Shop, an e-commerce template for Angular built with ngx-motion: a catalog that re-flows as you filter, product images that carry over between pages, add to cart that flies to the cart, and a cart drawer.' },
