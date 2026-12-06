@@ -112,7 +112,7 @@ Each phase ships something visible, ordered so it never waits on unbuilt library
   - morphing dialog/popover
   - animated tabs
   - expanding cards
-- **Template: gallery / e-commerce ("Gallery").** Grid → detail with a shared-element image transition, plus a cart drawer (presence).
+- **Template: gallery / e-commerce ("Gallery").** Grid → detail with a shared-element image transition, plus a cart drawer (presence). Built as Canvas (gallery) and Shop (e-commerce), December 2026.
 - **Template: docs / changelog ("Docs")** with animated sidebar, tabs and timeline entries.
 
 ### Phase 4: after L3/L4 (pointer and drag)
@@ -237,6 +237,18 @@ Not done yet:
   - Prev/next with the buttons or the arrow keys; Esc or the backdrop closes.
   - On close it flies back to the nearest tile showing the current work.
   - Esc is captured, so it closes the detail view before the page pager sees it.
+
+### Shop template (December 2026): built
+
+- `/templates/shop`: Kiln, a fictional ceramics shop. Multi-page (catalog, 12 prerendered product pages) with a cart drawer. Generated SVG product art, no image assets.
+- **Catalog:** category chips and a sort switch re-flow the grid with FLIP (cards that leave fade out, the rest glide, new ones grow in). Glaze dots preview colours on each card; quick add from the grid.
+- **Shared element across routes:** the clicked card's image flies into the product page; going back, it lands on its card again at the saved scroll position (`ShopStore.flight`).
+- **Product page:** swatches, quantity stepper, add to cart (a copy of the image arcs into the header's cart and the badge pops), check list, details accordion, related products.
+- **Cart drawer:** lines enter and slide out on remove, steppers, free-shipping meter, subtotal ticker. Checkout is not wired up (content only).
+- Cart is kept in localStorage, restored after hydration.
+- **New primitives:** `pro-drawer`, `pro-quantity-stepper`, `pro-swatches` (also in the gallery's Components tab).
+- **App:** routes with `data.ownTransitions` (Shop, Studio) skip the site-wide view-transition crossfade between their own pages.
+- **Bundle notes:** component-level `providers` and `linkedSignal` each pulled about 2.5 kB of Angular core into `main` (nothing else in the app used them); the store is a root service and the product page uses plain signals. Initial total about 515 kB.
 
 ## 8. Decisions needed
 

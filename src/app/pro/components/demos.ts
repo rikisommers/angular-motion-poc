@@ -6,6 +6,7 @@ import { ProNumberTickerComponent } from './number-ticker.component';
 import { ProGradientTextComponent } from './gradient-text.component';
 import { ProRotatingWordsComponent } from './rotating-words.component';
 import { ProMarqueeComponent } from './marquee.component';
+import { ProButtonComponent, ProDrawerComponent, ProQuantityStepperComponent, ProSwatchesComponent } from '../ui';
 
 /** Small stages for the gallery: each shows one Pro component doing its thing. */
 
@@ -71,4 +72,29 @@ export class RotatingDemo {}
 export class MarqueeDemo {
   readonly a = ['Slack', 'PagerDuty', 'Datadog', 'GitHub', 'Opsgenie', 'Teams'];
   readonly b = ['Grafana', 'Webhooks', 'Linear', 'Sentry', 'RSS', 'Email'];
+}
+
+@Component({
+  selector: 'pro-demo-drawer', imports: [ProDrawerComponent, ProButtonComponent], changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: [STAGE + `:host { min-height: 360px; }
+    .body { padding: 24px; display: grid; gap: 12px; justify-items: start; text-align: left; }
+    .body h3 { font-size: 20px; font-weight: 600; } .body p { color: var(--pro-muted); font-size: 14px; line-height: 1.5; }`],
+  template: `<button proButton="primary" type="button" (click)="open.set(true)">Open drawer</button>
+    <pro-drawer [(open)]="open" label="Example drawer"><div class="body"><h3>Drawer</h3>
+      <p>Slides in over a scrim and out again before it leaves. Esc or the scrim closes it; focus moves in and back.</p>
+      <button proButton="secondary" size="sm" type="button" (click)="open.set(false)">Close</button></div></pro-drawer>`,
+})
+export class DrawerDemo { readonly open = signal(false); }
+
+@Component({
+  selector: 'pro-demo-commerce', imports: [ProQuantityStepperComponent, ProSwatchesComponent], changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: [STAGE + `.col { display: grid; gap: 20px; justify-items: center; } .l { font-size: 14px; color: var(--pro-muted); }`],
+  template: `<div class="col">
+    <pro-swatches label="Glaze" [options]="glazes" [(value)]="glaze" /><span class="l">{{ glaze() }} · {{ qty() }} × $42</span>
+    <pro-quantity-stepper label="Quantity" [(value)]="qty" /></div>`,
+})
+export class CommerceDemo {
+  readonly glazes = [{ name: 'Celadon', color: '#9fbcb0' }, { name: 'Iron', color: '#4a3b33' }, { name: 'Honey', color: '#d39b3f' }, { name: 'Chalk', color: '#ece7dc' }];
+  readonly glaze = signal('Celadon');
+  readonly qty = signal(1);
 }

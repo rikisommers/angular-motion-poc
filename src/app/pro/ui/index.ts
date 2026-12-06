@@ -21,3 +21,6 @@ export * from './theme-toggle.component';
 export * from './choice-chips.component';
 export * from './arrow-link.component';
 export * from './scroll-progress.component';
+export * from './drawer.component';
+export * from './quantity-stepper.component';
+export * from './swatches.component';
