@@ -59,6 +59,7 @@ export class DocsCssComponent {
     { feature: 'Sequences', support: 'partial', css: 'Percentages in one @keyframes; several elements need hand-tuned delays.', adds: 'Timelines, repeat with mirror / reverse, per-property transitions.' },
     { feature: 'Play when scrolled into view', support: 'no', css: 'No trigger yet (animation-trigger is experimental); needs IntersectionObserver.', adds: 'runInView, whileInView.' },
     { feature: 'Scroll-linked values', support: 'partial', css: 'animation-timeline: scroll() / view() in Chrome and Safari 26, not in Firefox by default.', adds: 'Same API everywhere (native timeline where available), plus progress() and velocity() signals.' },
+    { feature: 'SVG line drawing', support: 'yes', css: 'stroke-dasharray / stroke-dashoffset with pathLength="1", animated with transitions or keyframes.', adds: 'The same from template states: springs, hover, in view, scroll and motion signals; the attributes are set for you.' },
     { feature: 'Magnetic, tilt, follow-pointer', support: 'no', css: 'CSS can\'t read the pointer position.', adds: 'motionMagnetic, motionTilt (sets --motion-pointer-x/y for CSS), motionFollowPointer.' },
     { feature: 'Drag', support: 'no', css: 'Nothing built in.', adds: 'Constraints, elastic edges, momentum, snap points.' },
     { feature: 'Pan and swipe', support: 'no', css: 'Only touch-action and scroll snap.', adds: 'Offset, delta, velocity and swipe direction.' },

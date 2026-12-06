@@ -1,5 +1,6 @@
 import { Directive, ElementRef, effect, inject, input, isSignal, untracked } from '@angular/core';
 import { MotionSignal, isMotionSignal } from '../values/motion-signals';
+import { applySvgPath, isSvgPathKey } from '../utils/svg-path.utils';
 
 /** Transform shortcuts, in the order they are applied (as in Framer Motion). */
 const TRANSFORMS = ['x', 'y', 'z', 'scale', 'scaleX', 'scaleY', 'rotate', 'rotateX', 'rotateY', 'rotateZ', 'skewX', 'skewY'] as const;
@@ -19,6 +20,8 @@ export type MotionStyleValue = MotionSignal<number | string> | (() => number | s
  * - Transform shortcuts: x, y, z (px), scale, scaleX, scaleY, rotate,
  *   rotateX/Y/Z, skewX/Y (deg). They are combined into `transform`, so don't
  *   animate the same element's transform another way.
+ * - SVG line drawing: pathLength, pathOffset, pathSpacing (0 to 1), e.g.
+ *   `{ pathLength: scroll.progress }` draws a line as the page scrolls.
  * - Other styles take camelCase names; numbers get px except unitless ones
  *   (opacity, zIndex, …). CSS custom properties (`'--progress'`) take any value.
  * - Values can be motion signals, plain Angular signals (updated with change
@@ -56,6 +59,7 @@ export class MotionStyleDirective {
   }
 
   private write(key: string, value: number | string | null | undefined) {
+    if (isSvgPathKey(key)) return applySvgPath(this.el, { [key]: value });
     if ((TRANSFORMS as readonly string[]).includes(key)) {
       if (value == null) this.transform.delete(key); else this.transform.set(key, value);
       this.el.style.transform = this.transformString();

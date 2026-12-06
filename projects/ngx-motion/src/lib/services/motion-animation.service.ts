@@ -1,4 +1,5 @@
 import { Injectable, NgZone, PLATFORM_ID, inject } from '@angular/core';
+import { withSvgPathContext } from '../utils/svg-path.utils';
 import { isPlatformBrowser } from '@angular/common';
 import {
   animate as motionAnimate,
@@ -35,7 +36,7 @@ export class MotionAnimationService {
     }
 
     try {
-      return this.ngZone.runOutsideAngular(() => motionAnimate(target, keyframes, options));
+      return this.ngZone.runOutsideAngular(() => motionAnimate(target, withSvgPathContext(target, keyframes), options));
     } catch (e) {
       console.error('[ngx-motion] Error in animate:', e);
       return noopControls();

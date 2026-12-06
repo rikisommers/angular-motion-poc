@@ -1,11 +1,17 @@
 import { TransitionOptions } from '../types/motion-animation.types';
 import { MotionAnimationService } from '../services/motion-animation.service';
 
+/** Easing names Motion understands. */
+const MOTION_EASINGS = new Set([
+  'linear', 'easeIn', 'easeOut', 'easeInOut', 'circIn', 'circOut', 'circInOut',
+  'backIn', 'backOut', 'backInOut', 'anticipate',
+]);
+
 /**
- * Resolve easing string/config to Motion One easing function
+ * Resolve an easing name, cubic bezier, function or spring config to what Motion takes.
  */
 export function getEasing(
-  easingString: string | number[] | { type: 'spring'; stiffness?: number; damping?: number } | undefined,
+  easingString: string | number[] | ((t: number) => number) | { type: 'spring'; stiffness?: number; damping?: number } | undefined,
   motionAnimation: MotionAnimationService
 ): any {
   if (!easingString) return motionAnimation.easeInOut;
@@ -23,12 +29,17 @@ export function getEasing(
     });
   }
 
+  // An easing function: Motion takes it as-is
+  if (typeof easingString === 'function') return easingString;
+
   // Named easing strings
   if (typeof easingString === 'string') {
     if (easingString === 'ease-in') return motionAnimation.easeIn;
     if (easingString === 'ease-out') return motionAnimation.easeOut;
     if (easingString === 'ease-in-out' || easingString === 'ease') return motionAnimation.easeInOut;
     if (easingString === 'spring') return motionAnimation.spring();
+    // Motion's own names (linear, easeOut, backOut, anticipate…) pass through
+    if (MOTION_EASINGS.has(easingString)) return easingString;
   }
 
   return motionAnimation.easeInOut;

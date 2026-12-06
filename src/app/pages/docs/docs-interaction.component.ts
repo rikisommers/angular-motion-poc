@@ -150,6 +150,28 @@ readonly skew = mapSignal(velocitySignal(this.scroll.offset), [-3000, 3000], [-1
       example: '/examples/values',
     },
     {
+      id: 'draw', title: 'SVG Line Drawing', since: '2.5',
+      intro: 'Animate how much of a line is drawn (Framer Motion\'s pathLength) on any SVG shape: path, circle, rect, line, polyline. The keys work in every state and trigger: initial and animate, whileHover, whileInView, motionScroll and [motionStyle].',
+      code: `<!-- Draws itself on enter -->
+<path d="M30 52 L45 66 L72 36" fill="none" stroke="currentColor"
+  motionone [initial]="{ pathLength: 0 }" [animate]="{ pathLength: 1 }" />
+
+<!-- Draws as the page scrolls -->
+<path d="…" [motionScroll]="{ pathLength: [0, 1] }" />
+
+<!-- A dash running round a circle -->
+<circle cx="50" cy="50" r="40"
+  motionone [initial]="{ pathLength: 0.25, pathSpacing: 0.75 }" [animate]="{ pathOffset: 1 }"
+  [transition]="{ duration: 1.2, ease: 'linear', repeat: Infinity }" />`,
+      api: [
+        ['pathLength', 'How much is drawn, 0 to 1, as a fraction of the shape\'s own length.'],
+        ['pathOffset', 'Where the drawn part starts, 0 to 1. Animate it alone to move a dash along the line.'],
+        ['pathSpacing', 'The gap after each drawn part (default 1). Dash + gap = 1 repeats evenly and loops seamlessly.'],
+        ['Round line caps', 'A line at pathLength 0 still shows a dot: fade it in too, with opacity 0 → 1.'],
+      ],
+      example: '/examples/draw',
+    },
+    {
       id: 'layout', title: 'Layout Animations', since: '2.2',
       intro: 'Change the layout however you like (reorder, filter, flex to grid, a class) and motionLayout animates each element from where it was to where it is now. motionLayoutId hands one element\'s place to the next with the same id: sliding tab pills, and thumbnails that grow into a lightbox and fly back.',
       code: `<!-- Glides to its new place and size -->

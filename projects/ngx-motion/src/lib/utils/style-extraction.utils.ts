@@ -1,3 +1,4 @@
+import { applySvgPath, isSvgPathKey } from './svg-path.utils';
 import { VariantWithTransition } from '../types/motion-animation.types';
 import { EXCLUDED_PROPERTIES } from '../constants/motion-defaults.constants';
 import { isTransformProperty } from './transform.utils';
@@ -115,16 +116,21 @@ export function applyInlineStyles(el: HTMLElement, styles: Record<string, any>):
 
   const transforms: string[] = [];
   let rawTransform: string | undefined;
+  let path: Record<string, unknown> | undefined;
 
   for (const key of Object.keys(styles)) {
     const value = firstFrame(styles[key]);
     if (value === undefined || value === null) continue;
     if (key === 'transform') {
       rawTransform = String(value);
+    } else if (isSvgPathKey(key)) {
+      (path ??= {})[key] = value;
     } else if (!TRANSFORM_KEYS.has(key)) {
       (el.style as any)[key] = value;
     }
   }
+
+  if (path) applySvgPath(el, path);
 
   for (const key of TRANSFORM_ORDER) {
     if (key in styles) {
