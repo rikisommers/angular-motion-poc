@@ -216,6 +216,12 @@ export const routes: Routes = [
     loadComponent: () => import('./examples/reorder/reorder-example.component').then(m => m.ReorderExampleComponent)
   },
   {
+    path: 'examples/layout',
+    title: 'Layout',
+    data: { description: 'Layout animations in Angular with ngx-motion: motionLayout glides elements to their new place after any layout change, and motionLayoutId makes shared-element transitions like sliding tab pills.' },
+    loadComponent: () => import('./examples/layout/layout-example.component').then(m => m.LayoutExampleComponent)
+  },
+  {
     path: 'examples/routing',
     title: 'Route transitions: elements',
     data: { mode: 'elements', description: 'Animated route transitions in Angular with ngx-motion: a canDeactivate guard staggers each page\'s elements out before the router swaps it, and the next page\'s elements stagger in.' },
