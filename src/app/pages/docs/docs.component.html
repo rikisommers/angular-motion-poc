@@ -18,6 +18,9 @@
           class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }"
         (click)="onNavClick($event, '#getting-started')">Getting Started</a>
       </li>
+      <li class="flex">
+        <a href="#css" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#css')">CSS or ngx-motion?</a>
+      </li>
 
 
     </ul>
@@ -158,6 +161,9 @@
           <li>On Angular 19, install <code class="text-gray-200">&#64;hilux/ngx-motion&#64;1</code> instead.</li>
         </ul>
       </article>
+
+    <docs-css />
+
 
       <article class="flex flex-col gap-12">
         <h3 class="text-xl font-semibold text-gray-100">Import and Use in Templates</h3>

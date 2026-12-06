@@ -5,10 +5,11 @@ import { BlockCodeComponent} from '../../components/blocks/block-code/block-code
 import { MotionOneDirective, MotionIfDirective, MotionPresenceDirective } from 'ngx-motion';
 import { NavItem } from '../../components/navigation/page-nav/page-nav.component';
 import { DocsInteractionComponent } from './docs-interaction.component';
+import { DocsCssComponent } from './docs-css.component';
 
 @Component({
   selector: 'app-docs',
-  imports: [BlockExampleComponent, BlockCodeComponent, MotionOneDirective, MotionIfDirective, MotionPresenceDirective, DocsInteractionComponent],
+  imports: [BlockExampleComponent, BlockCodeComponent, MotionOneDirective, MotionIfDirective, MotionPresenceDirective, DocsInteractionComponent, DocsCssComponent],
   templateUrl: './docs.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './docs.component.scss'
