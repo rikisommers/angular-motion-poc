@@ -568,6 +568,7 @@ A lot of animation is plain CSS now, and where CSS is enough it is the better ch
 
 **2.5.0**
 - SVG line drawing: `pathLength`, `pathOffset` and `pathSpacing` on any SVG shape, in every state (`initial`, `animate`, `whileHover`, `whileInView`, `exit`), in `[motionScroll]` and in `[motionStyle]`. See [SVG Line Drawing](#svg-line-drawing).
+- Fixed: SVG shapes (path, circle…) with styles in `initial`, such as `opacity: 0`, stayed at those values. The starting values are now written as attributes, which is how Motion animates SVG, so the animation shows.
 - Fixed: Motion's easing names (`'linear'`, `'easeOut'`, `'backOut'`, `'anticipate'`…) and easing functions were replaced by ease-in-out. They are now passed to Motion as given.
 - Fixed: `springSignal` following a value that changes every frame (pointer, drag) no longer jitters: the spring keeps its position and speed, and only its target moves.
 

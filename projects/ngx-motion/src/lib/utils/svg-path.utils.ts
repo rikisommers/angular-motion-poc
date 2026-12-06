@@ -52,15 +52,27 @@ export function applySvgPath(el: Element, values: { pathLength?: unknown; pathOf
 }
 
 /**
- * Motion only draws the dash when pathLength is part of the animation. When
- * only pathOffset or pathSpacing animate (a dash running round a circle), add
- * the values the element shows now, so the dash keeps its length.
+ * Prepares line-drawing keyframes for Motion:
+ * - Each animated key starts from what the shape shows now (Motion would read
+ *   the pathLength="1" attribute as the current value and jump).
+ * - Motion only draws the dash when pathLength is part of the animation, so
+ *   when only pathOffset or pathSpacing animate (a dash running round a
+ *   circle), the current values are held, and the dash keeps its length.
  */
 export function withSvgPathContext(target: unknown, keyframes: Record<string, unknown>): Record<string, unknown> {
   if (typeof SVGElement === 'undefined' || !(target instanceof SVGElement) || !keyframes || typeof keyframes !== 'object') return keyframes;
   if (!Object.keys(keyframes).some(isSvgPathKey)) return keyframes;
   const current = readSvgPath(target);
   const out = { ...keyframes };
+  // Motion reads the shape's pathLength attribute (always 1) as where the line
+  // is now, so a hover from 0 to 1 would jump. Start from what is drawn.
+  const defaults: Required<SvgPathValues> = { pathLength: 1, pathOffset: 0, pathSpacing: 1 };
+  for (const key of SVG_PATH_KEYS) {
+    const v = out[key];
+    if (v === undefined || Array.isArray(v)) continue;
+    const k = key as keyof SvgPathValues;
+    out[key] = [current[k] ?? defaults[k], v];
+  }
   // Held still: from and to are the same, so Motion doesn't animate them in
   const hold = (key: keyof SvgPathValues, fallback?: number) => {
     const v = current[key] ?? fallback;

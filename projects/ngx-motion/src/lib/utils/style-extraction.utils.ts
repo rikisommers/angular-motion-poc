@@ -102,6 +102,8 @@ function transformFunction(key: string, value: any): string {
   }
 }
 
+const kebab = (key: string) => key.replace(/[A-Z]/g, c => '-' + c.toLowerCase());
+
 /** A keyframe array's first value is the resting value to show before animating. */
 function firstFrame(value: any): any {
   return Array.isArray(value) ? value[0] : value;
@@ -111,12 +113,13 @@ function firstFrame(value: any): any {
  * Write styles to an element synchronously, translating Motion's shorthand
  * transform keys (x, y, rotate, scale, ...) into a CSS transform string.
  */
-export function applyInlineStyles(el: HTMLElement, styles: Record<string, any>): void {
+export function applyInlineStyles(el: HTMLElement | SVGElement, styles: Record<string, any>): void {
   if (!el?.style || !styles) return;
 
   const transforms: string[] = [];
   let rawTransform: string | undefined;
   let path: Record<string, unknown> | undefined;
+  const svgShape = typeof SVGElement !== 'undefined' && el instanceof SVGElement && !(el instanceof SVGSVGElement);
 
   for (const key of Object.keys(styles)) {
     const value = firstFrame(styles[key]);
@@ -126,7 +129,14 @@ export function applyInlineStyles(el: HTMLElement, styles: Record<string, any>):
     } else if (isSvgPathKey(key)) {
       (path ??= {})[key] = value;
     } else if (!TRANSFORM_KEYS.has(key)) {
-      (el.style as any)[key] = value;
+      if (svgShape && !key.startsWith('--')) {
+        // Motion animates an SVG shape's styles as attributes; an inline style
+        // here would outrank them and the animation would never show
+        el.style.removeProperty(kebab(key));
+        el.setAttribute(kebab(key), String(value));
+      } else {
+        (el.style as any)[key] = value;
+      }
     }
   }
 
