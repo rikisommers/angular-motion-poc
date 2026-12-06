@@ -45,6 +45,9 @@
         <a href="#reorder" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#reorder')">Reorder</a>
       </li>
       <li class="flex">
+        <a href="#gesture-variants" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#gesture-variants')">Gesture Variants</a>
+      </li>
+      <li class="flex">
         <a href="#values" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#values')">Motion Values</a>
       </li>
       <li class="flex">
@@ -89,7 +92,7 @@
 
     </ul>
 
-    <ul class="flex sticky top-24 flex-col gap-2 p-16 text-white">
+    <ul class="flex flex-col gap-2 p-16 text-white">
       <li class="flex">
         <h5 class="px-16 py-8 text-xs font-normal text-gray-400 uppercase">Gestures & Events</h5>
       </li>
@@ -107,7 +110,7 @@
     </ul>
 
 
-    <ul class="flex sticky top-24 flex-col gap-2 p-16 text-white">
+    <ul class="flex flex-col gap-2 p-16 text-white">
       <li class="flex">
         <h5 class="px-16 py-8 text-xs font-normal text-gray-400 uppercase">Utils</h5>
       </li>

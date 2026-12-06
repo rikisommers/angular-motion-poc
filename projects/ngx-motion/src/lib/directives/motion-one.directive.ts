@@ -43,6 +43,11 @@ function nearestMotionAncestor(el: Element, stop: Element): MotionOneDirective |
   return undefined;
 }
 
+/** Where transforms rest when nothing else says. */
+const NEUTRAL_TRANSFORMS: Record<string, number> = {
+  x: 0, y: 0, z: 0, scale: 1, scaleX: 1, scaleY: 1, rotate: 0, rotateX: 0, rotateY: 0, rotateZ: 0, skew: 0, skewX: 0, skewY: 0,
+};
+
 @Directive({
   selector: '[motionone]',
   standalone: true,
@@ -60,11 +65,12 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   @Input() exitDelay: number = MOTION_DEFAULTS.EXIT_DELAY;
   @Input() easing: string | number[] | { type: 'spring'; stiffness?: number; damping?: number } = MOTION_DEFAULTS.EASING;
   @Input() offset: string = MOTION_DEFAULTS.OFFSET;
-  @Input() whileHover: VariantWithTransition = {};
+  /** A style object, or a variant name: children with that variant animate too. */
+  @Input() whileHover: VariantWithTransition | string = {};
   @Input() staggerChildren: number = MOTION_DEFAULTS.STAGGER_CHILDREN;
   @Input() staggerDirection: number = MOTION_DEFAULTS.STAGGER_DIRECTION;
-  @Input() whileTap: VariantWithTransition = {};
-  @Input() whileFocus: VariantWithTransition = {};
+  @Input() whileTap: VariantWithTransition | string = {};
+  @Input() whileFocus: VariantWithTransition | string = {};
   @Input() whileInView: VariantWithTransition = {};
   @Input() runInView?: 'never' | 'once' | 'always';
   @Input() variants: { [key: string]: VariantWithTransition } = {};
@@ -632,7 +638,127 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   }
 
   private hasKeys(value: unknown): boolean {
+    if (typeof value === 'string') return value.length > 0;
     return !!value && typeof value === 'object' && Object.keys(value).length > 0;
+  }
+
+  /** Where this element rests when a gesture ends: its animate state, else its initial one. */
+  private restingState(): VariantWithTransition | string {
+    return this.hasKeys(this.animate) ? this.animate : this.initial;
+  }
+
+  /** Values from before any gesture changed them, for keys the resting state doesn't set. */
+  private gestureBase: Record<string, unknown> = {};
+
+  /** Remember what a gesture is about to change, if nothing else says where it rests. */
+  private captureGestureBase(gesture: VariantWithTransition | string) {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const rest = resolveVariant(this.restingState(), this.variants);
+    const style = getComputedStyle(this.el.nativeElement);
+    for (const key of Object.keys(extractStyleProperties(resolveVariant(gesture, this.variants)))) {
+      if (key in rest || key in this.gestureBase || key in NEUTRAL_TRANSFORMS) continue;
+      this.gestureBase[key] = style.getPropertyValue(key.replace(/[A-Z]/g, c => '-' + c.toLowerCase())) || (style as unknown as Record<string, string>)[key];
+    }
+  }
+
+  /**
+   * Where to go when a gesture ends: the resting state, plus (as in Framer
+   * Motion) neutral transforms and the earlier values of any other style the
+   * gesture changed. Without this, an element with only whileHover stayed in
+   * its hover state.
+   */
+  private restTarget(gesture: VariantWithTransition | string): VariantWithTransition | string {
+    const rest = this.restingState();
+    const resolved = resolveVariant(rest, this.variants);
+    const missing = Object.keys(extractStyleProperties(resolveVariant(gesture, this.variants))).filter(k => !(k in resolved));
+    if (!missing.length) return rest;
+    const out: VariantWithTransition = { ...resolved };
+    for (const key of missing) {
+      const value = key in NEUTRAL_TRANSFORMS ? NEUTRAL_TRANSFORMS[key] : this.gestureBase[key];
+      if (value !== undefined && value !== '') (out as Record<string, unknown>)[key] = value;
+    }
+    return out;
+  }
+
+  /** Gestures in progress on this element. */
+  private readonly activeGestures = new Set<'hover' | 'tap' | 'focus'>();
+
+  /** The gesture that shows: tap over focus over hover, as in Framer Motion. */
+  private topGesture(): { type: 'hover' | 'tap' | 'focus'; value: VariantWithTransition | string } | undefined {
+    const order: ['tap' | 'focus' | 'hover', VariantWithTransition | string][] = [['tap', this.whileTap], ['focus', this.whileFocus], ['hover', this.whileHover]];
+    const top = order.find(([type, value]) => this.activeGestures.has(type) && this.hasKeys(value));
+    return top && { type: top[0], value: top[1] };
+  }
+
+  private asVariant(v: VariantWithTransition | string): VariantWithTransition {
+    return resolveVariant(v, this.variants);
+  }
+
+  /** Start a gesture; it only shows if no stronger gesture is on. */
+  private beginGesture(type: 'hover' | 'tap' | 'focus', value: VariantWithTransition | string) {
+    this.activeGestures.add(type);
+    if (this.topGesture()?.type !== type) return;
+    this.captureGestureBase(value);
+    this.playAnimationToTarget(value, type);
+    this.propagateGesture(value, true);
+  }
+
+  /** End a gesture: fall back to one still on (hover under a released tap), else to rest. */
+  private endGesture(type: 'hover' | 'tap' | 'focus', value: VariantWithTransition | string) {
+    const wasTop = this.topGesture()?.type === type;
+    this.activeGestures.delete(type);
+    if (!wasTop) return;
+    const next = this.topGesture();
+    if (!next) {
+      this.playAnimationToTarget(this.restTarget(value));
+      this.propagateGesture(value, false);
+      return;
+    }
+    this.playAnimationToTarget({ ...this.asVariant(this.restTarget(value)), ...this.asVariant(next.value) }, next.type);
+    if (typeof next.value === 'string') this.propagateGesture(next.value, true, value);
+    else this.propagateGesture(value, false);
+  }
+
+  /** A pending staggered start from a parent's gesture, cancelled if the gesture ends first. */
+  private gestureTimer: any;
+
+  /**
+   * Pass a gesture's variant name down the tree (Framer Motion's variant
+   * propagation): while the parent is hovered, tapped or focused, every
+   * descendant with a variant of that name animates to it, then returns to
+   * where it rests. The parent's variant transition can stagger them
+   * (staggerChildren, delayChildren, staggerDirection).
+   */
+  private propagateGesture(label: VariantWithTransition | string, active: boolean, ended?: VariantWithTransition | string) {
+    if (typeof label !== 'string' || !label) return;
+    const transition = (resolveVariant(label, this.variants)?.transition ?? {}) as Record<string, number>;
+    // Stagger only on the way in, not when falling back from another gesture
+    const each = active && !ended ? transition['staggerChildren'] ?? 0 : 0;
+    const first = active && !ended ? transition['delayChildren'] ?? 0 : 0;
+    const children = this.motionChildren;
+    const reversed = (transition['staggerDirection'] ?? 1) < 0;
+    children.forEach((child, i) => {
+      const slot = reversed ? children.length - 1 - i : i;
+      const run = () => {
+        child.gestureTimer = undefined;
+        const endedHere = typeof ended === 'string' && !!child.variants?.[ended];
+        if (child.variants?.[label]) {
+          if (active) child.captureGestureBase(label);
+          if (!active) child.playAnimationToTarget(child.restTarget(label));
+          // Falling back to this gesture from another: undo what that one changed too
+          else if (endedHere) child.playAnimationToTarget({ ...child.asVariant(child.restTarget(ended!)), ...child.getVariant(label) });
+          else child.playAnimationToTarget(label);
+        } else if (active && endedHere) {
+          child.playAnimationToTarget(child.restTarget(ended!));
+        }
+        child.propagateGesture(label, active, ended);
+      };
+      child.cancelScheduled(child.gestureTimer);
+      child.gestureTimer = undefined;
+      const delay = first + slot * each;
+      if (delay > 0) child.gestureTimer = child.schedule(run, delay * 1000);
+      else run();
+    });
   }
 
   /**
@@ -680,7 +806,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   }
 
   onMouseEnter() {
-    if (Object.keys(this.whileHover).length > 0) {
+    if (this.hasKeys(this.whileHover)) {
       clearTimeout(this.hoverTimeout);
 
       // Check if we should allow this gesture (prevents aggressive rapid triggers)
@@ -697,12 +823,12 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
 
       // Animate to whileHover from current position
       // Motion One will automatically use current animated values as start
-      this.playAnimationToTarget(this.whileHover, 'hover');
+      this.beginGesture('hover', this.whileHover);
     }
   }
 
   onMouseLeave() {
-    if (Object.keys(this.whileHover).length > 0) {
+    if (this.hasKeys(this.whileHover)) {
       clearTimeout(this.hoverTimeout);
 
       // Cancel the hover gesture state tracking
@@ -711,17 +837,13 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
       // Animate back to initial/animate state from current position
       // Note: hoverTimeout is tracked separately and cleared in ngOnDestroy
       this.hoverTimeout = this.ngZone.runOutsideAngular(() => setTimeout(() => {
-        if (Object.keys(this.animate).length > 0) {
-          this.playAnimationToTarget(this.animate);
-        } else {
-          this.playAnimationToTarget(this.initial);
-        }
+        this.endGesture('hover', this.whileHover);
       }, 100));
     }
   }
 
   onPress(event: Event) {
-    if (Object.keys(this.whileTap).length > 0) {
+    if (this.hasKeys(this.whileTap)) {
       // Check if we should allow this gesture (prevents aggressive rapid triggers)
       if (!this.gestureService.shouldAllowGesture(this.elementId, 'tap')) {
         return;
@@ -731,7 +853,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
       this.gestureService.cancelGesture(this.elementId);
 
       // Animate to whileTap from current position
-      this.playAnimationToTarget(this.whileTap, 'tap');
+      this.beginGesture('tap', this.whileTap);
 
       if (isPlatformBrowser(this.platformId)) {
         const endEvent = event.type === 'mousedown' ? 'mouseup' : 'touchend';
@@ -742,11 +864,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
           this.gestureService.cancelGesture(this.elementId);
 
           // Animate back from current position
-          if (Object.keys(this.animate).length > 0) {
-            this.playAnimationToTarget(this.animate);
-          } else {
-            this.playAnimationToTarget(this.initial);
-          }
+          this.endGesture('tap', this.whileTap);
           window.removeEventListener(endEvent, endListener);
         };
         this.ngZone.runOutsideAngular(() => window.addEventListener(endEvent, endListener));
@@ -756,7 +874,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   }
 
   onFocus() {
-    if (Object.keys(this.whileFocus).length > 0) {
+    if (this.hasKeys(this.whileFocus)) {
       // Check if we should allow this gesture (prevents aggressive rapid triggers)
       if (!this.gestureService.shouldAllowGesture(this.elementId, 'focus')) {
         return;
@@ -766,21 +884,17 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
       this.gestureService.cancelGesture(this.elementId);
 
       // Animate to whileFocus from current position
-      this.playAnimationToTarget(this.whileFocus, 'focus');
+      this.beginGesture('focus', this.whileFocus);
     }
   }
 
   onBlur() {
-    if (Object.keys(this.whileFocus).length > 0) {
+    if (this.hasKeys(this.whileFocus)) {
       // Cancel the focus gesture state
       this.gestureService.cancelGesture(this.elementId);
 
       // Animate back from current position
-      if (Object.keys(this.animate).length > 0) {
-        this.playAnimationToTarget(this.animate);
-      } else {
-        this.playAnimationToTarget(this.initial);
-      }
+      this.endGesture('focus', this.whileFocus);
     }
   }
 

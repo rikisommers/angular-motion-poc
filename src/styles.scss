@@ -352,3 +352,20 @@ body {
 .vt-instant::view-transition-new(*) {
   animation: none;
 }
+
+/* Scrollbars: thin and dark, to match the site (the default light track stood out) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2e2e2e transparent;
+}
+/* Safari, which doesn't support scrollbar-color yet */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #2e2e2e;
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: #444; }
+::-webkit-scrollbar-corner { background: transparent; }

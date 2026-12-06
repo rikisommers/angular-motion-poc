@@ -41,6 +41,12 @@ module.exports = function (config) {
         flags: ['--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
           '--disable-gpu-vsync', '--disable-frame-rate-limit'],
       },
+      // The same for CI (GitHub's Linux runners need Chrome's sandbox off)
+      ChromeHeadlessCI: {
+        base: 'ChromeHeadless',
+        flags: ['--no-sandbox', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
+          '--disable-gpu-vsync', '--disable-frame-rate-limit'],
+      },
     },
     restartOnFileChange: true
   });

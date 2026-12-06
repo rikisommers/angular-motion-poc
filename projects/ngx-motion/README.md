@@ -156,6 +156,23 @@ export class VariantsExample {
 }
 ```
 
+### Gesture Variants
+Give `whileHover`, `whileTap` or `whileFocus` a variant name instead of styles, and it passes down: while the parent is hovered, every motion child with a variant of that name animates to it (as in Framer Motion). One hover, many parts:
+
+```html
+<a motionone whileHover="hover" whileTap="press"
+   [variants]="{ hover: { y: -4, transition: { staggerChildren: 0.04 } }, press: { scale: 0.97 } }">
+  <div motionone initial="rest" [variants]="{ rest: { rotate: 0 }, hover: { rotate: -15, scale: 1.1 } }">★</div>
+  <span motionone initial="rest" [variants]="{ rest: { scaleX: 0 }, hover: { scaleX: 1 } }"></span>
+  <span motionone initial="rest" [variants]="{ rest: { x: 0 }, hover: { x: 6 } }">→</span>
+</a>
+```
+
+- Children without that variant are left alone; grandchildren get it through their own parent.
+- The parent's variant transition can stagger them: `staggerChildren`, `delayChildren`, `staggerDirection`.
+- When the gesture ends, everything returns to its `animate` state, else its `initial` one. Values only a gesture sets return to neutral (`x: 0`, `scale: 1`…) or to what they were before.
+- Gestures layer: tap over focus over hover. Release a press while still hovering and it goes back to the hover state.
+
 ### Conditional Animation with motionIf
 ```html
 <button (click)="isVisible = !isVisible">Toggle</button>
@@ -581,6 +598,7 @@ The directives work seamlessly with Angular's new control flow syntax:
 | `<motion.div>` | `<div motionone>` |
 | `initial` / `animate` / `exit` props | `[initial]` / `[animate]` / `[exit]` inputs |
 | `whileHover` / `whileTap` / `whileFocus` | `[whileHover]` / `[whileTap]` / `[whileFocus]` |
+| `whileHover="hover"` passed down to children's `variants` | `whileHover="hover"` with `[variants]` on the children |
 | `whileInView`, `viewport={{ once: true }}` | `[whileInView]`, `runInView="once"` |
 | `variants` + `staggerChildren` | `[variants]` + `[transition]="{ staggerChildren }"` |
 | `transition={{ type: 'spring' }}` | `[transition]="{ type: 'spring' }"` |
@@ -626,6 +644,11 @@ A lot of animation is plain CSS now, and where CSS is enough it is the better ch
 **Use CSS for** hover and focus styling, simple enter animations, looping decorations and fixed-length transitions. **Use ngx-motion for** gestures and pointer effects, interruptible springs, exits from `@if` and `@for`, scroll triggers, and layout animations inside a page. For full-page route changes, View Transitions are often the better tool (the demo's Route Transitions examples use them).
 
 ## Changelog
+
+**2.7.0**
+- Gesture variants: `whileHover`, `whileTap` and `whileFocus` take a variant name that passes down to children with that variant, with `staggerChildren` / `delayChildren` from the parent's variant. See [Gesture Variants](#gesture-variants).
+- Gestures layer like Framer Motion's: tap over focus over hover. Releasing a press while hovering goes back to the hover state, not to rest.
+- Fixed: an element with only `whileHover` (or tap or focus) and no `initial` or `animate` stayed in its gesture state after the gesture ended. Its values now return to neutral (`x: 0`, `scale: 1`…) or to what they were before.
 
 **2.6.0**
 - `injectAnimate()`: animate elements, number signals and sequences from TypeScript, with Motion's `stagger()`. Scoped to the component and stopped when it's destroyed. See [Animate from Code](#animate-from-code).

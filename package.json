@@ -15,6 +15,7 @@
     "build": "ng build",
     "postbuild": "node scripts/seo-files.mjs",
     "build:lib": "ng build ngx-motion",
+    "test:lib": "ng test ngx-motion --watch=false --browsers=ChromeHeadlessSteady",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:ng-motion-poc": "node dist/ng-motion-poc/server/server.mjs",
