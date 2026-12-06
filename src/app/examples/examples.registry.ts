@@ -9,6 +9,8 @@ export const EXAMPLES: ReadonlyArray<{ path: string; title: string }> = [
   { path: '/examples/scroll', title: 'Scroll-Linked' },
   { path: '/examples/pointer', title: 'Pointer' },
   { path: '/examples/drag', title: 'Drag' },
+  { path: '/examples/gestures', title: 'Pan & Swipe' },
+  { path: '/examples/reorder', title: 'Reorder' },
   { path: '/examples/basic', title: 'Basic Animation' },
   { path: '/examples/hover', title: 'Hover Effects' },
   { path: '/examples/text-animation', title: 'Text Animation' },

@@ -21,6 +21,18 @@ export interface DragInfo {
 const SETTLE = { type: 'spring', stiffness: 380, damping: 38 };
 
 /**
+ * Settings another directive on the same element can impose (e.g. a reorder
+ * item fixes the axis and always settles back to its slot).
+ * @internal
+ */
+export interface DragOverrides {
+  axis?: 'x' | 'y' | 'both';
+  constraints?: DragBounds;
+  elastic?: number;
+  momentum?: boolean;
+}
+
+/**
  * Drag with constraints, elastic edges, momentum and snap points.
  *
  *   <div motionDrag>free drag</div>
@@ -72,6 +84,12 @@ export class MotionDragDirective {
   private readonly zone = inject(NgZone);
   private settle?: { stop(): void; then(fn: () => void): Promise<void> };
   private raf = 0;
+  /** Offset when the current drag started, and its limits (both in offset space). */
+  private start = { x: 0, y: 0 };
+  private limits: Required<DragBounds> = { top: -Infinity, left: -Infinity, right: Infinity, bottom: Infinity };
+
+  /** @internal Set by directives that build on drag (see DragOverrides). */
+  readonly overrides = signal<DragOverrides>({});
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -81,7 +99,7 @@ export class MotionDragDirective {
   }
 
   touchAction() {
-    const axis = this.motionDrag();
+    const axis = this.axis();
     return this.dragDisabled() ? null : axis === 'x' ? 'pan-y' : axis === 'y' ? 'pan-x' : 'none';
   }
 
@@ -90,8 +108,23 @@ export class MotionDragDirective {
     this.zone.runOutsideAngular(() => this.glide({ x, y }, transition, { x: 0, y: 0 }));
   }
 
-  private axisX() { return this.motionDrag() !== 'y'; }
-  private axisY() { return this.motionDrag() !== 'x'; }
+  /**
+   * The element's resting place moved by (dx, dy) in the layout (e.g. it was
+   * moved in the DOM mid-drag). Shift the offset the other way so it stays
+   * where it is on screen, under the pointer.
+   */
+  rebase(dx: number, dy: number) {
+    if (!dx && !dy) return;
+    this.start = { x: this.start.x - dx, y: this.start.y - dy };
+    const x = this._x() - dx, y = this._y() - dy;
+    this._x.set(x); this._y.set(y);
+    this.motion.animate(this.el, { x, y }, { duration: 0 });
+    if (this._dragging()) this.limits = this.bounds();
+  }
+
+  private axis() { return this.overrides().axis ?? this.motionDrag(); }
+  private axisX() { return this.axis() !== 'y'; }
+  private axisY() { return this.axis() !== 'x'; }
 
   /** The offset actually on screen (mid-animation included). */
   private read() {
@@ -121,7 +154,7 @@ export class MotionDragDirective {
   }
 
   private bounds(): Required<DragBounds> {
-    const c = this.dragConstraints();
+    const c = this.overrides().constraints ?? this.dragConstraints();
     const none = { top: -Infinity, left: -Infinity, right: Infinity, bottom: Infinity };
     if (!c) return none;
     if (c === 'parent' || c instanceof Element) {
@@ -142,7 +175,7 @@ export class MotionDragDirective {
   }
 
   private elastic(v: number, min: number, max: number) {
-    const e = this.dragElastic();
+    const e = this.overrides().elastic ?? this.dragElastic();
     if (v < min) return min + (v - min) * e;
     if (v > max) return max + (v - max) * e;
     return v;
@@ -150,7 +183,7 @@ export class MotionDragDirective {
 
   private target(pos: number, v: number, min: number, max: number, snap: number[] | undefined) {
     // Where a throw would carry it (as a decaying glide), then held inside the bounds
-    const projected = this.dragMomentum() ? pos + v * 0.2 : pos;
+    const projected = (this.overrides().momentum ?? this.dragMomentum()) ? pos + v * 0.2 : pos;
     if (snap?.length) {
       const within = snap.filter(s => s >= min && s <= max);
       const points = within.length ? within : snap;
@@ -159,8 +192,8 @@ export class MotionDragDirective {
     return Math.min(max, Math.max(min, projected));
   }
 
-  private info(start: { x: number; y: number }, velocity: { x: number; y: number }): DragInfo {
-    const x = this._x(), y = this._y();
+  private info(velocity: { x: number; y: number }): DragInfo {
+    const x = this._x(), y = this._y(), start = this.start;
     return { x, y, offset: { x: x - start.x, y: y - start.y }, velocity };
   }
 
@@ -172,8 +205,7 @@ export class MotionDragDirective {
     };
 
     let pointer: number | null = null;
-    let origin = { x: 0, y: 0 }, start = { x: 0, y: 0 }, last = { x: 0, y: 0, t: 0 }, velocity = { x: 0, y: 0 };
-    let bounds = this.bounds();
+    let origin = { x: 0, y: 0 }, last = { x: 0, y: 0, t: 0 }, velocity = { x: 0, y: 0 };
     let moved = false;
     let swallowClick = false;
 
@@ -194,7 +226,7 @@ export class MotionDragDirective {
       const now = this.read();
       this._x.set(now.x); this._y.set(now.y);
       origin = { x: e.clientX, y: e.clientY };
-      start = { x: now.x, y: now.y };
+      this.start = { x: now.x, y: now.y };
       last = { x: e.clientX, y: e.clientY, t: e.timeStamp };
       velocity = { x: 0, y: 0 };
     });
@@ -207,10 +239,10 @@ export class MotionDragDirective {
       if (!moved) {
         if (Math.hypot(dx, dy) < this.dragThreshold()) return;
         moved = true;
-        bounds = this.bounds();
+        this.limits = this.bounds();
         el.setPointerCapture(e.pointerId);
         this._dragging.set(true);
-        this.dragStart.emit(this.info(start, velocity));
+        this.dragStart.emit(this.info(velocity));
       }
       const dt = Math.max(1, e.timeStamp - last.t) / 1000;
       // Smoothed pointer velocity
@@ -219,11 +251,12 @@ export class MotionDragDirective {
         y: velocity.y * 0.2 + ((e.clientY - last.y) / dt) * 0.8,
       };
       last = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+      const start = this.start, bounds = this.limits;
       set(
         this.axisX() ? this.elastic(start.x + dx, bounds.left, bounds.right) : start.x,
         this.axisY() ? this.elastic(start.y + dy, bounds.top, bounds.bottom) : start.y,
       );
-      this.dragMove.emit(this.info(start, velocity));
+      this.dragMove.emit(this.info(velocity));
     });
     const end = (e: PointerEvent) => {
       if (e.pointerId !== pointer) return;
@@ -236,7 +269,7 @@ export class MotionDragDirective {
       if (!this.axisX()) velocity.x = 0;
       if (!this.axisY()) velocity.y = 0;
       this._dragging.set(false);
-      const snap = this.dragSnap();
+      const snap = this.dragSnap(), bounds = this.limits, start = this.start;
       const x = this.target(this._x(), velocity.x, bounds.left, bounds.right, this.axisX() ? snap?.x : undefined);
       const y = this.target(this._y(), velocity.y, bounds.top, bounds.bottom, this.axisY() ? snap?.y : undefined);
       this.glide({ x, y }, this.dragTransition(), velocity);

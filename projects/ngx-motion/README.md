@@ -52,6 +52,8 @@ export class CardComponent {}
 - **Scroll-linked values:** `[motionScroll]` maps scroll progress to styles (parallax, progress bars, pinned sections) and exposes `progress()` and `velocity()` signals.
 - **Pointer motion:** `motionMagnetic`, `motionTilt` and `motionFollowPointer` for magnetic buttons, 3D tilt cards and cursor followers, on springs.
 - **Drag:** `motionDrag` with constraints, elastic edges, momentum and snap points (carousels, sliders, card stacks).
+- **Pan and swipe:** `motionPan` reports pointer movement and swipe directions, with `whilePan` styles.
+- **Reorder:** `motionReorderGroup` and `motionReorderItem` for drag-to-reorder lists, with keyboard support.
 - **Exit animations:** `*motionIf` and `*motionPresence` keep elements in the DOM until their exit animation finishes. If shown again mid-exit, they animate back in.
 - **Variants:** named, reusable animation states.
 - **Timelines:** sequence several steps on one element.
@@ -286,6 +288,46 @@ Outputs: `dragStart`, `dragMove` and `dragEnd`, each with `{ x, y, offset, veloc
 
 The click that ends a drag is swallowed, so links inside a draggable don't open by accident. It sets `touch-action` for the axis (dragging along x still lets the page scroll vertically on touch screens). Don't give the dragged element a CSS transform of its own; wrap it instead.
 
+### Pan and Swipe
+`motionPan` reports pointer movement without moving the element, like Framer Motion's `onPan` and `whilePan`. Use it to drive your own effects, or for swipe gestures.
+
+```html
+<!-- Pan: offset, delta, velocity and point -->
+<div motionPan [whilePan]="{ scale: 0.97 }" (pan)="offset.set($event.offset)" (panEnd)="offset.set({ x: 0, y: 0 })">…</div>
+
+<!-- Swipe: fires on release with 'left' | 'right' | 'up' | 'down' -->
+<div motionPan="x" (swipe)="$event.direction === 'left' ? next() : prev()">…</div>
+```
+
+| Input | Default | What it does |
+|---|---|---|
+| `motionPan` | both | Axis: `'x'`, `'y'` or both. One axis lets the other scroll on touch screens |
+| `whilePan` | none | Styles while panning. On release, transforms return to neutral and other styles to what they were |
+| `panThreshold` | 3 | Pixels to move before a pan starts, so clicks inside still work |
+| `swipeDistance` | 50 | A pan this long along its main axis is a swipe |
+| `swipeVelocity` | 500 | A flick this fast (px/s) is a swipe, even if short |
+
+Outputs: `panStart`, `pan`, `panEnd` (each `{ point, delta, offset, velocity }`) and `swipe` (the same plus `direction`). Signal: `panning()`. The element gets the `motion-panning` class while panning.
+
+### Reorder
+Drag-to-reorder lists, like Framer Motion's `Reorder.Group` and `Reorder.Item`. The order is two-way bound, so your array updates as you drag, and the other items glide into their new places.
+
+```html
+<ul [(motionReorderGroup)]="tasks" (reorderEnd)="save($event)">
+  @for (task of tasks(); track task) {
+    <li [motionReorderItem]="task" tabindex="0">{{ task }}</li>
+  }
+</ul>
+
+<!-- Horizontal -->
+<div [(motionReorderGroup)]="colors" reorderAxis="x">…</div>
+```
+
+- `motionReorderGroup`: the values in order (a signal, bound with `[( )]`), `reorderAxis` (`'y'` by default), `reorderTransition` (the spring the others move on) and `reorderEnd` (the order after a drag or key move).
+- `motionReorderItem`: the item's value. It drags along the group's axis and springs into its slot on release. It accepts `dragTransition` and `dragDisabled`, and emits `dragStart`, `dragMove` and `dragEnd`.
+- Keyboard: on a focused item (give it `tabindex="0"`), Alt + arrow keys move it one place.
+- Track items by identity in `@for` (not `$index`) so elements move with their values. Items can be different sizes.
+
 ## Angular Control Flow Integration
 
 Angular's control flow (`@if`, `@for`, etc.) removes elements immediately from the DOM when conditions change. To support exit animations, `@hilux/ngx-motion` provides structural directives that manage the animation lifecycle.
@@ -376,12 +418,16 @@ The directives work seamlessly with Angular's new control flow syntax:
 | `<AnimatePresence>` | `*motionIf` or `*motionPresence` |
 | `useScroll` + `useTransform` | `[motionScroll]` |
 | `drag`, `dragConstraints`, `dragElastic`, `dragMomentum` | `motionDrag`, `dragConstraints`, `dragElastic`, `dragMomentum` |
+| `onPan`, `whilePan` | `motionPan` with `(pan)`, `[whilePan]` |
+| `<Reorder.Group values onReorder>` / `<Reorder.Item value>` | `[(motionReorderGroup)]` / `[motionReorderItem]` |
 
 ## Changelog
 
-**Unreleased**
+**2.1.0**
+- New `motionPan` directive: pan events with offset, delta and velocity, `whilePan` styles, and `swipe` with a direction. See [Pan and Swipe](#pan-and-swipe).
+- New drag-to-reorder lists: `motionReorderGroup` and `motionReorderItem`, with two-way bound order and keyboard support. See [Reorder](#reorder).
 - New pointer directives: `motionMagnetic`, `motionTilt` and `motionFollowPointer`. See [Pointer Motion](#pointer-motion).
-- New `motionDrag` directive: drag with constraints, elastic edges, momentum and snap points. See [Drag](#drag).
+- New `motionDrag` directive: drag with constraints, elastic edges, momentum, snap points, `moveTo()` and `rebase()`. See [Drag](#drag).
 - New `motionScroll` directive for scroll-linked values: keyframes mapped to scroll progress, plus `progress()` and `velocity()` signals. See [Scroll-Linked Values](#scroll-linked-values).
 - A `runInView` element nested inside another motion parent now plays its own children when it scrolls into view. Before, only the element itself animated (so, for example, split-text letters inside an in-view group never appeared).
 
