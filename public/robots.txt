@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://rikisommers.github.io/angular-motion-poc/sitemap.xml
