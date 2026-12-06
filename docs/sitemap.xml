@@ -2,16 +2,35 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://rikisommers.github.io/angular-motion-poc/</loc></url>
   <url><loc>https://rikisommers.github.io/angular-motion-poc/docs</loc></url>
-  <url><loc>https://rikisommers.github.io/angular-motion-poc/examples</loc></url>
   <url><loc>https://rikisommers.github.io/angular-motion-poc/templates</loc></url>
   <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/launch</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/agent</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/app</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/desk</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/board</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/canvas</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/album</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/shop</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/shop/p/bud-bottle</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/shop/p/deep-bowl</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/shop/p/dinner-plate</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/shop/p/espresso-cup</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/shop/p/morning-mug</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/shop/p/oval-vase</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/shop/p/pouring-jug</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/shop/p/serving-bowl</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/shop/p/side-plate</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/shop/p/storage-jar</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/shop/p/tall-vase</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/shop/p/tea-cup</loc></url>
   <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/studio</loc></url>
   <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/studio/about</loc></url>
   <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/studio/contact</loc></url>
-  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/studio/work/tidewater</loc></url>
-  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/studio/work/ledger-lane</loc></url>
   <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/studio/work/atlas-field</loc></url>
   <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/studio/work/halden-house</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/studio/work/ledger-lane</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/templates/studio/work/tidewater</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/examples</loc></url>
   <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/basic</loc></url>
   <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/hover</loc></url>
   <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/text-animation</loc></url>
@@ -27,7 +46,17 @@
   <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/presence</loc></url>
   <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/dynamic-list</loc></url>
   <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/in-view</loc></url>
-  <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/showcase</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/scroll</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/pointer</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/drag</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/gestures</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/reorder</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/layout</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/routing/activity</loc></url>
   <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/routing/overview</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/routing/settings</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/routing-page/activity</loc></url>
   <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/routing-page/overview</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/routing-page/settings</loc></url>
+  <url><loc>https://rikisommers.github.io/angular-motion-poc/examples/showcase</loc></url>
 </urlset>

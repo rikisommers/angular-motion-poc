@@ -1,6 +1,6 @@
 # ngx-motion
 
-> ngx-motion (npm: @hilux/ngx-motion) is an Angular animation library with a Framer Motion-style declarative API. Add the `motionone` directive to any element and set `[initial]`, `[animate]` and `[exit]` states as plain objects. It supports spring physics, hover/tap/focus gestures (`whileHover`, `whileTap`, `whileFocus`), staggered children (`staggerChildren`), scroll-triggered animation (`runInView`, `whileInView`), exit animations (`*motionIf`, `*motionPresence`), variants and timelines. Built on Motion (motion.dev). Requires Angular 22+ and motion 12–14; use @hilux/ngx-motion@1 for Angular 19.
+> ngx-motion (npm: @hilux/ngx-motion) is an Angular animation library with a Framer Motion-style declarative API. Add the `motionone` directive to any element and set `[initial]`, `[animate]` and `[exit]` states as plain objects. It supports spring physics, hover/tap/focus gestures (`whileHover`, `whileTap`, `whileFocus`), staggered children (`staggerChildren`), scroll-triggered animation (`runInView`, `whileInView`), exit animations (`*motionIf`, `*motionPresence`), variants and timelines. It also has scroll-linked values (`motionScroll`), pointer effects (`motionMagnetic`, `motionTilt`, `motionFollowPointer`), drag (`motionDrag`), pan and swipe (`motionPan`), drag-to-reorder lists (`motionReorderGroup`, `motionReorderItem`) and layout animations (`motionLayout`, `motionLayoutId`). Built on Motion (motion.dev). Requires Angular 22+ and motion 12–14; use @hilux/ngx-motion@1 for Angular 19.
 
 Install: `npm install @hilux/ngx-motion motion`, then add `MotionOneDirective` to a standalone component's `imports`.
 
@@ -16,8 +16,8 @@ Install: `npm install @hilux/ngx-motion motion`, then add `MotionOneDirective` t
 
 ## Docs
 
-- [Documentation](https://rikisommers.github.io/angular-motion-poc/docs): installation, inputs, transitions, variants, stagger, timelines and exit animations
-- [README](https://github.com/rikisommers/angular-motion-poc/blob/main/README.md): full API reference, FAQ, Framer Motion comparison and 1.x → 2.0 upgrade notes
+- [Documentation](https://rikisommers.github.io/angular-motion-poc/docs): installation, inputs, transitions, variants, stagger, timelines, exit animations, scroll, pointer, drag, pan, reorder and layout animations, and when plain CSS is enough
+- [README](https://github.com/rikisommers/angular-motion-poc/blob/main/README.md): full API reference, FAQ, Framer Motion comparison, CSS comparison and upgrade notes
 - [npm package](https://www.npmjs.com/package/@hilux/ngx-motion)
 
 ## Examples
@@ -37,15 +37,28 @@ Install: `npm install @hilux/ngx-motion motion`, then add `MotionOneDirective` t
 - [Exit animations](https://rikisommers.github.io/angular-motion-poc/examples/presence): Animate elements out before Angular removes them, using ngx-motion *motionIf. Toggling back mid-exit animates them in again.
 - [Dynamic list](https://rikisommers.github.io/angular-motion-poc/examples/dynamic-list): Animate items in and out as an Angular @for list changes, with ngx-motion enter and exit animations.
 - [Scroll-triggered animation](https://rikisommers.github.io/angular-motion-poc/examples/in-view): Play animations when elements scroll into view in Angular with ngx-motion runInView: once, or every time they re-enter.
+- [Scroll-linked animation](https://rikisommers.github.io/angular-motion-poc/examples/scroll): Scroll-linked animation in Angular with ngx-motion motionScroll: progress bars, parallax and pinned sections driven by scroll position.
+- [Magnetic, tilt and cursor follow](https://rikisommers.github.io/angular-motion-poc/examples/pointer): Pointer-driven animation in Angular with ngx-motion: magnetic buttons, 3D tilt cards with glare, and elements that follow the cursor on a spring.
+- [Drag](https://rikisommers.github.io/angular-motion-poc/examples/drag): Drag in Angular with ngx-motion motionDrag: constraints, elastic edges, momentum and snap points for carousels and sliders.
+- [Pan & Swipe](https://rikisommers.github.io/angular-motion-poc/examples/gestures): Pan and swipe gestures in Angular with ngx-motion motionPan: offset, delta and velocity events, whilePan styles and swipe directions.
+- [Reorder](https://rikisommers.github.io/angular-motion-poc/examples/reorder): Drag-to-reorder lists in Angular with ngx-motion: two-way bound order, items that glide into place, variable sizes and keyboard support.
+- [Layout](https://rikisommers.github.io/angular-motion-poc/examples/layout): Layout animations in Angular with ngx-motion: motionLayout glides elements to their new place after any layout change, and motionLayoutId makes shared-element transitions like sliding tab pills.
+- [Route transitions: elements](https://rikisommers.github.io/angular-motion-poc/examples/routing/activity): Animated route transitions in Angular with ngx-motion: a canDeactivate guard staggers each page's elements out before the router swaps it, and the next page's elements stagger in.
+- [Route transitions: page](https://rikisommers.github.io/angular-motion-poc/examples/routing-page/activity): Page transitions in Angular with ngx-motion: a canDeactivate guard holds navigation while the page container animates out under a cover panel, the router swaps routes, then the new page is revealed and its elements stagger in.
 - [Showcase](https://rikisommers.github.io/angular-motion-poc/examples/showcase): One scene combining everything ngx-motion does in Angular: nested stagger, per-letter springs, hover and tap gestures, animated selection and exit-then-replay.
-- [Route transitions: elements](https://rikisommers.github.io/angular-motion-poc/examples/routing/overview): Page elements stagger out before the router swaps the page (canDeactivate guard), and the next page's elements stagger in.
-- [Route transitions: page](https://rikisommers.github.io/angular-motion-poc/examples/routing-page/overview): A canDeactivate guard holds navigation while the page container animates out under a cover panel; the router swaps routes, then the new page is revealed and its elements stagger in.
 
-## Templates (Pro preview)
+## Templates
 
-- [Templates](https://rikisommers.github.io/angular-motion-poc/templates): Animated Angular page templates, drop-in sections (heroes, pricing, FAQ, testimonials, CTAs, footers) and text-effect components built with ngx-motion.
-- [Launch template](https://rikisommers.github.io/angular-motion-poc/templates/launch): Complete SaaS landing page: masked hero reveal, logo wall, bento features, pricing switch, testimonial marquee, FAQ accordion and footer.
-- [Studio template](https://rikisommers.github.io/angular-motion-poc/templates/studio): Multi-page agency site: curtain route transitions (canDeactivate guard), project index with hover preview, case studies, about and an animated contact brief.
+- [Templates](https://rikisommers.github.io/angular-motion-poc/templates): ngx-motion Pro preview: animated Angular page templates, drop-in sections (heroes, pricing, FAQ, testimonials) and text-effect components.
+- [Launch: SaaS landing template](https://rikisommers.github.io/angular-motion-poc/templates/launch): Launch, an animated SaaS landing page template for Angular built with ngx-motion: masked hero reveal, bento features, pricing switch, testimonial marquee and FAQ.
+- [Agent: AI product landing template](https://rikisommers.github.io/angular-motion-poc/templates/agent): Agent, an AI product landing page template for Angular built with ngx-motion: a live chat demo, cursor-following light, magnetic buttons, 3D tilt cards, swipe-to-approve cards and a draggable carousel.
+- [App: mobile app launch template](https://rikisommers.github.io/angular-motion-poc/templates/app): App, a mobile app launch page template for Angular built with ngx-motion: a phone with swipeable flashcards, a pinned scroll story whose phone turns as you scroll, a velocity marquee and a draggable screen tour.
+- [Desk: playful portfolio template](https://rikisommers.github.io/angular-motion-poc/templates/desk): Desk, a playful portfolio template for Angular built with ngx-motion: a desk of things you can drag and throw, scroll-driven horizontal work, tilt cards, a draggable quote carousel and a magnetic contact link.
+- [Board: kanban template](https://rikisommers.github.io/angular-motion-poc/templates/board): Board, a kanban task board template for Angular built with ngx-motion: cards lift and tilt as you drag them, the others glide aside across columns, and they fly into place on release.
+- [Canvas: infinite gallery template](https://rikisommers.github.io/angular-motion-poc/templates/canvas): Canvas, an infinite gallery template for Angular built with ngx-motion: an endless grid you pan in any direction, and works that fly from their tile into a detail view.
+- [Album: photo library template](https://rikisommers.github.io/angular-motion-poc/templates/album): Album, a photo library template for Angular built with ngx-motion: filters and grid sizes re-flow with layout animations, and photos grow out of the grid into a lightbox and fly back.
+- [Shop: e-commerce template](https://rikisommers.github.io/angular-motion-poc/templates/shop): Shop, an e-commerce template for Angular built with ngx-motion: a catalog that re-flows as you filter, product images that carry over between pages, add to cart that flies to the cart, and a cart drawer.
+- [Studio: agency template](https://rikisommers.github.io/angular-motion-poc/templates/studio): Studio, a multi-page agency and portfolio template for Angular built with ngx-motion: curtain route transitions, project index with hover preview, case studies and an animated contact form.
 
 ## Optional
 
