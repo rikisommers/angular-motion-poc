@@ -129,6 +129,24 @@ export class DocsInteractionComponent {
       example: '/examples/reorder',
     },
     {
+      id: 'gesture-variants', title: 'Gesture Variants', since: '2.7',
+      intro: 'Give whileHover, whileTap or whileFocus a variant name instead of styles and it passes down: while the parent is hovered, every motion child with a variant of that name animates to it. One hover, many parts, each with its own motion, optionally staggered.',
+      code: `<a motionone whileHover="hover" whileTap="press"
+   [variants]="{ hover: { y: -4, transition: { staggerChildren: 0.04 } }, press: { scale: 0.97 } }">
+  <div motionone initial="rest"
+       [variants]="{ rest: { rotate: 0 }, hover: { rotate: -15, scale: 1.1 } }">★</div>
+  <span motionone initial="rest"
+        [variants]="{ rest: { x: 0 }, hover: { x: 6 } }">→</span>
+</a>`,
+      api: [
+        ['whileHover="name"', 'Also whileTap and whileFocus. Children with a variant of that name animate to it.'],
+        ['Stagger', 'staggerChildren, delayChildren and staggerDirection in the parent variant\'s transition.'],
+        ['Ending', 'Back to animate, else initial; values only the gesture set go back to neutral or what they were.'],
+        ['Layering', 'Tap over focus over hover: release a press while hovering and it returns to the hover state.'],
+      ],
+      example: '/examples/hover',
+    },
+    {
       id: 'values', title: 'Motion Values', since: '2.4',
       intro: 'Values that change every frame, as Angular signals (Framer Motion\'s useMotionValue, useTransform, useSpring, useVelocity and useScroll). Read one in a template like any signal, or bind it with [motionStyle], which writes each change straight to the element so nothing re-renders while it moves.',
       code: `readonly drag = motionSignal(0);

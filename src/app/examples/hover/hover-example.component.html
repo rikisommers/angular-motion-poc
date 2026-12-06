@@ -1,12 +1,13 @@
 <div class="p-8 h-screen">
   <block-example
     title="Hover Effects"
-    description="Different hover animations and interactions."
+    description="Hover animations, and one hover that moves many parts: whileHover=&quot;hover&quot; passes the variant name down to children."
     [showBreadcrumbs]="true"
     [exampleTitle]="'Hover Effects'"
     [codeString]="codeExample"
   >
-    <div content class="flex gap-16 justify-center items-center">
+    <div content class="flex flex-col gap-[48px] items-center">
+    <div class="flex gap-16 justify-center items-center">
       <div
         motionone
         [initial]="{ scale: 1, rotate: 0 }"
@@ -39,6 +40,27 @@
         [transition]="{ duration: 0.3, ease: 'easeInOut' }"
         class="w-[64px] h-[64px] rounded-lg cursor-pointer"
       ></div>
+    </div>
+
+    <!-- One hover, many parts: the card's variant name passes down to its children -->
+    <div class="flex flex-col items-center gap-[12px]">
+      <a href="#" (click)="$event.preventDefault()" class="hover-card no-underline flex items-center gap-[16px] w-[340px] p-[16px] rounded-2xl bg-[#222] border border-white/[0.08] cursor-pointer"
+        motionone whileHover="hover" whileTap="press" [variants]="card">
+        <div class="card-icon flex items-center justify-center w-[48px] h-[48px] rounded-xl bg-yellow-300 text-black text-[22px]"
+          motionone initial="rest" [variants]="icon">★</div>
+        <div class="flex flex-col gap-[4px] flex-1 min-w-0">
+          <span class="text-sm font-semibold text-gray-100">Starred projects</span>
+          <span class="card-line block h-[2px] w-full bg-yellow-300 origin-left" motionone initial="rest" [variants]="line"></span>
+          <span class="flex gap-[4px] pt-[4px]">
+            @for (d of [0, 1, 2, 3]; track d) {
+              <span class="card-dot w-[6px] h-[6px] rounded-full bg-gray-500" motionone initial="rest" [variants]="dot"></span>
+            }
+          </span>
+        </div>
+        <span class="card-arrow text-gray-300 text-[20px]" motionone initial="rest" [variants]="arrow">→</span>
+      </a>
+      <p class="text-xs text-gray-400 m-0">whileHover="hover" on the card; each part has its own "hover" variant.</p>
+    </div>
     </div>
   </block-example>
 </div>
