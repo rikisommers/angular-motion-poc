@@ -53,6 +53,10 @@
           <a routerLink="/examples/draw" routerLinkActive="active"
           class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Line Drawing</a>
         </li>
+        <li class="flex">
+          <a routerLink="/examples/animate-code" routerLinkActive="active"
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Animate from Code</a>
+        </li>
       </ul>
 
       <ul class="flex sticky top-24 flex-col gap-2 p-16 text-white">
@@ -388,6 +392,21 @@
               motionone [initial]="{ pathLength: 0 }" [animate]="{ pathLength: [0, 1, 1, 0] }"
               [transition]="{ duration: 3.2, times: [0, 0.45, 0.7, 1], ease: 'easeInOut', repeat: Infinity }" />
           </svg>
+        </div>
+        </app-tile>
+      </a>
+
+      <a routerLink="/examples/animate-code" class="no-underline grid__item">
+        <app-tile
+          [title]="'Animate from Code'"
+          [subtitle]="'Sequences, staggers and controls from TypeScript.'"
+          [tags]="['New', 'API']">
+        <div class="flex justify-center items-center gap-[8px] w-full h-full">
+          @for (i of [0, 1, 2, 3, 4]; track i) {
+            <div motionone [initial]="{ y: 0 }" [animate]="{ y: [0, -14, 0] }"
+              [transition]="{ duration: 1.2, delay: i * 0.1, ease: 'easeInOut', repeat: Infinity, repeatDelay: 0.6 }"
+              class="w-[14px] h-[14px] rounded-full bg-sky-300"></div>
+          }
         </div>
         </app-tile>
       </a>

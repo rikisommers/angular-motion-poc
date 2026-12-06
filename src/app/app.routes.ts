@@ -240,6 +240,12 @@ export const routes: Routes = [
     loadComponent: () => import('./examples/draw/draw-example.component').then(m => m.DrawExampleComponent)
   },
   {
+    path: 'examples/animate-code',
+    title: 'Animate from Code',
+    data: { description: 'Animate from TypeScript in Angular with ngx-motion: injectAnimate runs sequences, staggers and number animations from click handlers and after requests, scoped to the component and cleaned up on destroy.' },
+    loadComponent: () => import('./examples/animate-code/animate-code-example.component').then(m => m.AnimateCodeExampleComponent)
+  },
+  {
     path: 'examples/routing',
     title: 'Route transitions: elements',
     data: { mode: 'elements', description: 'Animated route transitions in Angular with ngx-motion: a canDeactivate guard staggers each page\'s elements out before the router swaps it, and the next page\'s elements stagger in.' },

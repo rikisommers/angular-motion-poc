@@ -55,6 +55,7 @@ export class CardComponent {}
 - **Pan and swipe:** `motionPan` reports pointer movement and swipe directions, with `whilePan` styles.
 - **Reorder:** `motionReorderGroup` and `motionReorderItem` for drag-to-reorder lists, with keyboard support.
 - **Motion values:** `motionSignal`, `mapSignal`, `springSignal`, `velocitySignal` and `scrollSignal`: values that change every frame, as Angular signals, bound to styles with `[motionStyle]` without change detection.
+- **Animate from code:** `injectAnimate()` runs animations, staggers and sequences from TypeScript, scoped to the component and stopped when it's destroyed.
 - **SVG line drawing:** `pathLength`, `pathOffset` and `pathSpacing` on any SVG shape, with every trigger (enter, hover, in view, scroll, `[motionStyle]`).
 - **Layout animations:** `motionLayout` glides elements to their new place and size after any layout change, and `motionLayoutId` makes shared-element transitions.
 - **Exit animations:** `*motionIf` and `*motionPresence` keep elements in the DOM until their exit animation finishes. If shown again mid-exit, they animate back in.
@@ -63,6 +64,7 @@ export class CardComponent {}
 - **Transform shortcuts:** `x`, `y`, `scale`, `rotate` and `skew`, instead of transform strings.
 - **Repeat:** `repeat: Infinity` with `loop`, `reverse` or `mirror`.
 - **Per-property transitions:** different timing for each property.
+- **Reduced motion:** with `prefers-reduced-motion`, movement jumps to its end while fades still play. Change it with `provideMotionConfig`.
 - **Performance:** animations, timers and listeners run outside Angular's change detection, and gesture listeners are only attached when used.
 - **SSR-safe:** animation code only runs in the browser.
 - **Typed:** full TypeScript types for states, transitions and variants.
@@ -449,6 +451,52 @@ Like Framer Motion's `layout` and `layoutId`. Change the layout however you like
 - Layout animations use the element's `transform`, so don't give it a CSS transform of its own; wrap it instead.
 - Interrupted animations continue from where the element is drawn. Resizing the window re-measures without animating, and with reduced motion nothing animates.
 
+### Animate from Code
+Like Framer Motion's `useAnimate`. Templates cover states; `injectAnimate()` covers what happens in code: a click handler, the result of a request, a sequence of steps.
+
+```typescript
+import { injectAnimate, stagger, motionSignal } from '@hilux/ngx-motion';
+
+export class SendButton {
+  private readonly animate = injectAnimate();
+  readonly visits = motionSignal(0);
+
+  async send() {
+    // A sequence: each step starts when the one before ends; `at` moves it
+    await this.animate([
+      ['.button', { scale: 0.92 }, { duration: 0.12 }],
+      ['.button', { scale: 1 }, { duration: 0.3, ease: 'backOut' }],
+      ['.plane', { x: 140, y: -90, opacity: 0 }, { duration: 0.45, at: '-0.2' }],
+      ['.tick path', { pathLength: [0, 1] }, { duration: 0.3 }],
+    ]);
+  }
+
+  async load() {
+    // Staggered, and a number signal counting up to a result
+    this.animate('li', { opacity: [0, 1], y: [10, 0] }, { delay: stagger(0.04, { from: 'center' }) });
+    const total = await firstValueFrom(this.http.get<number>('/api/visits'));
+    await this.animate(this.visits, total, { duration: 1.2 });
+  }
+}
+```
+
+- `animate(target, keyframes, options)`: a selector, element, element list or `ElementRef`. Selectors are looked up inside the component's own element (or `injectAnimate({ scope })`), never elsewhere on the page.
+- `animate(signal, to, options)`: a `motionSignal` or `springSignal`; bind it with `[motionStyle]` or read it in the template.
+- `animate([...steps], options)`: a sequence. Steps can be elements or signals; `at` places a step (`'-0.2'`, `'<'`, a time or a label).
+- It returns the running animation: `await` it, or call `stop()`, `pause()`, `play()`, `complete()`, and set `speed` or `time`.
+- `animate.stop()` stops everything that function started. Everything is stopped when the component is destroyed.
+- `stagger(each, { from, ease, startDelay })` is Motion's, re-exported.
+- Runs outside change detection, does nothing on the server, and follows the reduced-motion setting.
+- Call it in an injection context (a field or the constructor), or pass `{ injector }`.
+
+### Reduced Motion
+When the user asks for reduced motion (`prefers-reduced-motion: reduce`), movement (`x`, `y`, `scale`, `rotate`, size) jumps straight to its end, while fades, colours and line drawing still play. This applies to every directive and to `injectAnimate`, like Framer Motion's `reducedMotion="user"`. Layout animations, pointer effects and scroll-linked keyframes stay still, and springs go straight to their target.
+
+```typescript
+// app.config.ts: 'user' (default), 'always' or 'never'
+providers: [provideMotionConfig({ reducedMotion: 'never' })]
+```
+
 ## Angular Control Flow Integration
 
 Angular's control flow (`@if`, `@for`, etc.) removes elements immediately from the DOM when conditions change. To support exit animations, `@hilux/ngx-motion` provides structural directives that manage the animation lifecycle.
@@ -544,6 +592,8 @@ The directives work seamlessly with Angular's new control flow syntax:
 | `useMotionValue`, `useTransform`, `useSpring`, `useVelocity`, `useScroll` | `motionSignal`, `mapSignal`, `springSignal`, `velocitySignal`, `scrollSignal` |
 | `style={{ x, opacity }}` with motion values | `[motionStyle]="{ x: x, opacity: opacity }"` |
 | `pathLength`, `pathOffset`, `pathSpacing` | the same keys in `[initial]`, `[animate]`, `[whileHover]`, `[motionScroll]`, `[motionStyle]` |
+| `useAnimate`, `animate(sequence)`, `stagger()` | `injectAnimate()`, `animate(sequence)`, `stagger()` |
+| `<MotionConfig reducedMotion="user">` | `provideMotionConfig({ reducedMotion: 'user' })` (the default) |
 | `layout`, `layout="position"` | `motionLayout`, `motionLayout="position"` |
 | `layoutId` | `motionLayoutId` |
 | `<LayoutGroup>` | not needed: every layout element is measured after every render |
@@ -570,12 +620,17 @@ A lot of animation is plain CSS now, and where CSS is enough it is the better ch
 | Drag to reorder | ❌ | Two-way bound order, keyboard moves, neighbours glide aside |
 | Layout changes | ⚠️ View Transitions animate layout changes, but snapshot the whole page as an image, run one at a time and restart if interrupted; `interpolate-size` animates `height: auto` (Chrome only) | `motionLayout`: the real elements animate and stay clickable, several at once, interruptible, on springs; text can keep its size and corners stay round |
 | Shared elements | ✅ / ⚠️ `view-transition-name` covers a thumbnail growing into a detail view | `motionLayoutId`: across scroll containers, while the page stays interactive, no `startViewTransition` call |
-| Reduced motion | ✅ `@media (prefers-reduced-motion)` | Respected by every directive automatically |
+| Reduced motion | ✅ `@media (prefers-reduced-motion)` | Movement jumps to its end and fades still play, in every directive and `injectAnimate`; `provideMotionConfig` changes it |
 | Change detection and SSR | No JavaScript | Runs outside Angular's change detection; does nothing on the server |
 
 **Use CSS for** hover and focus styling, simple enter animations, looping decorations and fixed-length transitions. **Use ngx-motion for** gestures and pointer effects, interruptible springs, exits from `@if` and `@for`, scroll triggers, and layout animations inside a page. For full-page route changes, View Transitions are often the better tool (the demo's Route Transitions examples use them).
 
 ## Changelog
+
+**2.6.0**
+- `injectAnimate()`: animate elements, number signals and sequences from TypeScript, with Motion's `stagger()`. Scoped to the component and stopped when it's destroyed. See [Animate from Code](#animate-from-code).
+- Reduced motion now applies to `motionone` too (before, only layout, pointer, scroll and spring signals respected it): movement jumps to its end and fades still play. New `provideMotionConfig({ reducedMotion: 'user' | 'always' | 'never' })` to change it. See [Reduced Motion](#reduced-motion).
+- Easing names: `easeInCirc`, `easeOutCirc`, `easeInOutCirc`, `easeInBack`, `easeOutBack` and `easeInOutBack` are accepted as Motion's `circIn`, `backOut` and so on. An unknown name warns in development (it still falls back to ease-in-out).
 
 **2.5.0**
 - SVG line drawing: `pathLength`, `pathOffset` and `pathSpacing` on any SVG shape, in every state (`initial`, `animate`, `whileHover`, `whileInView`, `exit`), in `[motionScroll]` and in `[motionStyle]`. See [SVG Line Drawing](#svg-line-drawing).
@@ -699,6 +754,7 @@ interface TransitionOptions {
 - `'ease-out'` - CSS ease-out
 - `'ease-in-out'` - CSS ease-in-out
 - `'linear'`, `'easeIn'`, `'easeOut'`, `'easeInOut'`, `'circIn'`, `'circOut'`, `'circInOut'`, `'backIn'`, `'backOut'`, `'backInOut'`, `'anticipate'` - Motion's named easings
+- `'easeInCirc'`, `'easeOutCirc'`, `'easeInOutCirc'`, `'easeInBack'`, `'easeOutBack'`, `'easeInOutBack'` - Aliases for Motion's `circIn`, `backOut` and so on
 - `(t) => number` - An easing function
 - `[0.4, 0, 0.2, 1]` - Custom cubic bezier
 - `{ type: 'spring', stiffness: 400, damping: 17 }` - Spring physics
@@ -731,6 +787,18 @@ No. Animations, timers and gesture listeners run outside Angular's zone.
 ### How do I animate a list as items are added and removed?
 Put `motionone` on each `@for` item for enter animations. Wrap items in `*motionPresence` (or `*motionIf`) to animate them out before they are removed. See the [Dynamic List example](https://rikisommers.github.io/angular-motion-poc/examples/dynamic-list).
 
+### Can I start animations from TypeScript?
+Yes. `injectAnimate()` animates elements (by selector, inside the component), number signals and sequences from any method, for example after a request. It returns controls you can await, pause or stop, and cleans up when the component is destroyed. See [Animate from Code](#animate-from-code).
+
+### How does it handle reduced motion?
+With `prefers-reduced-motion: reduce`, movement jumps to its end while fades, colours and line drawing still play, everywhere in the library. Use `provideMotionConfig({ reducedMotion: 'never' })` to turn that off or `'always'` to force it. See [Reduced Motion](#reduced-motion).
+
+### Can animated values be Angular signals?
+Yes. `motionSignal`, `mapSignal`, `springSignal`, `velocitySignal` and `scrollSignal` are signals that change every frame, and `[motionStyle]` writes them to the element without change detection. See [Motion Values](#motion-values).
+
+### Can it draw SVG lines?
+Yes: animate `pathLength` (0 to 1), `pathOffset` and `pathSpacing` on any SVG shape, with any trigger. A simple hover draw is fine in plain CSS; ngx-motion adds drawing when scrolled into view, staggered, scroll-linked in every browser, on exit, on a spring and from a signal. See [SVG Line Drawing](#svg-line-drawing).
+
 ### How do I animate on scroll?
 Add `runInView="once"` to play `animate` the first time the element scrolls into view. Use `runInView="always"` to reset it when it leaves and replay it when it returns. See the [Run In View example](https://rikisommers.github.io/angular-motion-poc/examples/in-view). To tie styles to the scroll position itself (parallax, progress bars, pinned sections), use [`motionScroll`](#scroll-linked-values).
 
@@ -739,7 +807,9 @@ Add `runInView="once"` to play `animate` the first time the element scrolls into
 ```
 angular-motion-poc/
 ├── projects/ngx-motion/          # Library source (published as @hilux/ngx-motion)
-│   ├── src/lib/directives/       # motionone, *motionIf, *motionPresence
+│   ├── src/lib/directives/       # motionone, *motionIf, *motionPresence, drag, pan, layout…
+│   ├── src/lib/values/           # Motion values as signals
+│   ├── src/lib/animate/          # injectAnimate
 │   ├── src/lib/services/         # Animation services
 │   └── src/public-api.ts         # Library exports
 ├── src/app/                      # Demo and docs site

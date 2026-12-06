@@ -1,5 +1,6 @@
 import { Injectable, NgZone, PLATFORM_ID, inject } from '@angular/core';
 import { withSvgPathContext } from '../utils/svg-path.utils';
+import { MOTION_CONFIG, prefersReducedMotion, withoutMovement } from '../config/motion-config';
 import { isPlatformBrowser } from '@angular/common';
 import {
   animate as motionAnimate,
@@ -29,6 +30,12 @@ export class MotionAnimationService {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly ngZone = inject(NgZone);
   private readonly isBrowser = isPlatformBrowser(this.platformId);
+  private readonly config = inject(MOTION_CONFIG);
+
+  /** True when animations should skip movement: the user asks for reduced motion (see provideMotionConfig). */
+  reducedMotion(): boolean {
+    return this.isBrowser && prefersReducedMotion(this.config);
+  }
 
   animate(target: any, keyframes: any, options?: any): any {
     if (!this.isBrowser) {
@@ -36,6 +43,8 @@ export class MotionAnimationService {
     }
 
     try {
+      // With reduced motion, movement jumps to its end; fades and colours still play
+      if (this.reducedMotion()) options = withoutMovement(keyframes, options);
       return this.ngZone.runOutsideAngular(() => motionAnimate(target, withSvgPathContext(target, keyframes), options));
     } catch (e) {
       console.error('[ngx-motion] Error in animate:', e);

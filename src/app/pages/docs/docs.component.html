@@ -51,6 +51,9 @@
         <a href="#draw" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#draw')">SVG Line Drawing</a>
       </li>
       <li class="flex">
+        <a href="#animate" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#animate')">Animate from Code</a>
+      </li>
+      <li class="flex">
         <a href="#layout" class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }" (click)="onNavClick($event, '#layout')">Layout</a>
       </li>
     </ul>
@@ -148,7 +151,7 @@
         Add the <code class="text-gray-200">motionone</code> directive to any element and describe its <code class="text-gray-200">initial</code>,
         <code class="text-gray-200">animate</code> and <code class="text-gray-200">exit</code> states. You also get spring physics, hover, tap and focus gestures,
         staggered children, scroll-triggered animation and exit animations, plus scroll-linked values, pointer effects, drag, pan and swipe,
-        drag-to-reorder lists, SVG line drawing and layout animations (see <a href="#scroll" class="text-gray-200 underline" (click)="onNavClick($event, '#scroll')">Interaction &amp; Layout</a>). It's built on Motion (motion.dev) and requires Angular 22+.
+        drag-to-reorder lists, SVG line drawing, layout animations and animating from code (see <a href="#scroll" class="text-gray-200 underline" (click)="onNavClick($event, '#scroll')">Interaction &amp; Layout</a>). It's built on Motion (motion.dev) and requires Angular 22+.
       </p>
     </header>
 
