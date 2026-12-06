@@ -132,7 +132,7 @@ export class MotionLayoutDirective implements Member {
   private radii: number[] | null = null;
   /** The element's own inline border-radius, put back afterwards. */
   private inlineRadius = '';
-  private readonly reduced = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  private readonly reduced = inject(MotionAnimationService).reducedMotion();
 
   constructor() {
     const destroyRef = inject(DestroyRef);

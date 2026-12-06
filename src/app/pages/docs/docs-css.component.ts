@@ -66,7 +66,7 @@ export class DocsCssComponent {
     { feature: 'Drag to reorder', support: 'no', css: 'Nothing built in.', adds: 'Two-way bound order, keyboard moves, neighbours glide aside.' },
     { feature: 'Layout changes', support: 'partial', css: 'View Transitions snapshot the whole page as an image, run one at a time and restart if interrupted; interpolate-size (height: auto) is Chrome only.', adds: 'motionLayout: the real elements animate and stay clickable, several at once, interruptible, on springs; text keeps its size, corners stay round.' },
     { feature: 'Shared elements', support: 'partial', css: 'view-transition-name covers a thumbnail growing into a detail view.', adds: 'motionLayoutId: across scroll containers, while the page stays interactive, no startViewTransition call.' },
-    { feature: 'Reduced motion', support: 'yes', css: '@media (prefers-reduced-motion).', adds: 'Respected by every directive automatically.' },
+    { feature: 'Reduced motion', support: 'yes', css: '@media (prefers-reduced-motion).', adds: 'Movement jumps to its end and fades still play, in every directive and injectAnimate; provideMotionConfig changes it.' },
     { feature: 'Change detection, SSR', support: 'yes', css: 'No JavaScript at all.', adds: 'Runs outside change detection; does nothing on the server.' },
   ];
 }

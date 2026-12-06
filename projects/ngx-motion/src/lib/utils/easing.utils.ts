@@ -1,3 +1,4 @@
+import { isDevMode } from '@angular/core';
 import { TransitionOptions } from '../types/motion-animation.types';
 import { MotionAnimationService } from '../services/motion-animation.service';
 
@@ -6,6 +7,14 @@ const MOTION_EASINGS = new Set([
   'linear', 'easeIn', 'easeOut', 'easeInOut', 'circIn', 'circOut', 'circInOut',
   'backIn', 'backOut', 'backInOut', 'anticipate',
 ]);
+
+/** Common long names (as on easings.net) for Motion's easings. */
+const ALIASES: Record<string, string> = {
+  easeInCirc: 'circIn', easeOutCirc: 'circOut', easeInOutCirc: 'circInOut',
+  easeInBack: 'backIn', easeOutBack: 'backOut', easeInOutBack: 'backInOut',
+};
+
+const warned = new Set<string>();
 
 /**
  * Resolve an easing name, cubic bezier, function or spring config to what Motion takes.
@@ -40,6 +49,11 @@ export function getEasing(
     if (easingString === 'spring') return motionAnimation.spring();
     // Motion's own names (linear, easeOut, backOut, anticipate…) pass through
     if (MOTION_EASINGS.has(easingString)) return easingString;
+    if (ALIASES[easingString]) return ALIASES[easingString];
+    if (isDevMode() && !warned.has(easingString)) {
+      warned.add(easingString);
+      console.warn(`[ngx-motion] Unknown easing "${easingString}", using easeInOut. Use one of: ${[...MOTION_EASINGS].join(', ')}, a cubic bezier array or a function.`);
+    }
   }
 
   return motionAnimation.easeInOut;

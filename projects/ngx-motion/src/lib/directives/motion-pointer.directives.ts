@@ -5,9 +5,7 @@ import { MotionAnimationService } from '../services/motion-animation.service';
 /** Spring used by the pointer directives unless you pass your own. */
 export const POINTER_SPRING = { type: 'spring', stiffness: 260, damping: 20, mass: 0.6 };
 
-function reducedMotion() {
-  return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-}
+
 
 /**
  * Adds listeners outside Angular's zone (pointer moves never need change
@@ -53,7 +51,7 @@ export class MotionMagneticDirective {
     if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
 
     afterNextRender(() => {
-      if (reducedMotion()) return;
+      if (motion.reducedMotion()) return;
       let x = 0, y = 0;
       listen(document, 'pointermove', e => {
         if (e.pointerType !== 'mouse') return;
@@ -103,7 +101,7 @@ export class MotionTiltDirective {
     if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
 
     afterNextRender(() => {
-      const reduced = reducedMotion();
+      const reduced = motion.reducedMotion();
       const max = () => (this.motionTilt() === '' ? 10 : Number(this.motionTilt()));
       listen(el, 'pointermove', e => {
         if (e.pointerType === 'touch') return;
@@ -159,7 +157,7 @@ export class MotionFollowPointerDirective {
     if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
 
     afterNextRender(() => {
-      const reduced = reducedMotion();
+      const reduced = motion.reducedMotion();
       const mode = this.motionFollowPointer();
       const area: HTMLElement | null = mode instanceof Element ? (mode as HTMLElement) : mode === 'window' ? null : el.parentElement;
       if (this.followHide()) motion.animate(el, { scale: 0, opacity: 0 }, { duration: 0 });

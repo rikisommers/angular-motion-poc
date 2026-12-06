@@ -175,6 +175,33 @@ readonly length = mapSignal(this.smooth, [0, 100], [0, 1]);
       example: '/examples/draw',
     },
     {
+      id: 'animate', title: 'Animate from Code', since: '2.6',
+      intro: 'Like Framer Motion\'s useAnimate. Templates cover states; injectAnimate() covers what happens in code: a click handler, the result of a request, a sequence of steps. Selectors are looked up inside the component, and everything it started stops when the component is destroyed.',
+      code: `private readonly animate = injectAnimate();
+readonly visits = motionSignal(0);
+
+async send() {
+  await this.animate([
+    ['.button', { scale: 0.92 }, { duration: 0.12 }],
+    ['.button', { scale: 1 }, { duration: 0.3, ease: 'backOut' }],
+    ['.tick path', { pathLength: [0, 1] }, { duration: 0.3, at: '-0.1' }],
+  ]);
+}
+
+async load() {
+  this.animate('li', { opacity: [0, 1] }, { delay: stagger(0.04) });
+  await this.animate(this.visits, await this.fetchTotal(), { duration: 1.2 });
+}`,
+      api: [
+        ['animate(target, keyframes, options)', 'A selector (inside the component), element, list or ElementRef.'],
+        ['animate(signal, to, options)', 'A motionSignal or springSignal: count up, then bind it with [motionStyle].'],
+        ['animate([...steps])', 'A sequence; `at` places a step: \'-0.2\', \'<\', a time or a label.'],
+        ['Controls', 'Await it, or stop(), pause(), play(), complete(), speed, time. animate.stop() stops all it started.'],
+        ['provideMotionConfig', 'reducedMotion: \'user\' (default: movement jumps, fades play), \'always\' or \'never\'.'],
+      ],
+      example: '/examples/animate-code',
+    },
+    {
       id: 'layout', title: 'Layout Animations', since: '2.2',
       intro: 'Change the layout however you like (reorder, filter, flex to grid, a class) and motionLayout animates each element from where it was to where it is now. motionLayoutId hands one element\'s place to the next with the same id: sliding tab pills, and thumbnails that grow into a lightbox and fly back.',
       code: `<!-- Glides to its new place and size -->

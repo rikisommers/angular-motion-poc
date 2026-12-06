@@ -2,6 +2,7 @@ import {
   DestroyRef, ElementRef, Injector, NgZone, PLATFORM_ID, Signal, afterNextRender, assertInInjectionContext, effect, inject, signal, untracked,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { MotionAnimationService } from '../services/motion-animation.service';
 import { scroll as motionScroll, transform as motionTransform } from 'motion';
 
 const BRAND = Symbol('MotionSignal');
@@ -162,7 +163,7 @@ export function springSignal(
   const injector = injectorFor(springSignal, options);
   const zone = injector.get(NgZone);
   const browser = isPlatformBrowser(injector.get(PLATFORM_ID)) && typeof requestAnimationFrame !== 'undefined';
-  const reduced = browser && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const reduced = browser && injector.get(MotionAnimationService).reducedMotion();
   const { stiffness = 300, damping = 30, mass = 1, restDelta = 0.01, restSpeed = 0.05 } = options;
 
   const start = typeof source === 'number' ? source : isMotionSignal<number>(source) ? source.get() : untracked(source);

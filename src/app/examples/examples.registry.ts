@@ -14,6 +14,7 @@ export const EXAMPLES: ReadonlyArray<{ path: string; title: string }> = [
   { path: '/examples/layout', title: 'Layout' },
   { path: '/examples/values', title: 'Motion Values' },
   { path: '/examples/draw', title: 'Line Drawing' },
+  { path: '/examples/animate-code', title: 'Animate from Code' },
   { path: '/examples/basic', title: 'Basic Animation' },
   { path: '/examples/hover', title: 'Hover Effects' },
   { path: '/examples/text-animation', title: 'Text Animation' },

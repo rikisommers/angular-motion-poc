@@ -79,6 +79,9 @@ describe('getEasing', () => {
     expect(getEasing('backOut', motion)).toBe('backOut');
     const fn = (t: number) => t * t;
     expect(getEasing(fn, motion)).toBe(fn);
+    expect(getEasing('easeInOutCirc', motion)).toBe('circInOut');
+    spyOn(console, 'warn');
     expect(getEasing('nonsense', motion)).toBe(motion.easeInOut);
+    expect(console.warn).toHaveBeenCalled();
   });
 });

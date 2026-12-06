@@ -107,7 +107,7 @@ export class MotionScrollDirective {
           this._velocity.set(info?.[axis]?.velocity ?? 0);
         }, options));
 
-        const reduced = respect && typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const reduced = respect && this.motion.reducedMotion();
         if (keyframes && Object.keys(keyframes).length && !reduced) {
           const animation = this.motion.animate(this.el, keyframes, { ease: 'linear', ...transition, duration: 1 });
           stops.push(this.scroll(animation, options));
