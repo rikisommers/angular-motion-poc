@@ -1,1 +1,0 @@
-import{D as CI,Et as cc,St as ac,Tt as cE}from"./main-G5RGR464.js";var s=class e{static ɵfac=function(t){return new(t||e)};static ɵcmp=cE({type:e,selectors:[[`app-tutorials`]],decls:2,vars:0,template:function(t,p){t&1&&(ac(0,`p`),CI(1,`tutorials works!`),cc())},encapsulation:2,changeDetection:1})};export{s as TutorialsComponent};
