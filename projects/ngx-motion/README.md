@@ -54,6 +54,7 @@ export class CardComponent {}
 - **Drag:** `motionDrag` with constraints, elastic edges, momentum and snap points (carousels, sliders, card stacks).
 - **Pan and swipe:** `motionPan` reports pointer movement and swipe directions, with `whilePan` styles.
 - **Reorder:** `motionReorderGroup` and `motionReorderItem` for drag-to-reorder lists, with keyboard support.
+- **Layout animations:** `motionLayout` glides elements to their new place and size after any layout change, and `motionLayoutId` makes shared-element transitions.
 - **Exit animations:** `*motionIf` and `*motionPresence` keep elements in the DOM until their exit animation finishes. If shown again mid-exit, they animate back in.
 - **Variants:** named, reusable animation states.
 - **Timelines:** sequence several steps on one element.
@@ -328,6 +329,36 @@ Drag-to-reorder lists, like Framer Motion's `Reorder.Group` and `Reorder.Item`. 
 - Keyboard: on a focused item (give it `tabindex="0"`), Alt + arrow keys move it one place.
 - Track items by identity in `@for` (not `$index`) so elements move with their values. Items can be different sizes.
 
+### Layout Animations
+Like Framer Motion's `layout` and `layoutId`. Change the layout however you like (reorder or filter a list, switch flex to grid, toggle a class) and `motionLayout` animates each element from where it was drawn to where it is now. No positions to calculate.
+
+```html
+<!-- Glides to its new place in the list -->
+@for (item of items(); track item.id) {
+  <li motionLayout="position">{{ item.name }}</li>
+}
+
+<!-- Moved by justify-content alone -->
+<button [class.justify-end]="on()" (click)="on.set(!on())">
+  <span class="knob" motionLayout></span>
+</button>
+
+<!-- Shared element: each tab renders its own pill, and the new pill starts where the old one was -->
+@for (tab of tabs; track tab) {
+  <button (click)="active.set(tab)">
+    @if (active() === tab) { <span class="pill" motionLayoutId="tab-pill"></span> }
+    {{ tab }}
+  </button>
+}
+```
+
+- `motionLayout`: what animates. Empty (the default) animates position and size, `"position"` only moves (size changes jump, so text never stretches), and `"size"` only resizes.
+- `motionLayoutId`: a shared id. When an element with the same id appears (in the same render or soon after the old one is removed), it starts from the old one's position and size. Works on its own or with `motionLayout`.
+- `layoutTransition`: the transition (a spring by default). `layoutAnimationStart` and `layoutAnimationComplete` are emitted, and `animating()` is a signal, via `exportAs: 'motionLayout'`.
+- Size is animated with scale, so text and borders stretch during a size change. Use `"position"` for elements with text, or animate a background element and keep the content in a sibling.
+- Layout animations use the element's `transform`, so don't give it a CSS transform of its own; wrap it instead.
+- Interrupted animations continue from where the element is drawn. Resizing the window re-measures without animating, and with reduced motion nothing animates.
+
 ## Angular Control Flow Integration
 
 Angular's control flow (`@if`, `@for`, etc.) removes elements immediately from the DOM when conditions change. To support exit animations, `@hilux/ngx-motion` provides structural directives that manage the animation lifecycle.
@@ -420,8 +451,13 @@ The directives work seamlessly with Angular's new control flow syntax:
 | `drag`, `dragConstraints`, `dragElastic`, `dragMomentum` | `motionDrag`, `dragConstraints`, `dragElastic`, `dragMomentum` |
 | `onPan`, `whilePan` | `motionPan` with `(pan)`, `[whilePan]` |
 | `<Reorder.Group values onReorder>` / `<Reorder.Item value>` | `[(motionReorderGroup)]` / `[motionReorderItem]` |
+| `layout`, `layout="position"` | `motionLayout`, `motionLayout="position"` |
+| `layoutId` | `motionLayoutId` |
 
 ## Changelog
+
+**2.2.0**
+- New layout animations: `motionLayout` animates elements to their new position and size after any layout change, and `motionLayoutId` makes shared-element transitions. See [Layout Animations](#layout-animations).
 
 **2.1.0**
 - New `motionPan` directive: pan events with offset, delta and velocity, `whilePan` styles, and `swipe` with a direction. See [Pan and Swipe](#pan-and-swipe).
