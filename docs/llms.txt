@@ -35,6 +35,7 @@ Install: `npm install @hilux/ngx-motion motion`, then add `MotionOneDirective` t
 - [Delay](https://rikisommers.github.io/angular-motion-poc/examples/delay): Control animation start times in Angular with ngx-motion delays and delayChildren.
 - [Spring animations](https://rikisommers.github.io/angular-motion-poc/examples/spring): Physics-based spring animations in Angular with ngx-motion: tune stiffness and damping for bounce and settle.
 - [Exit animations](https://rikisommers.github.io/angular-motion-poc/examples/presence): Animate elements out before Angular removes them, using ngx-motion *motionIf. Toggling back mid-exit animates them in again.
+- [Presence modes](https://rikisommers.github.io/angular-motion-poc/examples/presence-modes): Swap content with exit and enter animations in Angular using ngx-motion *motionKey: wait, sync and popLayout modes, with lists that glide up as items leave.
 - [Dynamic list](https://rikisommers.github.io/angular-motion-poc/examples/dynamic-list): Animate items in and out as an Angular @for list changes, with ngx-motion enter and exit animations.
 - [Scroll-triggered animation](https://rikisommers.github.io/angular-motion-poc/examples/in-view): Play animations when elements scroll into view in Angular with ngx-motion runInView: once, or every time they re-enter.
 - [Scroll-linked animation](https://rikisommers.github.io/angular-motion-poc/examples/scroll): Scroll-linked animation in Angular with ngx-motion motionScroll: progress bars, parallax and pinned sections driven by scroll position.
