@@ -1,0 +1,1 @@
+import{St as ac,Tt as cc,st as TI,xt as aE}from"./main-6FQCOLDP.js";var s=class e{static ɵfac=function(t){return new(t||e)};static ɵcmp=aE({type:e,selectors:[[`app-tutorials`]],decls:2,vars:0,template:function(t,p){t&1&&(ac(0,`p`),TI(1,`tutorials works!`),cc())},encapsulation:2,changeDetection:1})};export{s as TutorialsComponent};
