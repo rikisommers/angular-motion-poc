@@ -587,14 +587,15 @@
           [subtitle]="'Items added at runtime animate in on their own.'"
           [tags]="['New', 'Stagger']">
         <div class="flex justify-center items-center w-full h-full">
-          <div motionone [transition]="{ staggerChildren: 0.15 }" class="flex flex-col gap-2 w-32">
-            @for (i of [1, 2, 3]; track i) {
-              <div
-                motionone
-                [initial]="{ opacity: 0, x: -30 }"
-                [animate]="{ opacity: 1, x: 0 }"
-                class="h-5 bg-sky-300 rounded"
-              ></div>
+          <div class="flex flex-col gap-[8px] w-[140px]">
+            @for (i of [0, 1, 2, 3]; track i) {
+              <div motionone [initial]="{ opacity: 0, x: -24 }"
+                [animate]="{ opacity: [0, 0, 1, 1, 0], x: [-24, -24, 0, 0, 24] }"
+                [transition]="{ duration: 3.2, times: [0, 0.08 + i * 0.12, 0.2 + i * 0.12, 0.84, 0.94], ease: 'easeOut', repeat: Infinity }"
+                class="flex items-center gap-[8px] h-[20px] px-[8px] rounded-md bg-[#2a2a2a] border border-gray-600">
+                <span class="w-[8px] h-[8px] rounded-full bg-sky-300"></span>
+                <span class="h-[4px] rounded-full bg-gray-400" [style.width.px]="[56, 72, 44, 64][i]"></span>
+              </div>
             }
           </div>
         </div>

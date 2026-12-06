@@ -8,7 +8,7 @@ interface Box { cx: number; cy: number; w: number; h: number; }
 interface Offset { x: number; y: number; sx: number; sy: number; }
 
 const NONE: Offset = { x: 0, y: 0, sx: 1, sy: 1 };
-const LAYOUT_SPRING = { type: 'spring', stiffness: 500, damping: 42, mass: 1 };
+const LAYOUT_SPRING = { type: 'spring', stiffness: 300, damping: 34, mass: 1 };
 
 /**
  * Where each shared layout id was last seen (its visual box, in viewport
@@ -53,8 +53,9 @@ export class MotionLayoutRegistry {
  * where they are. Resizing the window re-measures without animating, and
  * with reduced motion it doesn't animate.
  *
- * - Size changes scale the element, so text and borders stretch while it
- *   moves; use "position" where that shows.
+ * - Size changes scale the element, so content would stretch while it
+ *   moves. Mark descendants with `motionLayoutCorrect` to counter-scale them
+ *   (they keep their own size), or use "position".
  * - Uses transform (centre origin); don't give the element a CSS transform
  *   of its own, wrap it instead.
  */
@@ -196,6 +197,10 @@ export class MotionLayoutDirective {
   private apply(o: Offset) {
     this.cur = o;
     this.el.style.transform = o === NONE ? '' : `translate(${o.x}px, ${o.y}px) scale(${o.sx}, ${o.sy})`;
+    if (this.mode() === 'position') return;
+    // Counter-scale marked content so it keeps its size while the box scales
+    const inverse = o === NONE || (o.sx === 1 && o.sy === 1) ? '' : `scale(${1 / o.sx}, ${1 / o.sy})`;
+    this.el.querySelectorAll<HTMLElement>('[motionLayoutCorrect]').forEach(c => (c.style.transform = inverse));
   }
 }
 

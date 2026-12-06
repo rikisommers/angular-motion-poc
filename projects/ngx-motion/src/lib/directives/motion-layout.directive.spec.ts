@@ -18,7 +18,7 @@ const drawn = (el: Element) => el.getBoundingClientRect();
           <div class="item" [attr.data-i]="i" style="height: 40px" motionLayout [layoutTransition]="t"></div>
         }
       </div>
-      <div class="box" motionLayout [layoutTransition]="t" [style.width.px]="wide() ? 300 : 100" style="height: 50px"></div>
+      <div class="box" motionLayout [layoutTransition]="t" [style.width.px]="wide() ? 300 : 100" style="height: 50px"><span class="label" motionLayoutCorrect style="display: inline-block; width: 40px; height: 10px"></span></div>
       <div class="text" motionLayout="position" [layoutTransition]="t" [style.width.px]="wide() ? 300 : 100" [style.margin-left.px]="wide() ? 50 : 0" style="height: 20px"></div>
       <div style="display: flex; gap: 20px">
         @for (col of cols; track col) {
@@ -93,6 +93,8 @@ describe('MotionLayoutDirective', () => {
     fixture.detectChanges();
     expect(box.offsetWidth).toBe(300);
     expect(drawn(box).width).toBeCloseTo(100, 0);
+    // Marked content keeps its own size while the box is scaled
+    expect(drawn(box.querySelector('.label')!).width).toBeCloseTo(40, 0);
     await frame();
     await wait(700);
     expect(drawn(box).width).toBeCloseTo(300, 0);
