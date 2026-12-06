@@ -45,6 +45,10 @@
           <a routerLink="/examples/layout" routerLinkActive="active"
           class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Layout</a>
         </li>
+        <li class="flex">
+          <a routerLink="/examples/values" routerLinkActive="active"
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Motion Values</a>
+        </li>
       </ul>
 
       <ul class="flex sticky top-24 flex-col gap-2 p-16 text-white">
@@ -347,6 +351,23 @@
             <div motionone [initial]="{ x: 0 }" [animate]="{ x: [0, 0, 96, 96, 48, 48, 0] }"
               [transition]="{ type: 'tween', duration: 3.6, times: [0, 0.15, 0.3, 0.5, 0.65, 0.85, 1], ease: 'easeInOut', repeat: Infinity }"
               class="w-[44px] h-[34px] rounded-full bg-yellow-300"></div>
+          </div>
+        </div>
+        </app-tile>
+      </a>
+
+      <a routerLink="/examples/values" class="no-underline grid__item">
+        <app-tile
+          [title]="'Motion Values'"
+          [subtitle]="'One value drives colour, position and more.'"
+          [tags]="['New', 'Signals']">
+        <div class="flex justify-center items-center w-full h-full">
+          <div motionone [initial]="{ backgroundColor: '#f87171' }" [animate]="{ backgroundColor: ['#f87171', '#3a3a3a', '#86efac', '#3a3a3a', '#f87171'] }"
+            [transition]="{ duration: 4, ease: 'easeInOut', repeat: Infinity }"
+            class="relative w-[160px] h-[44px] rounded-xl overflow-hidden">
+            <div motionone [initial]="{ x: -40 }" [animate]="{ x: [-40, 0, 40, 0, -40] }"
+              [transition]="{ duration: 4, ease: 'easeInOut', repeat: Infinity }"
+              class="absolute inset-[4px] rounded-lg bg-[#2c2c2c]"></div>
           </div>
         </div>
         </app-tile>

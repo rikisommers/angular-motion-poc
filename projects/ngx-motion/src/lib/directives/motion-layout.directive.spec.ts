@@ -110,8 +110,7 @@ describe('MotionLayoutDirective', () => {
     const before = drawn(text);
     host.wide.set(true);
     fixture.detectChanges();
-    await frame();
-    // Full new width straight away; its centre starts where the old centre was
+    // Full new width straight away; its centre starts where the old centre was (set synchronously)
     expect(drawn(text).width).toBeCloseTo(300, 0);
     expect(matrix(text).a).toBe(1);
     expect(drawn(text).left + 150).toBeCloseTo(before.left + 50, 0);

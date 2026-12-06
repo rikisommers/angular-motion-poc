@@ -12,6 +12,8 @@ export * from './lib/directives/motion-drag.directive';
 export * from './lib/directives/motion-pan.directive';
 export * from './lib/directives/motion-reorder.directives';
 export * from './lib/directives/motion-layout.directive';
+export * from './lib/directives/motion-style.directive';
+export * from './lib/values/motion-signals';
 export * from './lib/services/motion-one.service';
 export * from './lib/services/motion-animation.service';
 

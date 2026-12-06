@@ -144,7 +144,8 @@
             "polyfills": [
               "zone.js",
               "zone.js/testing"
-            ]
+            ],
+            "karmaConfig": "projects/ngx-motion/karma.conf.js"
           }
         }
       }

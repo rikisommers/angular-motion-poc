@@ -54,6 +54,7 @@ export class CardComponent {}
 - **Drag:** `motionDrag` with constraints, elastic edges, momentum and snap points (carousels, sliders, card stacks).
 - **Pan and swipe:** `motionPan` reports pointer movement and swipe directions, with `whilePan` styles.
 - **Reorder:** `motionReorderGroup` and `motionReorderItem` for drag-to-reorder lists, with keyboard support.
+- **Motion values:** `motionSignal`, `mapSignal`, `springSignal`, `velocitySignal` and `scrollSignal`: values that change every frame, as Angular signals, bound to styles with `[motionStyle]` without change detection.
 - **Layout animations:** `motionLayout` glides elements to their new place and size after any layout change, and `motionLayoutId` makes shared-element transitions.
 - **Exit animations:** `*motionIf` and `*motionPresence` keep elements in the DOM until their exit animation finishes. If shown again mid-exit, they animate back in.
 - **Variants:** named, reusable animation states.
@@ -329,6 +330,44 @@ Drag-to-reorder lists, like Framer Motion's `Reorder.Group` and `Reorder.Item`. 
 - Keyboard: on a focused item (give it `tabindex="0"`), Alt + arrow keys move it one place.
 - Track items by identity in `@for` (not `$index`) so elements move with their values. Items can be different sizes.
 
+### Motion Values
+Values that change every frame, like Framer Motion's `useMotionValue`, `useTransform`, `useSpring`, `useVelocity` and `useScroll`, as Angular signals. Read one in a template like any signal, or bind it with `[motionStyle]`: the directive writes each change straight to the element, so nothing re-renders while it moves.
+
+```typescript
+import { MotionStyleDirective, mapSignal, motionSignal, scrollSignal, springSignal, velocitySignal } from '@hilux/ngx-motion';
+
+@Component({
+  imports: [MotionStyleDirective, MotionPanDirective],
+  template: `
+    <div motionPan="x" (pan)="drag.set($event.offset.x)" (panEnd)="drag.set(0)"
+         [motionStyle]="{ x: x, backgroundColor: colour }">{{ label() }}</div>
+    <div class="bar" [motionStyle]="{ scaleX: scroll.progress, skewY: skew }"></div>
+  `,
+})
+export class Example {
+  readonly drag = motionSignal(0);                                    // useMotionValue
+  readonly x = springSignal(this.drag, { stiffness: 500, damping: 40 }); // useSpring: follows drag
+  readonly colour = mapSignal(this.x, [-140, 0, 140], ['#f87171', '#3a3a3a', '#86efac']); // useTransform
+  readonly label = mapSignal(this.x, v => `${Math.round(v)}px`);
+  readonly scroll = scrollSignal();                                   // useScroll: progress, offset, velocity
+  readonly skew = mapSignal(velocitySignal(this.scroll.offset), [-3000, 3000], [-10, 10]); // useVelocity
+}
+```
+
+| Function | What it gives you |
+|---|---|
+| `motionSignal(initial)` | A writable value: `x()` (tracked), `x.get()` (untracked), `x.set(v)`, `x.on(fn)` (every change, outside change detection), `x.getVelocity()` |
+| `mapSignal(source, [in], [out], { clamp, ease })` | Maps a range to another: numbers, colours, or strings with units. Clamped by default |
+| `mapSignal(source, fn)` / `mapSignal([a, b], fn)` | Any function of one or more values |
+| `springSignal(target \| source, { stiffness, damping, mass })` | Springs to `set()` targets, or follows a source; keeps its speed when the target changes. `jump(v)` skips the spring |
+| `velocitySignal(source)` | Speed per second; back to 0 when the source stops |
+| `scrollSignal({ container, target, offset, axis })` | `progress` (0 to 1), `offset` (px) and `velocity` for the page or an element; `container` and `target` can be `viewChild` signals |
+
+- Sources can be motion signals or any Angular signal (those update with change detection).
+- `springSignal`, `velocitySignal` and `scrollSignal` must be created in an injection context (a field or the constructor), or given `{ injector }`. They clean up when it's destroyed.
+- `[motionStyle]`: transform shortcuts `x`, `y`, `z` (px), `scale`, `scaleX`, `scaleY`, `rotate`, `rotateX/Y/Z`, `skewX/Y` (deg) are combined into `transform`, so don't animate the same element's transform another way. Other styles use camelCase names; numbers get px except unitless ones such as `opacity`. CSS custom properties (`'--progress'`) take any value.
+- With reduced motion, and on the server, springs go straight to their target.
+
 ### Layout Animations
 Like Framer Motion's `layout` and `layoutId`. Change the layout however you like (reorder or filter a list, switch flex to grid, toggle a class) and `motionLayout` animates each element from where it was drawn to where it is now. No positions to calculate.
 
@@ -463,6 +502,8 @@ The directives work seamlessly with Angular's new control flow syntax:
 | `drag`, `dragConstraints`, `dragElastic`, `dragMomentum` | `motionDrag`, `dragConstraints`, `dragElastic`, `dragMomentum` |
 | `onPan`, `whilePan` | `motionPan` with `(pan)`, `[whilePan]` |
 | `<Reorder.Group values onReorder>` / `<Reorder.Item value>` | `[(motionReorderGroup)]` / `[motionReorderItem]` |
+| `useMotionValue`, `useTransform`, `useSpring`, `useVelocity`, `useScroll` | `motionSignal`, `mapSignal`, `springSignal`, `velocitySignal`, `scrollSignal` |
+| `style={{ x, opacity }}` with motion values | `[motionStyle]="{ x: x, opacity: opacity }"` |
 | `layout`, `layout="position"` | `motionLayout`, `motionLayout="position"` |
 | `layoutId` | `motionLayoutId` |
 | `<LayoutGroup>` | not needed: every layout element is measured after every render |
@@ -494,6 +535,9 @@ A lot of animation is plain CSS now, and where CSS is enough it is the better ch
 **Use CSS for** hover and focus styling, simple enter animations, looping decorations and fixed-length transitions. **Use ngx-motion for** gestures and pointer effects, interruptible springs, exits from `@if` and `@for`, scroll triggers, and layout animations inside a page. For full-page route changes, View Transitions are often the better tool (the demo's Route Transitions examples use them).
 
 ## Changelog
+
+**2.4.0**
+- Motion values as Angular signals: `motionSignal`, `mapSignal`, `springSignal`, `velocitySignal` and `scrollSignal`, and the `[motionStyle]` directive, which writes them to the element without change detection. See [Motion Values](#motion-values).
 
 **2.3.0**
 - Shared layout elements that stay mounted: while two elements with the same `motionLayoutId` are mounted, the newer one is shown and the older hidden, and when the newer one is removed the older one flies back from it (thumbnail and lightbox).
