@@ -56,6 +56,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pro/templates/desk/desk-template.component').then(m => m.DeskTemplateComponent)
   },
   {
+    path: 'templates/board',
+    title: 'Board: kanban template',
+    data: { bare: true, description: 'Board, a kanban task board template for Angular built with ngx-motion: cards lift and tilt as you drag them, the others glide aside across columns, and they fly into place on release.' },
+    loadComponent: () => import('./pro/templates/board/board-template.component').then(m => m.BoardTemplateComponent)
+  },
+  {
     path: 'templates/canvas',
     title: 'Canvas: infinite gallery template',
     data: { bare: true, description: 'Canvas, an infinite gallery template for Angular built with ngx-motion: an endless grid you pan in any direction, and works that fly from their tile into a detail view.' },
