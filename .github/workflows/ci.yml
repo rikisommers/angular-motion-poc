@@ -1,0 +1,41 @@
+name: CI
+
+# Library tests and builds on every pull request (and on main), so a
+# regression shows up before it's merged.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Animation specs need real frames: ChromeHeadlessCI is headless Chrome
+      # with throttling off (see projects/ngx-motion/karma.conf.js)
+      - name: Library tests
+        run: npx ng test ngx-motion --watch=false --browsers=ChromeHeadlessCI
+
+      - name: Build library
+        run: npm run build:lib
+
+      - name: Build demo (prerendered)
+        run: npm run build
