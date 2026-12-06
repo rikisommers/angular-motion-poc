@@ -372,23 +372,34 @@ export class Example {
 ### SVG Line Drawing
 Like Framer Motion's `pathLength`. Animate how much of a line is drawn, from 0 to 1, on any SVG shape: `path`, `circle`, `rect`, `line`, `polyline`, `polygon`, `ellipse`. It works with every trigger.
 
+A simple hover draw is fine in plain CSS: give the shape `pathLength="1"`, set `stroke-dasharray: 1; stroke-dashoffset: 1` and transition `stroke-dashoffset`. Use ngx-motion when a line should draw when it scrolls into view, one part after another, as the page scrolls (in every browser), on exit, follow a value on a spring, or spring and loop on hover and settle smoothly when the pointer leaves (a CSS loop snaps back).
+
 ```html
-<!-- Draws itself on enter -->
-<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6">
+<!-- Draws when scrolled into view, one part after another -->
+<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6"
+  motionone runInView="once" [staggerChildren]="0.12" [initial]="{}" [animate]="{}">
+  <circle cx="50" cy="50" r="42"
+    motionone [initial]="{ pathLength: 0 }" [animate]="{ pathLength: 1 }" />
   <path d="M30 52 L45 66 L72 36"
-    motionone [initial]="{ pathLength: 0 }" [animate]="{ pathLength: 1 }" [transition]="{ duration: 0.5 }" />
+    motionone [initial]="{ pathLength: 0 }" [animate]="{ pathLength: 1 }" />
 </svg>
 
 <!-- Draws as the page scrolls -->
 <path d="…" [motionScroll]="{ pathLength: [0, 1] }" />
+
+<!-- On hover: draws in and runs off the end, round and round; on leave it finishes forward -->
+<path d="…" motionone
+  [initial]="{ pathLength: 0, pathOffset: 1 }"
+  [whileHover]="{ pathLength: [0, 1, 0], pathOffset: [0, 0, 1], transition: { duration: 1.6, repeat: Infinity } }" />
 
 <!-- A dash running round a circle: dash 0.25 + gap 0.75 = 1, so it loops seamlessly -->
 <circle cx="50" cy="50" r="40"
   motionone [initial]="{ pathLength: 0.25, pathSpacing: 0.75, pathOffset: 0 }" [animate]="{ pathOffset: 1 }"
   [transition]="{ duration: 1.2, ease: 'linear', repeat: Infinity }" />
 
-<!-- Or from a motion signal -->
-<path d="…" [motionStyle]="{ pathLength: progress }" />
+<!-- Or follow a value on a spring (a gauge) -->
+<path d="…" [motionStyle]="{ pathLength: length }" />
+<!-- readonly length = mapSignal(springSignal(this.value), [0, 100], [0, 1]); -->
 ```
 
 - `pathLength`: how much is drawn (0 to 1). `pathOffset`: where the drawn part starts. `pathSpacing`: the gap after each drawn part (default 1).
@@ -552,7 +563,7 @@ A lot of animation is plain CSS now, and where CSS is enough it is the better ch
 | Sequences | ⚠️ Percentages in one `@keyframes`; several elements need hand-tuned delays | Timelines, `repeat` with `mirror` / `reverse`, per-property transitions |
 | Play once when scrolled into view | ❌ No trigger yet (`animation-trigger` is experimental); needs IntersectionObserver | `runInView`, `whileInView` |
 | Scroll-linked values | ✅ / ⚠️ `animation-timeline: scroll()` / `view()` in Chrome and Safari 26, not in Firefox by default | Same API everywhere (uses the native timeline where available), plus `progress()` and `velocity()` signals |
-| SVG line drawing | ✅ `stroke-dasharray` / `stroke-dashoffset` with `pathLength="1"`, animated with transitions or keyframes | The same, from template states: springs, hover, in view, scroll and motion signals; the attributes are set for you |
+| SVG line drawing | ✅ / ⚠️ `pathLength="1"` plus a `stroke-dashoffset` transition or `@keyframes` covers simple hover, enter and looping spinners; no springs, a loop snaps back when hover ends, no in-view trigger, scroll-linked only with scroll timelines | Hover that springs or loops and settles on leave; draw when scrolled into view, staggered; scroll-linked in every browser; undraw on exit; follow a value on a spring |
 | Magnetic, tilt, follow-pointer | ❌ CSS can't read the pointer position | `motionMagnetic`, `motionTilt` (sets `--motion-pointer-x/y` for CSS), `motionFollowPointer` |
 | Drag | ❌ | Constraints, elastic edges, momentum, snap points |
 | Pan and swipe | ❌ Only `touch-action` and scroll snap | Offset, delta, velocity and swipe direction |

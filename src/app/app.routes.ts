@@ -236,7 +236,7 @@ export const routes: Routes = [
   {
     path: 'examples/draw',
     title: 'Line Drawing',
-    data: { description: 'SVG line drawing in Angular with ngx-motion: animate pathLength, pathOffset and pathSpacing on any SVG shape, on enter, in view, on hover or as you scroll.' },
+    data: { description: 'SVG line drawing in Angular with ngx-motion: animate pathLength on any SVG shape when it scrolls into view, staggered, as you scroll, or driven by a value on a spring, and when plain CSS is enough.' },
     loadComponent: () => import('./examples/draw/draw-example.component').then(m => m.DrawExampleComponent)
   },
   {
