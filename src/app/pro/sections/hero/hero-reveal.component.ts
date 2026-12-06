@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { MotionOneDirective } from 'ngx-motion';
+import { MotionMagneticDirective, MotionOneDirective } from 'ngx-motion';
 import { ProSplitTextComponent } from '../../components/split-text.component';
 import { EASE_OUT } from '../../shared/motion-presets';
 import { ProBadgeComponent, ProButtonComponent, ProRevealDirective, ProStatusDotComponent } from '../../ui';
@@ -13,7 +13,7 @@ export interface UptimeRow { name: string; uptime: string; bars: number[] }
  */
 @Component({
   selector: 'pro-hero-reveal',
-  imports: [MotionOneDirective, ProSplitTextComponent, ProBadgeComponent, ProButtonComponent, ProRevealDirective, ProStatusDotComponent],
+  imports: [MotionOneDirective, MotionMagneticDirective, ProSplitTextComponent, ProBadgeComponent, ProButtonComponent, ProRevealDirective, ProStatusDotComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [`
     :host { display: block; position: relative; overflow: hidden; }
@@ -52,8 +52,8 @@ export interface UptimeRow { name: string; uptime: string; bars: number[] }
       <h1><pro-split-text [text]="headline()" by="chars" [stagger]="0.025" [delay]="0.15" /></h1>
       <p class="sub" proReveal [transition]="{ duration: 0.8, ease: ease, delay: 0.5 }">{{ sub() }}</p>
       <div class="ctas" proReveal [transition]="{ duration: 0.8, ease: ease, delay: 0.6 }">
-        <a proButton="accent" href="#">{{ primaryCta() }}</a>
-        <a proButton="secondary" href="#">{{ secondaryCta() }}</a>
+        <a proButton="accent" href="#" motionMagnetic>{{ primaryCta() }}</a>
+        <a proButton="secondary" href="#" [motionMagnetic]="0.2">{{ secondaryCta() }}</a>
       </div>
 
       <div class="board" proReveal [initial]="{ opacity: 0, y: 40 }" [transition]="{ duration: 1, ease: ease, delay: 0.75 }"

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { MotionMagneticDirective } from 'ngx-motion';
 import { ProSplitTextComponent } from '../../components/split-text.component';
 import { ProButtonComponent, ProRevealDirective, ProRevealGroupDirective, ProSectionComponent } from '../../ui';
 
@@ -12,7 +13,7 @@ import { ProButtonComponent, ProRevealDirective, ProRevealGroupDirective, ProSec
  */
 @Component({
   selector: 'pro-cta-panel',
-  imports: [ProSplitTextComponent, ProButtonComponent, ProRevealDirective, ProRevealGroupDirective, ProSectionComponent],
+  imports: [MotionMagneticDirective, ProSplitTextComponent, ProButtonComponent, ProRevealDirective, ProRevealGroupDirective, ProSectionComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [`
     :host { display: block; }
@@ -35,8 +36,8 @@ import { ProButtonComponent, ProRevealDirective, ProRevealGroupDirective, ProSec
           <h2><pro-split-text [text]="heading()" trigger="inView" [delay]="0.2" [stagger]="0.06" /></h2>
           <p>{{ sub() }}</p>
           <div class="ctas">
-            <a proButton="primary" size="lg" href="#">{{ primaryCta() }}</a>
-            <a proButton="secondary" size="lg" href="#">{{ secondaryCta() }}</a>
+            <a proButton="primary" size="lg" href="#" motionMagnetic>{{ primaryCta() }}</a>
+            <a proButton="secondary" size="lg" href="#" [motionMagnetic]="0.2">{{ secondaryCta() }}</a>
           </div>
         </div>
       </div>

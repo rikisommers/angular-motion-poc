@@ -21,6 +21,9 @@ export const EXAMPLES: ReadonlyArray<{ path: string; title: string }> = [
   { path: '/examples/presence', title: 'Exit Animations' },
   { path: '/examples/dynamic-list', title: 'Dynamic List' },
   { path: '/examples/in-view', title: 'Run In View' },
+  { path: '/examples/scroll', title: 'Scroll-Linked' },
+  { path: '/examples/pointer', title: 'Pointer' },
+  { path: '/examples/drag', title: 'Drag' },
 ];
 
 /** Previous and next example around the one at `url` (wrapping at both ends). */

@@ -4,7 +4,8 @@ import {
 import { toSignal, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationStart, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { MotionAnimationService, MotionOneDirective } from 'ngx-motion';
+import { MotionAnimationService, MotionMagneticDirective, MotionOneDirective, MotionTiltDirective } from 'ngx-motion';
+import { ProDragCarouselComponent } from '../../components/drag-carousel.component';
 import { prefersReducedMotion } from '../../shared/pro-page';
 import {
   ProAccordionComponent, ProAccordionItemComponent, ProButtonComponent, ProCheckListComponent, ProQuantityStepperComponent, ProSwatchesComponent,
@@ -25,7 +26,7 @@ const EASE: number[] = [0.22, 1, 0.36, 1];
 @Component({
   selector: 'pro-shop-product',
   imports: [
-    RouterLink, MotionOneDirective, ShopArtComponent, ShopCardComponent, ProButtonComponent, ProSwatchesComponent, ProQuantityStepperComponent,
+    RouterLink, MotionOneDirective, MotionMagneticDirective, MotionTiltDirective, ProDragCarouselComponent, ShopArtComponent, ShopCardComponent, ProButtonComponent, ProSwatchesComponent, ProQuantityStepperComponent,
     ProAccordionComponent, ProAccordionItemComponent, ProCheckListComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,6 +34,7 @@ const EASE: number[] = [0.22, 1, 0.36, 1];
     :host { display: block; }
     .wrap { max-width: 1320px; margin: 0 auto; padding: 40px 32px 0; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
     .media { position: sticky; top: 104px; }
+    .tilt { border-radius: 16px; }
     .hero { aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; transform-origin: 0 0; }
     .info { display: grid; gap: 20px; padding-top: 24px; max-width: 520px; }
     .crumbs { font-size: 14px; color: var(--pro-subtle); display: flex; gap: 8px; }
@@ -49,20 +51,21 @@ const EASE: number[] = [0.22, 1, 0.36, 1];
     .label > span { grid-area: 1 / 1; }
     .related { max-width: 1320px; margin: 120px auto 0; padding: 0 32px 120px; }
     .related h2 { font-size: 28px; letter-spacing: -0.03em; font-weight: 600; margin-bottom: 28px; }
-    .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
     @media (max-width: 900px) {
       .wrap { grid-template-columns: 1fr; gap: 24px; padding: 16px 16px 0; }
       .media { position: static; }
       .info { padding-top: 0; }
       .related { padding: 0 16px 96px; margin-top: 80px; }
-      .row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; }
     }
   `],
   template: `
     @for (p of current(); track p.slug) {
       <div class="wrap">
         <div class="media">
-          <div class="hero" #hero><shop-art [shape]="p.shape" [color]="color()" [label]="p.name + ' in ' + glaze()" /></div>
+          <!-- Tilt on a wrapper: the image itself carries the page-to-page flight -->
+          <div class="tilt pro-glare" [motionTilt]="5" [tiltScale]="1">
+            <div class="hero" #hero><shop-art [shape]="p.shape" [color]="color()" [label]="p.name + ' in ' + glaze()" /></div>
+          </div>
         </div>
         <div class="info" #info>
           <nav class="crumbs" aria-label="Breadcrumb">
@@ -78,7 +81,7 @@ const EASE: number[] = [0.22, 1, 0.36, 1];
           </div>
           <div class="buy">
             <pro-quantity-stepper label="Quantity" [(value)]="qty" />
-            <button proButton="primary" size="lg" type="button" (click)="add()">
+            <button proButton="primary" size="lg" type="button" (click)="add()" [motionMagnetic]="0.15">
               <span class="label" aria-live="polite">
                 @for (s of [added()]; track s) {
                   <span motionone [initial]="{ y: 18, opacity: 0 }" [animate]="{ y: 0, opacity: 1 }" [transition]="{ duration: 0.35, ease: ease }">
@@ -99,11 +102,11 @@ const EASE: number[] = [0.22, 1, 0.36, 1];
 
       <section class="related" aria-labelledby="shop-related">
         <h2 id="shop-related">Pairs well with</h2>
-        <div class="row">
-          @for (r of related(); track r.slug) {
+        <pro-drag-carousel [items]="related()" label="Pairs well with" [itemWidth]="280" [gap]="24">
+          <ng-template let-r>
             <shop-card [product]="r" (open)="openRelated($event)" (quickAdd)="store.addWithFlight($event.art, $event.product.slug, $event.glaze)" />
-          }
-        </div>
+          </ng-template>
+        </pro-drag-carousel>
       </section>
     }
   `,
@@ -134,7 +137,7 @@ export class ShopProductComponent {
   readonly related = computed(() => {
     const p = this.product();
     const others = PRODUCTS.filter(o => o.slug !== p.slug);
-    return [...others.filter(o => o.category === p.category), ...others.filter(o => o.category !== p.category)].slice(0, 4);
+    return [...others.filter(o => o.category === p.category), ...others.filter(o => o.category !== p.category)].slice(0, 8);
   });
 
   constructor() {

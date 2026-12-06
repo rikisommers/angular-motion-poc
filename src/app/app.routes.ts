@@ -38,6 +38,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pro/templates/launch/launch-template.component').then(m => m.LaunchTemplateComponent)
   },
   {
+    path: 'templates/agent',
+    title: 'Agent: AI product landing template',
+    data: { bare: true, description: 'Agent, an AI product landing page template for Angular built with ngx-motion: a live chat demo, cursor-following light, magnetic buttons, 3D tilt cards, swipe-to-approve cards and a draggable carousel.' },
+    loadComponent: () => import('./pro/templates/agent/agent-template.component').then(m => m.AgentTemplateComponent)
+  },
+  {
     path: 'templates/canvas',
     title: 'Canvas: infinite gallery template',
     data: { bare: true, description: 'Canvas, an infinite gallery template for Angular built with ngx-motion: an endless grid you pan in any direction, and works that fly from their tile into a detail view.' },
@@ -160,6 +166,24 @@ export const routes: Routes = [
     title: 'Scroll-triggered animation',
     data: { description: 'Play animations when elements scroll into view in Angular with ngx-motion runInView: once, or every time they re-enter.' },
     loadComponent: () => import('./examples/in-view/in-view-example.component').then(m => m.InViewExampleComponent)
+  },
+  {
+    path: 'examples/scroll',
+    title: 'Scroll-linked animation',
+    data: { description: 'Scroll-linked animation in Angular with ngx-motion motionScroll: progress bars, parallax and pinned sections driven by scroll position.' },
+    loadComponent: () => import('./examples/scroll/scroll-example.component').then(m => m.ScrollExampleComponent)
+  },
+  {
+    path: 'examples/pointer',
+    title: 'Magnetic, tilt and cursor follow',
+    data: { description: 'Pointer-driven animation in Angular with ngx-motion: magnetic buttons, 3D tilt cards with glare, and elements that follow the cursor on a spring.' },
+    loadComponent: () => import('./examples/pointer/pointer-example.component').then(m => m.PointerExampleComponent)
+  },
+  {
+    path: 'examples/drag',
+    title: 'Drag',
+    data: { description: 'Drag in Angular with ngx-motion motionDrag: constraints, elastic edges, momentum and snap points for carousels and sliders.' },
+    loadComponent: () => import('./examples/drag/drag-example.component').then(m => m.DragExampleComponent)
   },
   {
     path: 'examples/routing',

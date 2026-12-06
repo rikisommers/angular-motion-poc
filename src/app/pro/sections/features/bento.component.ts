@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { MotionOneDirective } from 'ngx-motion';
+import { MotionOneDirective, MotionTiltDirective } from 'ngx-motion';
 import { ProNumberTickerComponent } from '../../components/number-ticker.component';
 import { ProScrambleTextComponent } from '../../components/scramble-text.component';
 import { ProMarqueeComponent } from '../../components/marquee.component';
@@ -17,7 +17,7 @@ import {
 @Component({
   selector: 'pro-bento',
   imports: [
-    MotionOneDirective, ProNumberTickerComponent, ProScrambleTextComponent, ProMarqueeComponent, ProAvatarComponent, ProCardComponent,
+    MotionOneDirective, MotionTiltDirective, ProNumberTickerComponent, ProScrambleTextComponent, ProMarqueeComponent, ProAvatarComponent, ProCardComponent,
     ProRevealDirective, ProRevealGroupDirective, ProSectionComponent, ProSectionHeaderComponent, ProStatusDotComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -52,7 +52,7 @@ import {
       <pro-section-header [eyebrow]="eyebrow()" [title]="title()" />
 
       <div class="grid" proRevealGroup>
-        <div proCard interactive class="cell wide" proReveal [initial]="cellFrom">
+        <div proCard interactive [motionTilt]="4" [tiltScale]="1" class="pro-glare cell wide" proReveal [initial]="cellFrom">
           <div class="art">
             <div class="bars" aria-hidden="true">
               @for (h of history; track $index; let last = $last) {
@@ -64,13 +64,13 @@ import {
           <p>Every check is charted on your page, so customers can see a slowdown is real before they open a ticket.</p>
         </div>
 
-        <div proCard interactive class="cell" proReveal [initial]="cellFrom">
+        <div proCard interactive [motionTilt]="4" [tiltScale]="1" class="pro-glare cell" proReveal [initial]="cellFrom">
           <div class="art"><div class="big"><pro-number-ticker [value]="99.99" [decimals]="2" suffix="%" /><small>uptime SLA, tracked for you</small></div></div>
           <h3>SLA reports</h3>
           <p>Monthly uptime per component, ready to send.</p>
         </div>
 
-        <div proCard interactive class="cell" proReveal [initial]="cellFrom">
+        <div proCard interactive [motionTilt]="4" [tiltScale]="1" class="pro-glare cell" proReveal [initial]="cellFrom">
           <div class="art">
             <div class="faces" aria-hidden="true">
               @for (f of faces; track f.name; let i = $index) {
@@ -83,13 +83,13 @@ import {
           <p>Email, SMS, Slack, Teams, webhooks and RSS. People choose which components they follow.</p>
         </div>
 
-        <div proCard interactive class="cell" proReveal [initial]="cellFrom">
+        <div proCard interactive [motionTilt]="4" [tiltScale]="1" class="pro-glare cell" proReveal [initial]="cellFrom">
           <div class="art"><span class="domain"><pro-scramble-text text="status.acme.dev" trigger="hover" [duration]="700" /></span></div>
           <h3>Your domain</h3>
           <p>Custom domain and TLS in a minute. Hover the address.</p>
         </div>
 
-        <div proCard interactive class="cell" proReveal [initial]="cellFrom">
+        <div proCard interactive [motionTilt]="4" [tiltScale]="1" class="pro-glare cell" proReveal [initial]="cellFrom">
           <div class="art">
             <div class="log" motionone [initial]="{}" [animate]="{}" [transition]="{ staggerChildren: 0.2, delayChildren: 0.5 }">
               @for (e of events; track e.t) {
@@ -103,7 +103,7 @@ import {
           <p>A failing check opens an incident. A passing one proposes the fix message.</p>
         </div>
 
-        <div proCard interactive class="cell full" proReveal [initial]="cellFrom">
+        <div proCard interactive [motionTilt]="4" [tiltScale]="1" class="pro-glare cell full" proReveal [initial]="cellFrom">
           <div class="art">
             <pro-marquee [items]="integrations" [duration]="24" style="width: 100%">
               <ng-template let-name><span class="chip">{{ name }}</span></ng-template>
