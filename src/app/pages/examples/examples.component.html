@@ -124,6 +124,10 @@
           class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Exit Animations</a>
         </li>
         <li class="flex">
+          <a routerLink="/examples/presence-modes" routerLinkActive="active"
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Presence Modes</a>
+        </li>
+        <li class="flex">
           <a routerLink="/examples/dynamic-list" routerLinkActive="active"
           class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Dynamic List</a>
         </li>
@@ -636,6 +640,24 @@
             [transition]="{ duration: 0.6, repeat: Infinity, repeatType: 'reverse', repeatDelay: 0.8 }"
             class="w-20 h-20 bg-emerald-300 rounded-xl"
           ></div>
+        </div>
+        </app-tile>
+      </a>
+
+      <a routerLink="/examples/presence-modes" class="no-underline grid__item">
+        <app-tile
+          [title]="'Presence Modes'"
+          [subtitle]="'Swap content: wait, sync or popLayout.'"
+          [tags]="['New', 'Presence']">
+        <div class="flex justify-center items-center w-full h-full">
+          <div class="grid w-[120px] h-[72px]">
+            <div motionone [initial]="{ opacity: 0, x: 40 }" [animate]="{ opacity: [0, 1, 1, 0, 0], x: [40, 0, 0, -40, -40] }"
+              [transition]="{ duration: 3, times: [0, 0.15, 0.4, 0.5, 1], repeat: Infinity }"
+              class="[grid-area:1/1] rounded-xl bg-yellow-300"></div>
+            <div motionone [initial]="{ opacity: 0, x: 40 }" [animate]="{ opacity: [0, 0, 1, 1, 0], x: [40, 40, 0, 0, -40] }"
+              [transition]="{ duration: 3, times: [0, 0.5, 0.65, 0.9, 1], repeat: Infinity }"
+              class="[grid-area:1/1] rounded-xl bg-sky-300"></div>
+          </div>
         </div>
         </app-tile>
       </a>

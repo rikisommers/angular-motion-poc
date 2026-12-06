@@ -13,6 +13,7 @@ import {
   Renderer2
 } from '@angular/core';
 import { MotionOneDirective } from './motion-one.directive';
+import { PresenceMode, motionDirectivesIn, popOut, unpop } from '../utils/presence.utils';
 
 /**
  * Enhanced structural directive for animated presence with proper lifecycle management.
@@ -51,6 +52,8 @@ export class MotionPresenceDirective {
 
   @Input() motionPresenceOnEnter?: () => void;
   @Input() motionPresenceOnExit?: () => Promise<void>;
+  /** `popLayout` takes the leaving element out of the layout (see PresenceMode). */
+  @Input() motionPresenceMode: PresenceMode = 'sync';
 
   constructor(
     private templateRef: TemplateRef<any>,
@@ -105,6 +108,7 @@ export class MotionPresenceDirective {
   private cancelExit() {
     this.exitId++;
     this.exiting = false;
+    unpop(this.currentView);
     this.motionPresenceOnEnter?.();
     // Only the elements that ran an exit animation need to come back
     this.findMotionDirectives(this.currentView)
@@ -117,6 +121,7 @@ export class MotionPresenceDirective {
 
     const exitId = ++this.exitId;
     this.exiting = true;
+    if (this.motionPresenceMode === 'popLayout') popOut(this.currentView);
 
     const exitPromises = this.findMotionDirectives(this.currentView)
       .filter(directive => directive.exit && Object.keys(directive.exit).length > 0)
@@ -140,26 +145,6 @@ export class MotionPresenceDirective {
   }
 
   private findMotionDirectives(view: EmbeddedViewRef<any> | null): MotionOneDirective[] {
-    if (!view) return [];
-    
-    const directives: MotionOneDirective[] = [];
-    
-    view.rootNodes.forEach((node: any) => {
-      if (node?._motionDirective) {
-        directives.push(node._motionDirective);
-      }
-      
-      // Search children
-      if (node?.querySelectorAll) {
-        const elements = node.querySelectorAll('[motionone]');
-        elements.forEach((el: any) => {
-          if (el._motionDirective) {
-            directives.push(el._motionDirective);
-          }
-        });
-      }
-    });
-    
-    return directives;
+    return motionDirectivesIn(view);
   }
 }

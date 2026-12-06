@@ -6,6 +6,8 @@
 export * from './lib/directives/motion-one.directive';
 export * from './lib/directives/motion-if.directive';
 export * from './lib/directives/motion-presence.directive';
+export * from './lib/directives/motion-key.directive';
+export type { PresenceMode } from './lib/utils/presence.utils';
 export * from './lib/directives/motion-scroll.directive';
 export * from './lib/directives/motion-pointer.directives';
 export * from './lib/directives/motion-drag.directive';

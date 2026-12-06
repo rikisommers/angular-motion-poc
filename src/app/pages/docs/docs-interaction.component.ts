@@ -95,6 +95,7 @@ export class DocsInteractionComponent {
         ['dragConstraints', '"parent", an element, or { top, right, bottom, left } in px.'],
         ['dragElastic, dragMomentum', 'Stretch past the constraints (0.35), and glide on after a throw.'],
         ['dragSnap, moveTo()', 'Settle on the nearest snap point; move it from code via #drag="motionDrag".'],
+        ['whileDrag (2.8)', 'With motionone on the same element: styles, or a variant name passed to children, while dragged.'],
       ],
       example: '/examples/drag',
     },
@@ -145,6 +146,30 @@ export class DocsInteractionComponent {
         ['Layering', 'Tap over focus over hover: release a press while hovering and it returns to the hover state.'],
       ],
       example: '/examples/hover',
+    },
+    {
+      id: 'presence-modes', title: 'Presence Modes', since: '2.8',
+      intro: '*motionKey swaps content whenever a key changes: the old content plays its exit states and is removed, the new one enters, like a changing key inside AnimatePresence. Choose whether they run together, one after the other, or with the leaving element lifted out of the layout. Unlike a View Transition, the real elements animate, stay clickable and can be interrupted.',
+      code: `<!-- One step at a time -->
+<div *motionKey="step(); mode: 'wait'; let s"
+     motionone [initial]="{ opacity: 0, x: 40 }" [animate]="{ opacity: 1, x: 0 }"
+     [exit]="{ opacity: 0, x: -40 }">Step {{ s }}</div>
+
+<!-- A list where the rest glide up as one leaves -->
+<div class="list" style="position: relative">
+  @for (n of notes; track n.id) {
+    <div *motionIf="!gone().has(n.id); mode: 'popLayout'" motionLayout>
+      <div motionone [exit]="{ opacity: 0, x: 80 }">{{ n.title }}</div>
+    </div>
+  }
+</div>`,
+      api: [
+        ["mode: 'sync'", 'The default: exit and enter together; stack them in one grid cell.'],
+        ["mode: 'wait'", 'The new content enters once the exit has finished; only the latest key is shown.'],
+        ["mode: 'popLayout'", 'The leaving element is lifted out of the layout so what follows moves up at once (glides with motionLayout). Parent needs position: relative.'],
+        ['*motionIf, *motionPresence', 'Take mode: \'popLayout\' too. Back to a leaving key (or condition) and it animates back in.'],
+      ],
+      example: '/examples/presence-modes',
     },
     {
       id: 'values', title: 'Motion Values', since: '2.4',
