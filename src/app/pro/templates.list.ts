@@ -23,6 +23,12 @@ export const TEMPLATES: ProTemplate[] = [
     sections: ['navbar-launch', 'hero-reveal', 'logo-wall', 'bento', 'pricing-tiers', 'testimonial-marquee', 'faq', 'cta-panel', 'footer-columns'],
   },
   {
+    id: 'agent', tier: 'pro', title: 'Agent',
+    description: 'AI product landing page: a chat demo that runs tools and streams its answer, a cursor-following light, magnetic buttons, tilt cards, swipe-to-approve and a draggable carousel.',
+    route: '/templates/agent',
+    sections: ['navbar-launch', 'hero-agent', 'logo-wall', 'tilt-features', 'swipe-review', 'use-case-carousel', 'pricing-tiers', 'faq', 'cta-panel', 'footer-columns'],
+  },
+  {
     id: 'studio', tier: 'pro', title: 'Studio',
     description: 'Multi-page agency site on a light theme: curtain route transitions, a project index with hover preview, case studies, about and an animated contact brief.',
     route: '/templates/studio',

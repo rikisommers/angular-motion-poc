@@ -7,6 +7,8 @@ export * from './lib/directives/motion-one.directive';
 export * from './lib/directives/motion-if.directive';
 export * from './lib/directives/motion-presence.directive';
 export * from './lib/directives/motion-scroll.directive';
+export * from './lib/directives/motion-pointer.directives';
+export * from './lib/directives/motion-drag.directive';
 export * from './lib/services/motion-one.service';
 export * from './lib/services/motion-animation.service';
 

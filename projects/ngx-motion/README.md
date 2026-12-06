@@ -50,6 +50,8 @@ export class CardComponent {}
 - **Stagger orchestration:** `staggerChildren`, `delayChildren` and `staggerDirection`. Nested parents orchestrate their own children.
 - **Scroll / in-view:** `runInView="once"` or `"always"`, and `whileInView`.
 - **Scroll-linked values:** `[motionScroll]` maps scroll progress to styles (parallax, progress bars, pinned sections) and exposes `progress()` and `velocity()` signals.
+- **Pointer motion:** `motionMagnetic`, `motionTilt` and `motionFollowPointer` for magnetic buttons, 3D tilt cards and cursor followers, on springs.
+- **Drag:** `motionDrag` with constraints, elastic edges, momentum and snap points (carousels, sliders, card stacks).
 - **Exit animations:** `*motionIf` and `*motionPresence` keep elements in the DOM until their exit animation finishes. If shown again mid-exit, they animate back in.
 - **Variants:** named, reusable animation states.
 - **Timelines:** sequence several steps on one element.
@@ -225,6 +227,65 @@ export class ScrollExample {
 
 `progress()` (0 to 1) and `velocity()` (px/s) are signals on the directive (`exportAs: 'motionScroll'`). Reading them in a template re-renders that view as you scroll, so keep those reads small.
 
+### Pointer Motion
+Springs that react to the pointer. Each moves the element with `x` / `y` / `rotate`, so it composes with `whileHover` and `whileTap`. Touch input is ignored, and with `prefers-reduced-motion` they stay still.
+
+```html
+<!-- Leans toward the pointer (0 to 1; default 0.3), springs back when it leaves -->
+<button motionMagnetic>Get started</button>
+
+<!-- Tilts in 3D toward the pointer (max degrees; default 10) -->
+<article class="card" [motionTilt]="12">…</article>
+
+<!-- Follows the pointer around its parent; scales in on enter, out on leave -->
+<section style="position: relative">
+  <div class="glow" motionFollowPointer></div>
+</section>
+```
+
+`motionTilt` also sets `--motion-pointer-x` / `--motion-pointer-y` (0% to 100%) on the element, for a glare in CSS:
+
+```css
+.card::after { background: radial-gradient(circle at var(--motion-pointer-x) var(--motion-pointer-y), #fff3, transparent 50%); }
+```
+
+| Directive | Inputs |
+|---|---|
+| `motionMagnetic` | strength (0 to 1), `magneticRadius` (px of extra reach, 24), `magneticTransition` |
+| `motionTilt` | max degrees, `tiltScale` (1.02), `tiltPerspective` (900), `tiltTransition` |
+| `motionFollowPointer` | `'parent'` (default), `'window'` or an element; `followTransition`; `followHide` (true) |
+
+Each exposes signals: `active()` (magnetic, follow) and `hovering()` (tilt).
+
+### Drag
+`motionDrag` makes an element draggable, like Framer Motion's `drag` prop.
+
+```html
+<!-- Free drag -->
+<div motionDrag>Drag me</div>
+
+<!-- A track that can't be dragged past the edges of its window -->
+<div class="window"><div class="track" motionDrag="x" dragConstraints="parent">…</div></div>
+
+<!-- A carousel that snaps to slides; buttons call moveTo() -->
+<div class="track" motionDrag="x" [dragSnap]="{ x: [0, -320, -640] }" #drag="motionDrag" (dragEnd)="onEnd($event)">…</div>
+<button (click)="drag.moveTo(-320)">Next</button>
+```
+
+| Input | Default | What it does |
+|---|---|---|
+| `motionDrag` | both | Axis: `'x'`, `'y'` or both |
+| `dragConstraints` | none | `'parent'`, an element, or `{ top, right, bottom, left }` px from the resting position |
+| `dragElastic` | 0.35 | How far it stretches past the constraints (0 to 1) |
+| `dragMomentum` | true | Glide on after release in the direction it was thrown |
+| `dragSnap` | none | `{ x: [...], y: [...] }`: settle on the point nearest where it was heading |
+| `dragTransition` | spring | Spring for settling and `moveTo()` |
+| `dragThreshold` | 3 | Pixels to move before a drag starts, so clicks inside still work |
+
+Outputs: `dragStart`, `dragMove` and `dragEnd`, each with `{ x, y, offset, velocity }`. Signals: `x()`, `y()`, `dragging()`. Method: `moveTo(x, y?)`.
+
+The click that ends a drag is swallowed, so links inside a draggable don't open by accident. It sets `touch-action` for the axis (dragging along x still lets the page scroll vertically on touch screens). Don't give the dragged element a CSS transform of its own; wrap it instead.
+
 ## Angular Control Flow Integration
 
 Angular's control flow (`@if`, `@for`, etc.) removes elements immediately from the DOM when conditions change. To support exit animations, `@hilux/ngx-motion` provides structural directives that manage the animation lifecycle.
@@ -313,10 +374,14 @@ The directives work seamlessly with Angular's new control flow syntax:
 | `variants` + `staggerChildren` | `[variants]` + `[transition]="{ staggerChildren }"` |
 | `transition={{ type: 'spring' }}` | `[transition]="{ type: 'spring' }"` |
 | `<AnimatePresence>` | `*motionIf` or `*motionPresence` |
+| `useScroll` + `useTransform` | `[motionScroll]` |
+| `drag`, `dragConstraints`, `dragElastic`, `dragMomentum` | `motionDrag`, `dragConstraints`, `dragElastic`, `dragMomentum` |
 
 ## Changelog
 
 **Unreleased**
+- New pointer directives: `motionMagnetic`, `motionTilt` and `motionFollowPointer`. See [Pointer Motion](#pointer-motion).
+- New `motionDrag` directive: drag with constraints, elastic edges, momentum and snap points. See [Drag](#drag).
 - New `motionScroll` directive for scroll-linked values: keyframes mapped to scroll progress, plus `progress()` and `velocity()` signals. See [Scroll-Linked Values](#scroll-linked-values).
 - A `runInView` element nested inside another motion parent now plays its own children when it scrolls into view. Before, only the element itself animated (so, for example, split-text letters inside an in-view group never appeared).
 

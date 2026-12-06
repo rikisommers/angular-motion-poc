@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MotionOneDirective } from 'ngx-motion';
+import { MotionFollowPointerDirective, MotionOneDirective } from 'ngx-motion';
 import { ProSplitTextComponent } from '../../components/split-text.component';
 import { ProRotatingWordsComponent } from '../../components/rotating-words.component';
 import { ProEyebrowComponent, ProRevealDirective, ProRevealGroupDirective, ProSectionComponent } from '../../ui';
@@ -13,7 +13,7 @@ const EASE = [0.22, 1, 0.36, 1];
 @Component({
   selector: 'pro-studio-home',
   imports: [
-    RouterLink, MotionOneDirective, ProSplitTextComponent, ProRotatingWordsComponent, ProEyebrowComponent, ProRevealDirective,
+    RouterLink, MotionOneDirective, MotionFollowPointerDirective, ProSplitTextComponent, ProRotatingWordsComponent, ProEyebrowComponent, ProRevealDirective,
     ProRevealGroupDirective, ProSectionComponent, StudioArtComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -29,6 +29,10 @@ const EASE = [0.22, 1, 0.36, 1];
     .meta { font-size: 14px; color: var(--pro-subtle); text-align: right; }
     .summary { grid-column: 1 / -1; font-size: 15px; color: var(--pro-muted); }
     ol.dim li a:not(.hot) .title { color: var(--pro-border-strong); }
+    .list { position: relative; }
+    /* Follows the pointer over the index (mouse only; hidden until the pointer is over it) */
+    .view { position: absolute; left: 0; top: 0; z-index: 2; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--pro-fg); color: var(--pro-bg); font-size: 14px; font-weight: 600; pointer-events: none; }
     .preview { position: sticky; top: 96px; height: min(70vh, 560px); margin-top: 24px; border-radius: 6px; overflow: hidden; display: grid; }
     .preview > * { grid-area: 1 / 1; width: 100%; height: 100%; }
     .inline-art { display: none; grid-column: 1 / -1; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; margin-top: 12px; }
@@ -56,7 +60,8 @@ const EASE = [0.22, 1, 0.36, 1];
 
     <section proSection width="wide" space="sm" aria-labelledby="studio-work">
       <div class="index">
-        <div>
+        <div class="list">
+          <span class="view" motionFollowPointer aria-hidden="true">View</span>
           <pro-eyebrow><h2 id="studio-work" style="font: inherit">Selected work, {{ projects.length }}</h2></pro-eyebrow>
           <ol [class.dim]="hovered() !== null" proRevealGroup>
             @for (p of projects; track p.slug; let i = $index) {

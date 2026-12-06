@@ -86,3 +86,16 @@
   white-space: nowrap;
   border: 0;
 }
+
+/*
+ * Glare for tilt cards: pair with ngx-motion's motionTilt, which sets
+ * --motion-pointer-x / --motion-pointer-y as the pointer moves.
+ *   <article class="pro-glare" [motionTilt]="10">…</article>
+ */
+.pro-glare { position: relative; isolation: isolate; }
+.pro-glare::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: radial-gradient(circle at var(--motion-pointer-x, 50%) var(--motion-pointer-y, 0%), color-mix(in srgb, var(--pro-fg) 14%, transparent), transparent 55%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.pro-glare:hover::after { opacity: 1; }

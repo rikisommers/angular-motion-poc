@@ -6,7 +6,7 @@ import {
 } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
-import { MotionIfDirective, MotionOneDirective } from 'ngx-motion';
+import { MotionIfDirective, MotionMagneticDirective, MotionOneDirective } from 'ngx-motion';
 import { ProPageDirective } from '../../shared/pro-page';
 import { ProArrowLinkComponent, ProThemeToggleComponent } from '../../ui';
 import { STUDIO_NAME } from './studio-data';
@@ -25,7 +25,7 @@ const CURTAIN_EASE = [0.76, 0, 0.24, 1];
  */
 @Component({
   selector: 'pro-studio-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, MotionOneDirective, MotionIfDirective, ProPageDirective, ProThemeToggleComponent, ProArrowLinkComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, MotionOneDirective, MotionMagneticDirective, MotionIfDirective, ProPageDirective, ProThemeToggleComponent, ProArrowLinkComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [`
     :host { display: block; }
@@ -97,7 +97,7 @@ const CURTAIN_EASE = [0.76, 0, 0.24, 1];
       <router-outlet />
 
       <footer class="foot inverse">
-        <a proArrowLink routerLink="/templates/studio/contact">Have a project?<br><em>Let's talk</em></a>
+        <a proArrowLink routerLink="/templates/studio/contact" [motionMagnetic]="0.12" [magneticRadius]="60">Have a project?<br><em>Let's talk</em></a>
         <div class="row"><span>© 2026 {{ name }}. A fictional studio.</span><span>Wellington · Lisbon</span></div>
       </footer>
 

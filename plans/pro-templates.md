@@ -113,7 +113,7 @@ Each phase ships something visible, ordered so it never waits on unbuilt library
   - animated tabs
   - expanding cards
 - **Template: gallery / e-commerce ("Gallery").** Grid → detail with a shared-element image transition, plus a cart drawer (presence). Built as Canvas (gallery) and Shop (e-commerce), December 2026.
-- **Template: docs / changelog ("Docs")** with animated sidebar, tabs and timeline entries.
+- ~~**Template: docs / changelog ("Docs")**~~ dropped: docs are not a good fit for motion.
 
 ### Phase 4: after L3/L4 (pointer and drag)
 - **Components:**
@@ -122,7 +122,7 @@ Each phase ships something visible, ordered so it never waits on unbuilt library
   - 3D tilt cards
   - draggable carousel
   - swipe card stack
-- **Template: AI product landing ("Agent")** combining the above with an animated chat demo.
+- **Template: AI product landing ("Agent")** combining the above with an animated chat demo. Built, December 2026.
 
 ## 5. Quality bar (what makes it "Pro")
 
@@ -249,6 +249,23 @@ Not done yet:
 - **New primitives:** `pro-drawer`, `pro-quantity-stepper`, `pro-swatches` (also in the gallery's Components tab).
 - **App:** routes with `data.ownTransitions` (Shop, Studio) skip the site-wide view-transition crossfade between their own pages.
 - **Bundle notes:** component-level `providers` and `linkedSignal` each pulled about 2.5 kB of Angular core into `main` (nothing else in the app used them); the store is a root service and the product page uses plain signals. Initial total about 515 kB.
+
+### L3/L4 pointer and drag, and the Agent template (December 2026): built
+
+- **Library (free), not released yet (README "Unreleased"):**
+  - `motionMagnetic`, `motionTilt` (also sets `--motion-pointer-x/y` for a glare) and `motionFollowPointer`. Springs; mouse and pen only; still with reduced motion.
+  - `motionDrag`: axis, constraints (`'parent'`, an element or pixel bounds; works for elements larger than the parent, like carousel tracks), elastic edges, momentum, snap points, `moveTo()`, `x()`/`y()`/`dragging()` signals and start/move/end outputs. Swallows the click that ends a drag; sets `touch-action` per axis.
+  - Specs for all four (38 library tests).
+- **Pro components:** `pro-chat-demo` (a scripted agent conversation: typing, thinking, tool calls that check off and expand, streamed answer, result card; loops), `pro-drag-carousel`, `pro-swipe-stack`, `pro-cursor-glow`, and a `.pro-glare` utility in the theme.
+- **Sections:** agent hero, tilt feature cards, swipe-to-review, use-case carousel.
+- **Template:** `/templates/agent`, Relay, a fictional AI agent product (violet accent, dark by default).
+- **Rolled into existing pages:**
+  - Launch: magnetic hero and CTA buttons; tilt with glare on the bento cells.
+  - Studio: a "View" bubble follows the pointer over the project index; magnetic footer link.
+  - Shop: draggable "Pairs well with" carousel, tilting product image, magnetic add to cart.
+  - Canvas: magnetic close and prev/next.
+  - Examples: new Scroll-Linked, Pointer and Drag examples (grid tiles, sidebar, pager).
+- **Dropped:** the docs template (not a good fit for motion).
 
 ## 8. Decisions needed
 

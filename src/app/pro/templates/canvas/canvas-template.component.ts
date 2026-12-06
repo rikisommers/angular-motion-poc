@@ -1,7 +1,7 @@
 import {
   ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, inject, signal, viewChild,
 } from '@angular/core';
-import { MotionAnimationService } from 'ngx-motion';
+import { MotionAnimationService, MotionMagneticDirective } from 'ngx-motion';
 import { ProPageDirective, prefersReducedMotion } from '../../shared/pro-page';
 import { InfiniteGridSelection, ProInfiniteGridComponent } from '../../components/infinite-grid.component';
 import { ProBrandComponent, ProButtonComponent, ProEyebrowComponent, ProThemeToggleComponent } from '../../ui';
@@ -19,7 +19,7 @@ const SPRING = { type: 'spring', stiffness: 240, damping: 30, mass: 0.9 };
 @Component({
   selector: 'pro-canvas-template',
   imports: [
-    ProPageDirective, ProInfiniteGridComponent, ProBrandComponent, ProButtonComponent, ProEyebrowComponent, ProThemeToggleComponent,
+    ProPageDirective, MotionMagneticDirective, ProInfiniteGridComponent, ProBrandComponent, ProButtonComponent, ProEyebrowComponent, ProThemeToggleComponent,
     CanvasArtComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -86,7 +86,7 @@ const SPRING = { type: 'spring', stiffness: 240, damping: 30, mass: 0.9 };
       @if (open(); as o) {
         <div class="detail" role="dialog" aria-modal="true" aria-labelledby="canvas-work-title">
           <div class="backdrop" #backdrop (click)="close()"></div>
-          <button class="close" #closeBtn type="button" aria-label="Close" (click)="close()">×</button>
+          <button class="close" #closeBtn type="button" aria-label="Close" (click)="close()" [motionMagnetic]="0.4">×</button>
           <div class="layout">
             <div class="frame" #frame>
               @for (w of [o.work]; track w.id) { <canvas-art [work]="w" /> }
@@ -99,8 +99,8 @@ const SPRING = { type: 'spring', stiffness: 240, damping: 30, mass: 0.9 };
                 <dl><dt>Year</dt><dd>{{ w.year }}</dd><dt>Medium</dt><dd>{{ w.medium }}</dd></dl>
                 <p class="note">{{ w.note }}</p>
                 <div class="nav">
-                  <button proButton="secondary" size="sm" type="button" (click)="step(-1)">← Previous</button>
-                  <button proButton="secondary" size="sm" type="button" (click)="step(1)">Next →</button>
+                  <button proButton="secondary" size="sm" type="button" (click)="step(-1)" [motionMagnetic]="0.25">← Previous</button>
+                  <button proButton="secondary" size="sm" type="button" (click)="step(1)" [motionMagnetic]="0.25">Next →</button>
                 </div>
               }
             </div>

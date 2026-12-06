@@ -17,6 +17,10 @@ import { ProHeroParallaxComponent } from './sections/hero/hero-parallax.componen
 import { ProScrollStoryComponent } from './sections/scroll/scroll-story.component';
 import { ProHorizontalScrollComponent } from './sections/scroll/horizontal-scroll.component';
 import { ProVelocityMarqueeComponent } from './sections/scroll/velocity-marquee.component';
+import { ProHeroAgentComponent } from './sections/hero/hero-agent.component';
+import { ProTiltFeaturesComponent } from './sections/features/tilt-features.component';
+import { ProSwipeReviewComponent } from './sections/showcase/swipe-review.component';
+import { ProUseCaseCarouselComponent } from './sections/showcase/use-case-carousel.component';
 import {
   CommerceDemo, DrawerDemo, GradientDemo, MarqueeDemo, RotatingDemo, ScrambleDemo, SplitTextDemo, TickerDemo, TypewriterDemo,
 } from './components/demos';
@@ -45,6 +49,8 @@ export const SECTIONS: ProBlock[] = [
     description: 'Developer hero: a command types itself, the output prints line by line, the key phrase shimmers.', uses: ['typewriter', 'delayChildren', 'gradient sweep'] },
   { id: 'hero-parallax', tier: 'pro', category: 'Hero', title: 'Hero: parallax layers', component: ProHeroParallaxComponent,
     description: 'Copy, visual and glow leave at different speeds as the hero scrolls away.', uses: ['motionScroll', 'split text'] },
+  { id: 'hero-agent', tier: 'pro', category: 'Hero', title: 'Hero: AI agent', component: ProHeroAgentComponent,
+    description: 'A light that follows the pointer, magnetic buttons, and a chat demo that types, runs tools and streams its answer.', uses: ['motionFollowPointer', 'motionMagnetic', 'split text'] },
   { id: 'scroll-story', tier: 'pro', category: 'Scroll', title: 'Pinned scroll story', component: ProScrollStoryComponent,
     description: 'A sticky stage whose captions cross-fade with the scroll; project a visual and drive it from the story progress.', uses: ['motionScroll', 'progress signal', 'sticky'] },
   { id: 'horizontal-scroll', tier: 'pro', category: 'Scroll', title: 'Horizontal scroll track', component: ProHorizontalScrollComponent,
@@ -57,6 +63,12 @@ export const SECTIONS: ProBlock[] = [
     description: 'Two rows of quotes drifting in opposite directions; hover pauses a row.', uses: ['marquee', 'runInView'] },
   { id: 'bento', tier: 'pro', category: 'Features', title: 'Bento features', component: ProBentoComponent,
     description: 'Six cells, each with a small live illustration: bars, a ticker, avatars, a decoding domain, an event log, a marquee.', uses: ['runInView', 'stagger', 'spring', 'number ticker', 'scramble'] },
+  { id: 'tilt-features', tier: 'pro', category: 'Features', title: 'Tilt feature cards', component: ProTiltFeaturesComponent,
+    description: 'Cards tilt toward the pointer in 3D with a glare that follows it.', uses: ['motionTilt', 'runInView', 'stagger'] },
+  { id: 'swipe-review', tier: 'pro', category: 'Interactive', title: 'Swipe to review', component: ProSwipeReviewComponent,
+    description: 'A stack of proposed actions: drag right to approve, left to send back; the next card rises into place.', uses: ['motionDrag', 'spring', 'number ticker'] },
+  { id: 'use-case-carousel', tier: 'pro', category: 'Interactive', title: 'Draggable carousel', component: ProUseCaseCarouselComponent,
+    description: 'Cards you drag or flick sideways; they snap into place. Buttons, arrow keys and a progress bar.', uses: ['motionDrag', 'dragSnap', 'motionTilt'] },
   { id: 'pricing-tiers', tier: 'pro', category: 'Pricing', title: 'Pricing: three tiers', component: ProPricingTiersComponent,
     description: 'Monthly/yearly switch with a spring thumb; prices ease to their new values.', uses: ['animate on state', 'spring', 'number ticker'] },
   { id: 'pricing-slider', tier: 'pro', category: 'Pricing', title: 'Pricing: usage slider', component: ProPricingSliderComponent,
