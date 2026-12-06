@@ -62,6 +62,8 @@ describe('injectAnimate', () => {
     await run;
     expect(c.count()).toBe(100);
     expect(seen.length).toBeGreaterThan(1);
+    // Motion commits an element's final style a moment after the sequence resolves
+    for (let i = 0; i < 20 && getComputedStyle(b).opacity !== '0.2'; i++) await wait(10);
     expect(getComputedStyle(b).opacity).toBe('0.2');
 
     await c.animate(c.count, 40, { duration: 0.05 });
