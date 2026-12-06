@@ -379,7 +379,7 @@ The directives work seamlessly with Angular's new control flow syntax:
 
 ## Changelog
 
-**Unreleased**
+**2.1.0**
 - New pointer directives: `motionMagnetic`, `motionTilt` and `motionFollowPointer`. See [Pointer Motion](#pointer-motion).
 - New `motionDrag` directive: drag with constraints, elastic edges, momentum and snap points. See [Drag](#drag).
 - New `motionScroll` directive for scroll-linked values: keyframes mapped to scroll progress, plus `progress()` and `velocity()` signals. See [Scroll-Linked Values](#scroll-linked-values).
