@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild, ChangeDetectionStrategy, Type, signal } from '@angular/core';
 import { ActivatedRouteSnapshot, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { ThemeService } from './services/theme.service';
-import { themes } from './utils/theme';
+import { DEFAULT_THEME_DATA } from './utils/default-theme';
 import { ModalComponent } from "./components/base/modal/modal.component";
 import { NavbarComponent } from "./components/navigation/navbar.component";
 import { NgComponentOutlet } from "@angular/common";
@@ -37,13 +37,8 @@ export class AppComponent implements OnInit {
     this.setTheme('light');
   }
 
-  setTheme(themeKey: string) {
-    const theme = themes.akc12;
-    if (theme) {
-      this.themeService.updateTheme(theme.data);
-    } else {
-      console.error(`Theme not found: ${themeKey}`);
-    }
+  setTheme(_themeKey: string) {
+    this.themeService.updateTheme(DEFAULT_THEME_DATA);
   }
 
   openModal() {
