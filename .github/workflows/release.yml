@@ -1,0 +1,33 @@
+name: GitHub Release
+
+# Pushing a version tag (v2.7.0) creates its GitHub release, with the notes
+# from that version's changelog entry in projects/ngx-motion/README.md.
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Release $TAG already exists"
+            exit 0
+          fi
+          node scripts/release-notes.mjs "$TAG" > notes.md
+          gh release create "$TAG" --verify-tag --title "ngx-motion ${TAG#v}" --notes-file notes.md
