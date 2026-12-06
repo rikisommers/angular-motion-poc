@@ -1,7 +1,7 @@
 import {
   ChangeDetectionStrategy, Component, ElementRef, Injector, afterNextRender, computed, inject, signal, viewChild, viewChildren,
 } from '@angular/core';
-import { MotionAnimationService } from 'ngx-motion';
+import { MotionAnimationService, MotionLayoutDirective } from 'ngx-motion';
 import { prefersReducedMotion } from '../../shared/pro-page';
 import { ProChoiceChipsComponent, ProEyebrowComponent, ProSegmentedComponent, ProSegment } from '../../ui';
 import { ProSplitTextComponent } from '../../components/split-text.component';
@@ -26,7 +26,7 @@ function listFor(filter: 'All' | Category, sort: Sort): Product[] {
  */
 @Component({
   selector: 'pro-shop-catalog',
-  imports: [ShopCardComponent, ProChoiceChipsComponent, ProSegmentedComponent, ProEyebrowComponent, ProSplitTextComponent],
+  imports: [ShopCardComponent, MotionLayoutDirective, ProChoiceChipsComponent, ProSegmentedComponent, ProEyebrowComponent, ProSplitTextComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [`
     :host { display: block; }
@@ -60,7 +60,7 @@ function listFor(filter: 'All' | Category, sort: Sort): Product[] {
       <p class="found" aria-live="polite">{{ list().length }} {{ list().length === 1 ? 'piece' : 'pieces' }}</p>
       <div class="grid" #grid>
         @for (p of list(); track p.slug) {
-          <shop-card [product]="p" [initialGlaze]="returning?.slug === p.slug ? returning!.glaze : null"
+          <shop-card motionLayout="position" [layoutTransition]="spring" [product]="p" [initialGlaze]="returning?.slug === p.slug ? returning!.glaze : null"
             (open)="open($event)" (quickAdd)="store.addWithFlight($event.art, $event.product.slug, $event.glaze)" />
         }
       </div>
@@ -81,6 +81,7 @@ export class ShopCatalogComponent {
   readonly returning = this.store.takeFlight();
 
   private readonly motion = inject(MotionAnimationService);
+  protected readonly spring = SPRING;
   private readonly injector = inject(Injector);
   private readonly reduced = prefersReducedMotion();
   private readonly grid = viewChild.required<ElementRef<HTMLElement>>('grid');
@@ -127,31 +128,23 @@ export class ShopCatalogComponent {
   }
 
   /**
-   * FLIP the grid through a change: fade out the cards that are leaving,
-   * apply the change, then move every remaining card from its old place to
-   * its new one and grow the new ones in.
+   * Re-flow the grid through a change: fade out the cards that are leaving,
+   * apply the change and grow the new ones in. The cards that stay glide to
+   * their new places by themselves (motionLayout).
    */
   private async reflow(apply: () => void, next: Product[]) {
     if (this.reduced || this.busy) { apply(); return; }
     this.busy = true;
     const keep = new Set(next.map(p => p.slug));
-    const before = new Map(this.cardEls().map(el => [el.dataset['slug']!, el.getBoundingClientRect()]));
+    const had = new Set(this.cardEls().map(el => el.dataset['slug']!));
     const leaving = this.cardEls().filter(el => !keep.has(el.dataset['slug']!));
     if (leaving.length) await this.motion.animate(leaving, { opacity: 0, scale: 0.92 }, { duration: 0.18, ease: 'easeIn' });
-    apply();
     afterNextRender(() => {
-      for (const el of this.cardEls()) {
-        const was = before.get(el.dataset['slug']!);
-        if (was) {
-          const now = el.getBoundingClientRect();
-          const dx = was.left - now.left, dy = was.top - now.top;
-          if (dx || dy) this.motion.animate(el, { x: [dx, 0], y: [dy, 0] }, SPRING);
-        } else {
-          this.motion.animate(el, { opacity: [0, 1], scale: [0.92, 1] }, { duration: 0.4, ease: EASE, delay: 0.1 });
-        }
-      }
+      const fresh = this.cardEls().filter(el => !had.has(el.dataset['slug']!));
+      if (fresh.length) this.motion.animate(fresh, { opacity: [0, 1], scale: [0.92, 1] }, { duration: 0.4, ease: EASE, delay: 0.1 });
       this.busy = false;
     }, { injector: this.injector });
+    apply();
   }
 
   private cardEls() {

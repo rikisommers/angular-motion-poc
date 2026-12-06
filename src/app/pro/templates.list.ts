@@ -62,6 +62,13 @@ export const TEMPLATES: ProTemplate[] = [
     pages: ['Infinite grid', 'Detail view'],
   },
   {
+    id: 'album', tier: 'pro', title: 'Album',
+    description: 'Photo library: filters and grid sizes re-flow with layout animations (cells glide and resize, the selected pill slides), photos grow out of the grid into a lightbox you can swipe through, and fly back on close. Favourites, keyboard and a phone layout.',
+    route: '/templates/album',
+    sections: [],
+    pages: ['Library', 'Lightbox'],
+  },
+  {
     id: 'shop', tier: 'pro', title: 'Shop',
     description: 'E-commerce for a fictional ceramics studio: the catalog re-flows as you filter and sort, product images carry over between pages, add to cart flies into the cart, and a cart drawer with a free-shipping meter.',
     route: '/templates/shop',

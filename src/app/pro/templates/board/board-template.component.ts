@@ -2,7 +2,7 @@ import {
   ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, NgZone, afterNextRender, computed, inject, signal, viewChild,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { MotionAnimationService, MotionMagneticDirective, MotionOneDirective, MotionPanDirective, PanInfo } from 'ngx-motion';
+import { MotionAnimationService, MotionLayoutDirective, MotionMagneticDirective, MotionOneDirective, MotionPanDirective, PanInfo } from 'ngx-motion';
 import { ProPageDirective, prefersReducedMotion } from '../../shared/pro-page';
 import { ProNumberTickerComponent } from '../../components/number-ticker.component';
 import { ProAvatarComponent, ProButtonComponent, ProThemeToggleComponent } from '../../ui';
@@ -29,7 +29,7 @@ const EDGE = 64;
 @Component({
   selector: 'pro-board-template',
   imports: [
-    NgTemplateOutlet, MotionMagneticDirective, MotionOneDirective, MotionPanDirective, ProPageDirective, ProNumberTickerComponent,
+    NgTemplateOutlet, MotionLayoutDirective, MotionMagneticDirective, MotionOneDirective, MotionPanDirective, ProPageDirective, ProNumberTickerComponent,
     ProAvatarComponent, ProButtonComponent, ProThemeToggleComponent, BoardDetailsComponent, BoardSidebarComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -164,7 +164,8 @@ const EDGE = 64;
                   @let t = tasks()[id];
                   <article #card class="card" tabindex="0" [attr.data-id]="id" [class.ghost]="lift()?.id === id" [class.dim]="dimmed(t)"
                     [class.is-done]="c.id === 'done'" [attr.aria-label]="t.title + ', ' + labels[t.label].name + ', ' + c.title"
-                    motionPan [panDisabled]="coarse()" (panStart)="pickUp(id, $event, card)" (click)="open(id)" (keydown)="onKey($event, id)">
+                    motionPan [panDisabled]="coarse()" (panStart)="pickUp(id, $event, card)" (click)="open(id)" (keydown)="onKey($event, id)"
+                    motionLayout="position" [motionLayoutId]="'card-' + id" [layoutTransition]="flip">
                     <ng-container *ngTemplateOutlet="body; context: { $implicit: t, done: c.id === 'done' }" />
                     @if (coarse()) {
                       <span class="grip" aria-hidden="true" motionPan (panStart)="pickUp(id, $event, card)">⠿</span>
@@ -238,6 +239,7 @@ export class BoardTemplateComponent {
   });
 
   private readonly motion = inject(MotionAnimationService);
+  protected readonly flip = FLIP;
   private readonly zone = inject(NgZone);
   private readonly injector = inject(Injector);
   private readonly boardEl = viewChild.required<ElementRef<HTMLElement>>('boardEl');
@@ -366,23 +368,16 @@ export class BoardTemplateComponent {
     if (cur !== col || curIndex !== index) this.place(l.id, col, index);
   }
 
-  /** Move a card to a column and index, gliding every card from where it was. */
+  /**
+   * Move a card to a column and index. Every card glides from where it was by
+   * itself: each one has a motionLayoutId, so a card that changes column (a
+   * new element there) starts where the old one was.
+   */
   private place(id: string, col: ColumnId, index: number, then?: () => void) {
-    const before = new Map<string, DOMRect>();
-    this.boardEl().nativeElement.querySelectorAll<HTMLElement>('[data-id]').forEach(el => before.set(el.dataset['id']!, el.getBoundingClientRect()));
     this.pending = true;
     // Registered before the change, which renders synchronously when set from outside the zone
     afterNextRender(() => {
       this.pending = false;
-      this.boardEl().nativeElement.querySelectorAll<HTMLElement>('[data-id]').forEach(el => {
-        const was = before.get(el.dataset['id']!);
-        if (!was || this.reduced) return;
-        const r = el.getBoundingClientRect(), m = new DOMMatrix(getComputedStyle(el).transform);
-        const dx = was.left - (r.left - m.m41), dy = was.top - (r.top - m.m42);
-        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
-        el.style.transform = `translate(${dx}px, ${dy}px)`;
-        this.zone.runOutsideAngular(() => this.motion.animate(el, { x: [dx, 0], y: [dy, 0] }, FLIP));
-      });
       then?.();
     }, { injector: this.injector });
     this.zone.run(() => this.board.update(b => {

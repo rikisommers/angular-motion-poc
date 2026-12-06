@@ -1,0 +1,158 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { BlockCodeComponent } from '../../components/blocks/block-code/block-code.component';
+
+interface Section {
+  id: string;
+  title: string;
+  since: string;
+  intro: string;
+  code: string;
+  api: [name: string, what: string][];
+  example: string;
+}
+
+/** Docs for the interaction and layout directives (2.1 and 2.2): one article each, with code, the main options and a link to the live example. */
+@Component({
+  selector: 'docs-interaction',
+  imports: [BlockCodeComponent, RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'contents' },
+  template: `
+    @for (s of sections; track s.id) {
+      <article class="flex flex-col gap-16" [id]="s.id">
+        <div class="flex flex-wrap gap-12 items-center">
+          <h2 class="text-2xl font-bold text-gray-100">{{ s.title }}</h2>
+          <span class="px-8 py-2 text-xs text-gray-300 rounded-full border border-gray-700">since {{ s.since }}</span>
+        </div>
+        <p class="text-sm text-gray-400">{{ s.intro }}</p>
+        <block-code [code]="s.code" language="html" />
+        <dl class="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-x-16 gap-y-8 text-sm">
+          @for (a of s.api; track a[0]) {
+            <dt><code class="text-gray-200">{{ a[0] }}</code></dt>
+            <dd class="m-0 text-gray-400">{{ a[1] }}</dd>
+          }
+        </dl>
+        <a [routerLink]="s.example" class="self-start text-sm text-yellow-300 hover:underline">See the live example →</a>
+      </article>
+    }
+  `,
+})
+export class DocsInteractionComponent {
+  readonly sections: Section[] = [
+    {
+      id: 'scroll', title: 'Scroll-Linked Values', since: '2.1',
+      intro: 'Map scroll progress to styles, like useScroll + useTransform: parallax, progress bars and pinned sections. The values follow the scroll position directly, so scrolling back plays them in reverse.',
+      code: `<!-- Page progress bar -->
+<div class="bar" [motionScroll]="{ scaleX: [0, 1] }" scrollTarget="container"></div>
+
+<!-- Parallax: rises 120px and fades while it crosses the viewport -->
+<img src="hero.png" [motionScroll]="{ y: [0, -120], opacity: [1, 0] }" />
+
+<!-- Pinned section: read progress as a signal -->
+<section motionScroll #story="motionScroll" [scrollOffset]="['start start', 'end end']" style="height: 300vh">
+  <div style="position: sticky; top: 0">{{ story.progress() | percent }}</div>
+</section>`,
+      api: [
+        ['[motionScroll]', 'Keyframes per style, spread across the scroll range. Empty to only track progress.'],
+        ['scrollTarget', 'The element itself (default), or "container" for the whole scroll container.'],
+        ['scrollOffset', 'Start and end of the range; [\'start end\', \'end start\'] by default.'],
+        ['progress(), velocity()', 'Signals, via #s="motionScroll". Scrolling itself never triggers change detection.'],
+      ],
+      example: '/examples/scroll',
+    },
+    {
+      id: 'pointer', title: 'Pointer Motion', since: '2.1',
+      intro: 'Elements that react to the pointer, on springs: magnetic buttons, 3D tilt cards and cursor followers. Nothing moves on touch screens or with reduced motion.',
+      code: `<!-- Leans toward the pointer (strength 0 to 1) -->
+<button [motionMagnetic]="0.4">Get started</button>
+
+<!-- Tilts in 3D toward the pointer (max degrees) -->
+<article class="card" [motionTilt]="12" [tiltScale]="1.03">…</article>
+
+<!-- Follows the pointer around its parent -->
+<section style="position: relative">
+  <div class="glow" motionFollowPointer></div>
+</section>`,
+      api: [
+        ['motionMagnetic', 'Strength (0 to 1, default 0.3); magneticRadius for extra reach.'],
+        ['motionTilt', 'Max degrees (default 10), tiltScale, tiltPerspective. Sets --motion-pointer-x/y for a glare.'],
+        ['motionFollowPointer', 'Follows the pointer around its parent, the window or an element; hides when it leaves.'],
+      ],
+      example: '/examples/pointer',
+    },
+    {
+      id: 'drag', title: 'Drag', since: '2.1',
+      intro: 'Drag an element, with constraints, elastic edges, momentum and snap points, like Framer Motion\'s drag props. For carousels, sliders, bottom sheets and card stacks.',
+      code: `<!-- A carousel that snaps to slides; the buttons call moveTo() -->
+<div class="window">
+  <div class="track" motionDrag="x" dragConstraints="parent"
+       [dragSnap]="{ x: [0, -320, -640] }" #drag="motionDrag" (dragEnd)="onEnd($event)">…</div>
+</div>
+<button (click)="drag.moveTo(-320)">Next</button>`,
+      api: [
+        ['motionDrag', 'The axis: "x", "y", or empty for both.'],
+        ['dragConstraints', '"parent", an element, or { top, right, bottom, left } in px.'],
+        ['dragElastic, dragMomentum', 'Stretch past the constraints (0.35), and glide on after a throw.'],
+        ['dragSnap, moveTo()', 'Settle on the nearest snap point; move it from code via #drag="motionDrag".'],
+      ],
+      example: '/examples/drag',
+    },
+    {
+      id: 'pan', title: 'Pan & Swipe', since: '2.1',
+      intro: 'Pointer movement without moving anything for you: you get offset, delta and velocity, and decide what happens. Swipe reports a direction when the pan was long or fast enough.',
+      code: `<div motionPan="x"
+     [whilePan]="{ scale: 0.98 }"
+     (pan)="offset.set($event.offset.x)"
+     (swipe)="$event.direction === 'left' ? next() : prev()">…</div>`,
+      api: [
+        ['motionPan', 'The axis; on touch screens the other axis still scrolls.'],
+        ['(panStart), (pan), (panEnd)', 'Each with point, delta, offset and velocity.'],
+        ['(swipe)', 'A direction, once swipeDistance or swipeVelocity is passed.'],
+        ['whilePan', 'Styles while panning, sprung back afterwards.'],
+      ],
+      example: '/examples/gestures',
+    },
+    {
+      id: 'reorder', title: 'Reorder', since: '2.1',
+      intro: 'Drag-to-reorder lists, like Reorder.Group and Reorder.Item. The order is two-way bound, so your array updates as you drag, and the other items glide aside. Alt + arrow keys move the focused item.',
+      code: `<ul [(motionReorderGroup)]="tasks" (reorderEnd)="save($event)">
+  @for (t of tasks(); track t) {
+    <li [motionReorderItem]="t" tabindex="0">{{ t }}</li>
+  }
+</ul>`,
+      api: [
+        ['[(motionReorderGroup)]', 'The values in order (a signal); reorderAxis is "y" by default.'],
+        ['[motionReorderItem]', 'The item\'s value. Track by identity in @for, not $index.'],
+        ['(reorderEnd)', 'The order after a drag or key move.'],
+      ],
+      example: '/examples/reorder',
+    },
+    {
+      id: 'layout', title: 'Layout Animations', since: '2.2',
+      intro: 'Change the layout however you like (reorder, filter, flex to grid, a class) and motionLayout animates each element from where it was to where it is now. motionLayoutId hands one element\'s place to the next with the same id: sliding tab pills, and thumbnails that grow into a lightbox and fly back.',
+      code: `<!-- Glides to its new place and size -->
+@for (p of photos(); track p.id) {
+  <div class="cell" motionLayout>
+    <img [src]="p.src" />
+    <span motionLayoutCorrect>{{ p.title }}</span>
+  </div>
+}
+
+<!-- Shared element: a new pill starts where the last one was -->
+@for (tab of tabs; track tab) {
+  <button (click)="active.set(tab)">
+    @if (active() === tab) { <span class="pill" motionLayoutId="pill"></span> }
+    {{ tab }}
+  </button>
+}`,
+      api: [
+        ['motionLayout', 'Position and size; "position" only moves, "size" only resizes.'],
+        ['motionLayoutId', 'Shared id. While two are mounted the newer shows; remove it and the older flies back from it.'],
+        ['motionLayoutCorrect', 'On content inside: counter-scaled, so text keeps its size. Corner radii are corrected for you.'],
+        ['layoutTransition', 'The transition (a spring by default). Events: layoutAnimationStart, layoutAnimationComplete.'],
+      ],
+      example: '/examples/layout',
+    },
+  ];
+}
