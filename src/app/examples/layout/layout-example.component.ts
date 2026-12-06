@@ -43,7 +43,8 @@ const COLORS = ['#fde047', '#f9a8d4', '#93c5fd', '#86efac', '#fdba74', '#c4b5fd'
             <p class="text-xs text-gray-400 leading-relaxed">The pill is a new element in each tab; <code>motionLayoutId</code> starts it where the last one was. The knob is moved by <code>justify-content</code> alone.</p>
           </div>
 
-          <div class="flex flex-col gap-[16px] w-[340px] max-w-full">
+          <!-- Fixed height: the page around the other demos stays put when the list grows -->
+          <div class="flex flex-col gap-[16px] w-[340px] max-w-full h-[472px]">
             <div class="flex flex-wrap gap-[8px]">
               <button type="button" class="shuffle h-[32px] px-[12px] rounded-lg bg-[#262626] border border-gray-700 text-sm text-gray-100 cursor-pointer" (click)="shuffle()">Shuffle</button>
               <button type="button" class="filter h-[32px] px-[12px] rounded-lg bg-[#262626] border border-gray-700 text-sm text-gray-100 cursor-pointer"
@@ -53,11 +54,11 @@ const COLORS = ['#fde047', '#f9a8d4', '#93c5fd', '#86efac', '#fdba74', '#c4b5fd'
             </div>
             <ul class="tiles m-0 p-0 list-none gap-[8px]" [class.grid]="!list()" [class.grid-cols-3]="!list()" [class.flex]="list()" [class.flex-col]="list()">
               @for (n of shown(); track n) {
-                <li motionLayout="position" class="tile flex items-center gap-[12px] rounded-xl font-semibold text-black"
+                <li motionLayout class="tile flex items-center gap-[12px] rounded-xl font-semibold text-black"
                   [class.h-[88px]]="!list()" [class.justify-center]="!list()" [class.h-[40px]]="list()" [class.px-[14px]]="list()"
                   [style.background]="colors[n % colors.length]">
-                  <span>{{ n }}</span>
-                  @if (list()) { <span class="text-sm font-normal">Item {{ n }}</span> }
+                  <span motionLayoutCorrect>{{ n }}</span>
+                  @if (list()) { <span class="text-sm font-normal" motionLayoutCorrect>Item {{ n }}</span> }
                 </li>
               }
             </ul>
@@ -84,10 +85,11 @@ export class LayoutExampleComponent {
     this.order.set(a);
   }
 
-  codeExample = `<!-- Glides to its new place whenever the layout changes -->
+  codeExample = `<!-- Glides to its new place and size whenever the layout changes;
+     motionLayoutCorrect keeps the text from stretching -->
 <ul [class.grid]="!list()">
   @for (n of items(); track n) {
-    <li motionLayout="position">{{ n }}</li>
+    <li motionLayout><span motionLayoutCorrect>{{ n }}</span></li>
   }
 </ul>
 
@@ -105,6 +107,7 @@ export class LayoutExampleComponent {
 }
 
 <!-- motionLayout       position and size (scales)
-     motionLayout="position"   moves only: text never stretches
+     motionLayout="position"   moves only
+     motionLayoutCorrect       on content inside: counter-scaled, keeps its size
      [layoutTransition]="{ type: 'spring', stiffness: 700, damping: 30 }" -->`;
 }

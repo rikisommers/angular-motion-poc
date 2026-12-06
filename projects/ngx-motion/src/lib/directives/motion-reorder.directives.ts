@@ -72,7 +72,9 @@ export class MotionReorderGroupDirective<T = unknown> {
     const next = [...values];
     next.splice(to, 0, ...next.splice(from, 1));
     this.pending = true;
-    this.zone.run(() => this.motionReorderGroup.set(next));
+    // Register before the change: set from outside the zone, the render runs
+    // synchronously as zone.run exits, and a hook registered after it would
+    // wait a frame, painting the moved items at their new places first.
     afterNextRender(() => {
       this.pending = false;
       const axis = this.reorderAxis();
@@ -94,6 +96,7 @@ export class MotionReorderGroupDirective<T = unknown> {
         }
       }
     }, { injector: this.injector });
+    this.zone.run(() => this.motionReorderGroup.set(next));
     return true;
   }
 

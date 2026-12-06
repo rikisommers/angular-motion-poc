@@ -355,7 +355,7 @@ Like Framer Motion's `layout` and `layoutId`. Change the layout however you like
 - `motionLayout`: what animates. Empty (the default) animates position and size, `"position"` only moves (size changes jump, so text never stretches), and `"size"` only resizes.
 - `motionLayoutId`: a shared id. When an element with the same id appears (in the same render or soon after the old one is removed), it starts from the old one's position and size. Works on its own or with `motionLayout`.
 - `layoutTransition`: the transition (a spring by default). `layoutAnimationStart` and `layoutAnimationComplete` are emitted, and `animating()` is a signal, via `exportAs: 'motionLayout'`.
-- Size is animated with scale, so text and borders stretch during a size change. Use `"position"` for elements with text, or animate a background element and keep the content in a sibling.
+- Size is animated with scale. Mark content inside with `motionLayoutCorrect` and it is counter-scaled, so text keeps its size while the box grows or shrinks: `<li motionLayout><span motionLayoutCorrect>{{ item }}</span></li>`. Or use `"position"` to animate position only.
 - Layout animations use the element's `transform`, so don't give it a CSS transform of its own; wrap it instead.
 - Interrupted animations continue from where the element is drawn. Resizing the window re-measures without animating, and with reduced motion nothing animates.
 
@@ -457,7 +457,7 @@ The directives work seamlessly with Angular's new control flow syntax:
 ## Changelog
 
 **2.2.0**
-- New layout animations: `motionLayout` animates elements to their new position and size after any layout change, and `motionLayoutId` makes shared-element transitions. See [Layout Animations](#layout-animations).
+- New layout animations: `motionLayout` animates elements to their new position and size after any layout change (with `motionLayoutCorrect` to keep content from stretching), and `motionLayoutId` makes shared-element transitions. See [Layout Animations](#layout-animations).
 
 **2.1.0**
 - New `motionPan` directive: pan events with offset, delta and velocity, `whilePan` styles, and `swipe` with a direction. See [Pan and Swipe](#pan-and-swipe).

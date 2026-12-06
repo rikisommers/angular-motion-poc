@@ -371,13 +371,7 @@ export class BoardTemplateComponent {
     const before = new Map<string, DOMRect>();
     this.boardEl().nativeElement.querySelectorAll<HTMLElement>('[data-id]').forEach(el => before.set(el.dataset['id']!, el.getBoundingClientRect()));
     this.pending = true;
-    this.zone.run(() => this.board.update(b => {
-      const next = { ...b } as Board;
-      for (const c of COLUMNS) next[c.id] = b[c.id].filter(i => i !== id);
-      next[col] = [...next[col]];
-      next[col].splice(Math.max(0, Math.min(index, next[col].length)), 0, id);
-      return next;
-    }));
+    // Registered before the change, which renders synchronously when set from outside the zone
     afterNextRender(() => {
       this.pending = false;
       this.boardEl().nativeElement.querySelectorAll<HTMLElement>('[data-id]').forEach(el => {
@@ -391,6 +385,13 @@ export class BoardTemplateComponent {
       });
       then?.();
     }, { injector: this.injector });
+    this.zone.run(() => this.board.update(b => {
+      const next = { ...b } as Board;
+      for (const c of COLUMNS) next[c.id] = b[c.id].filter(i => i !== id);
+      next[col] = [...next[col]];
+      next[col].splice(Math.max(0, Math.min(index, next[col].length)), 0, id);
+      return next;
+    }));
   }
 
   /** Release: fly into the slot, then put the card down. */
