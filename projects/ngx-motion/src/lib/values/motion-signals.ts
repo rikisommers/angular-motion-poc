@@ -3,7 +3,6 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { scroll as motionScroll, transform as motionTransform } from 'motion';
-import { MotionAnimationService } from '../services/motion-animation.service';
 
 const BRAND = Symbol('MotionSignal');
 
@@ -161,35 +160,66 @@ export function springSignal(
   options: MotionSignalOptions & { stiffness?: number; damping?: number; mass?: number; restDelta?: number; restSpeed?: number } = {},
 ): SpringSignal {
   const injector = injectorFor(springSignal, options);
-  const motion = injector.get(MotionAnimationService);
-  const browser = isPlatformBrowser(injector.get(PLATFORM_ID));
+  const zone = injector.get(NgZone);
+  const browser = isPlatformBrowser(injector.get(PLATFORM_ID)) && typeof requestAnimationFrame !== 'undefined';
   const reduced = browser && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const { injector: _, ...spring } = options;
+  const { stiffness = 300, damping = 30, mass = 1, restDelta = 0.01, restSpeed = 0.05 } = options;
 
   const start = typeof source === 'number' ? source : isMotionSignal<number>(source) ? source.get() : untracked(source);
   const value = motionSignal(start);
-  let controls: { stop(): void } | undefined;
+  // The spring is integrated here, once per frame. A new target only moves the
+  // goal: nothing restarts, so a target that changes every frame (a pointer,
+  // a drag) is followed smoothly, keeping position and speed.
+  let position = start;
+  let velocity = 0;
+  let target = start;
+  let raf = 0;
+  let last = 0;
+
+  const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
+  const step = (time: number) => {
+    // Long gaps (a background tab) are capped, so it doesn't leap
+    let dt = Math.min(time > last ? time - last : 16, 64) / 1000;
+    last = time;
+    // Small fixed sub-steps keep stiff springs stable
+    while (dt > 0) {
+      const h = Math.min(dt, 0.004);
+      const accel = (-stiffness * (position - target) - damping * velocity) / mass;
+      velocity += accel * h;
+      position += velocity * h;
+      dt -= h;
+    }
+    if (Math.abs(velocity) < restSpeed && Math.abs(position - target) < restDelta) {
+      position = target;
+      velocity = 0;
+      raf = 0;
+    } else {
+      raf = requestAnimationFrame(step);
+    }
+    value.set(position);
+  };
 
   const out = (() => value()) as SpringSignal;
   Object.defineProperty(out, BRAND, { value: true });
   out.get = value.get;
   out.on = value.on;
-  out.getVelocity = value.getVelocity;
-  out.jump = v => { controls?.stop(); controls = undefined; value.set(v); };
-  out.set = target => {
-    if (!browser || reduced) return out.jump(target);
-    const from = value.get();
-    if (from === target && !controls) return;
-    const velocity = value.getVelocity();
-    controls?.stop();
-    controls = motion.animate(from, target, {
-      type: 'spring', stiffness: 300, damping: 30, ...spring, velocity,
-      onUpdate: (v: number) => value.set(v),
-    });
+  out.getVelocity = () => velocity;
+  out.jump = v => {
+    stop();
+    position = target = v;
+    velocity = 0;
+    value.set(v);
+  };
+  out.set = next => {
+    if (!browser || reduced) return out.jump(next);
+    target = next;
+    if (raf || (position === target && velocity === 0)) return;
+    last = performance.now();
+    zone.runOutsideAngular(() => (raf = requestAnimationFrame(step)));
   };
 
   if (typeof source !== 'number') connect([source], () => out.set(isMotionSignal<number>(source) ? source.get() : untracked(source)), options);
-  injector.get(DestroyRef).onDestroy(() => controls?.stop());
+  injector.get(DestroyRef).onDestroy(stop);
   return out;
 }
 

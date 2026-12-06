@@ -85,6 +85,21 @@ describe('motion signals', () => {
     expect(smooth()).toBe(10);
   });
 
+  it('springSignal: follows a source that moves every frame without jitter', async () => {
+    const injector = TestBed.inject(Injector);
+    const x = motionSignal(0);
+    const smooth = springSignal(x, { injector, stiffness: 200, damping: 25 });
+    const seen: number[] = [];
+    const stop = smooth.on(v => seen.push(v));
+    // A pointer moving steadily one way: the spring must never step back
+    for (let i = 1; i <= 40; i++) { x.set(i * 8); await frame(); }
+    stop();
+    let reversals = 0;
+    for (let i = 1; i < seen.length; i++) if (seen[i] < seen[i - 1] - 0.01) reversals++;
+    expect(seen.length).toBeGreaterThan(20);
+    expect(reversals).toBe(0);
+  });
+
   it('velocitySignal: reports speed and falls back to 0', async () => {
     const injector = TestBed.inject(Injector);
     const x = motionSignal(0);
