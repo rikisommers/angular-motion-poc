@@ -228,6 +228,12 @@ export const routes: Routes = [
     loadComponent: () => import('./examples/layout/layout-example.component').then(m => m.LayoutExampleComponent)
   },
   {
+    path: 'examples/values',
+    title: 'Motion Values',
+    data: { description: 'Motion values as Angular signals with ngx-motion: map one value to many styles, smooth it with a spring, measure its speed or the scroll, and bind it to styles without change detection.' },
+    loadComponent: () => import('./examples/values/values-example.component').then(m => m.ValuesExampleComponent)
+  },
+  {
     path: 'examples/routing',
     title: 'Route transitions: elements',
     data: { mode: 'elements', description: 'Animated route transitions in Angular with ngx-motion: a canDeactivate guard staggers each page\'s elements out before the router swaps it, and the next page\'s elements stagger in.' },

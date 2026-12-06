@@ -129,6 +129,27 @@ export class DocsInteractionComponent {
       example: '/examples/reorder',
     },
     {
+      id: 'values', title: 'Motion Values', since: '2.4',
+      intro: 'Values that change every frame, as Angular signals (Framer Motion\'s useMotionValue, useTransform, useSpring, useVelocity and useScroll). Read one in a template like any signal, or bind it with [motionStyle], which writes each change straight to the element so nothing re-renders while it moves.',
+      code: `readonly drag = motionSignal(0);
+readonly x = springSignal(this.drag, { stiffness: 500, damping: 40 });
+readonly colour = mapSignal(this.x, [-140, 0, 140], ['#f87171', '#3a3a3a', '#86efac']);
+readonly label = mapSignal(this.x, v => \`\${Math.round(v)}px\`);
+readonly scroll = scrollSignal();
+readonly skew = mapSignal(velocitySignal(this.scroll.offset), [-3000, 3000], [-10, 10]);
+
+<div motionPan="x" (pan)="drag.set($event.offset.x)" (panEnd)="drag.set(0)"
+     [motionStyle]="{ x: x, backgroundColor: colour }">{{ label() }}</div>`,
+      api: [
+        ['motionSignal(initial)', 'A writable value: x(), x.get(), x.set(v), x.on(fn) outside change detection, x.getVelocity().'],
+        ['mapSignal(...)', 'A range to another range (numbers, colours, units; clamped), or any function of one or more values.'],
+        ['springSignal(target | source)', 'Springs to set() targets or follows a source, keeping its speed; jump() skips the spring.'],
+        ['velocitySignal, scrollSignal', 'Speed per second; scroll progress, offset and velocity for the page or an element.'],
+        ['[motionStyle]', 'Binds them to styles: x, y, scale, rotate… combine into transform; other styles by camelCase name.'],
+      ],
+      example: '/examples/values',
+    },
+    {
       id: 'layout', title: 'Layout Animations', since: '2.2',
       intro: 'Change the layout however you like (reorder, filter, flex to grid, a class) and motionLayout animates each element from where it was to where it is now. motionLayoutId hands one element\'s place to the next with the same id: sliding tab pills, and thumbnails that grow into a lightbox and fly back.',
       code: `<!-- Glides to its new place and size -->
