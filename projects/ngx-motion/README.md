@@ -423,14 +423,11 @@ The directives work seamlessly with Angular's new control flow syntax:
 
 ## Changelog
 
-**Unreleased**
+**2.1.0**
 - New `motionPan` directive: pan events with offset, delta and velocity, `whilePan` styles, and `swipe` with a direction. See [Pan and Swipe](#pan-and-swipe).
 - New drag-to-reorder lists: `motionReorderGroup` and `motionReorderItem`, with two-way bound order and keyboard support. See [Reorder](#reorder).
-- `motionDrag` has a new `rebase()` method, for when the element's resting place moves mid-drag.
-
-**2.1.0**
 - New pointer directives: `motionMagnetic`, `motionTilt` and `motionFollowPointer`. See [Pointer Motion](#pointer-motion).
-- New `motionDrag` directive: drag with constraints, elastic edges, momentum and snap points. See [Drag](#drag).
+- New `motionDrag` directive: drag with constraints, elastic edges, momentum, snap points, `moveTo()` and `rebase()`. See [Drag](#drag).
 - New `motionScroll` directive for scroll-linked values: keyframes mapped to scroll progress, plus `progress()` and `velocity()` signals. See [Scroll-Linked Values](#scroll-linked-values).
 - A `runInView` element nested inside another motion parent now plays its own children when it scrolls into view. Before, only the element itself animated (so, for example, split-text letters inside an in-view group never appeared).
 
