@@ -1,0 +1,1 @@
+import{Jt as sc,ht as ac,qt as sE,rn as wI}from"./main-UZX4ZMEE.js";var s=class e{static ɵfac=function(t){return new(t||e)};static ɵcmp=sE({type:e,selectors:[[`app-tutorials`]],decls:2,vars:0,template:function(t,p){t&1&&(sc(0,`p`),wI(1,`tutorials works!`),ac())},encapsulation:2,changeDetection:1})};export{s as TutorialsComponent};
