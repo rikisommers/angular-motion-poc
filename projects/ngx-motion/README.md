@@ -467,6 +467,32 @@ The directives work seamlessly with Angular's new control flow syntax:
 | `layoutId` | `motionLayoutId` |
 | `<LayoutGroup>` | not needed: every layout element is measured after every render |
 
+## CSS or ngx-motion?
+A lot of animation is plain CSS now, and where CSS is enough it is the better choice: no JavaScript, and it runs off the main thread. ngx-motion is for what CSS can't do: physics, the pointer's position and speed, smooth interruption, removing elements after they animate out, and layout animations on a page that stays interactive. Browser support below is as of mid-2026.
+
+| Feature | Plain CSS | What ngx-motion adds |
+|---|---|---|
+| Transitions and keyframes | ✅ `transition`, `@keyframes`, separate `translate` / `scale` / `rotate` | Plain objects in the template, values that can change at runtime (signals) |
+| Easing and springs | ⚠️ `linear()` can draw a spring-shaped curve, but it has a fixed duration and no physics | Real springs: an interrupted spring carries its speed into the next one |
+| Interrupting an animation | ⚠️ Transitions re-aim from the current value but lose their speed; keyframes restart | Continues from where the element is and how fast it's moving |
+| Hover, tap, focus | ✅ `:hover`, `:active`, `:focus-visible` | Physics spring-back; `whileTap` on touch screens; composes with drag and pointer effects |
+| Enter animations | ✅ `@starting-style`; Angular's `animate.enter` | Declarative `initial` → `animate` states |
+| Exit animations | ⚠️ Only for elements that stay in the DOM (`allow-discrete`, popovers, dialogs); Angular's `animate.leave` waits for a CSS animation | `*motionIf` / `*motionPresence` with `exit` states; shown again mid-exit, it animates back in |
+| Stagger | ⚠️ A delay per item via custom properties; `sibling-index()` only in Chrome | `staggerChildren`, `delayChildren`, direction, nested parents |
+| Sequences | ⚠️ Percentages in one `@keyframes`; several elements need hand-tuned delays | Timelines, `repeat` with `mirror` / `reverse`, per-property transitions |
+| Play once when scrolled into view | ❌ No trigger yet (`animation-trigger` is experimental); needs IntersectionObserver | `runInView`, `whileInView` |
+| Scroll-linked values | ✅ / ⚠️ `animation-timeline: scroll()` / `view()` in Chrome and Safari 26, not in Firefox by default | Same API everywhere (uses the native timeline where available), plus `progress()` and `velocity()` signals |
+| Magnetic, tilt, follow-pointer | ❌ CSS can't read the pointer position | `motionMagnetic`, `motionTilt` (sets `--motion-pointer-x/y` for CSS), `motionFollowPointer` |
+| Drag | ❌ | Constraints, elastic edges, momentum, snap points |
+| Pan and swipe | ❌ Only `touch-action` and scroll snap | Offset, delta, velocity and swipe direction |
+| Drag to reorder | ❌ | Two-way bound order, keyboard moves, neighbours glide aside |
+| Layout changes | ⚠️ View Transitions animate layout changes, but snapshot the whole page as an image, run one at a time and restart if interrupted; `interpolate-size` animates `height: auto` (Chrome only) | `motionLayout`: the real elements animate and stay clickable, several at once, interruptible, on springs; text can keep its size and corners stay round |
+| Shared elements | ✅ / ⚠️ `view-transition-name` covers a thumbnail growing into a detail view | `motionLayoutId`: across scroll containers, while the page stays interactive, no `startViewTransition` call |
+| Reduced motion | ✅ `@media (prefers-reduced-motion)` | Respected by every directive automatically |
+| Change detection and SSR | No JavaScript | Runs outside Angular's change detection; does nothing on the server |
+
+**Use CSS for** hover and focus styling, simple enter animations, looping decorations and fixed-length transitions. **Use ngx-motion for** gestures and pointer effects, interruptible springs, exits from `@if` and `@for`, scroll triggers, and layout animations inside a page. For full-page route changes, View Transitions are often the better tool (the demo's Route Transitions examples use them).
+
 ## Changelog
 
 **2.3.0**
@@ -591,6 +617,9 @@ It's the closest equivalent. Framer Motion (now Motion for React) is React-only.
 
 ### Which Angular versions are supported?
 2.x supports Angular 22 and later. 1.x supports Angular 19.
+
+### Do I need it, or is CSS enough?
+Often CSS is enough. See [CSS or ngx-motion?](#css-or-ngx-motion) for a feature-by-feature table.
 
 ### How is it different from Angular's built-in animations?
 Angular's `animate.enter` / `animate.leave` (and the older `@angular/animations`) are built around CSS classes and state-transition triggers. ngx-motion adds things those don't cover:
