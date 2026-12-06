@@ -28,6 +28,7 @@ export const EXAMPLES: ReadonlyArray<{ path: string; title: string }> = [
   { path: '/examples/delay', title: 'Delay' },
   { path: '/examples/spring', title: 'Springs' },
   { path: '/examples/presence', title: 'Exit Animations' },
+  { path: '/examples/presence-modes', title: 'Presence Modes' },
   { path: '/examples/dynamic-list', title: 'Dynamic List' },
   { path: '/examples/in-view', title: 'Run In View' },
 ];

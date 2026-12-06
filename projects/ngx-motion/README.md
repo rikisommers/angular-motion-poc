@@ -46,7 +46,7 @@ export class CardComponent {}
 
 - **Declarative states:** `initial`, `animate` and `exit`, written as plain objects in the template.
 - **Spring physics:** `transition: { type: 'spring', stiffness, damping }`.
-- **Gestures:** `whileHover`, `whileTap` and `whileFocus` animate in and spring back out.
+- **Gestures:** `whileHover`, `whileTap`, `whileFocus` and `whileDrag` animate in and spring back out.
 - **Stagger orchestration:** `staggerChildren`, `delayChildren` and `staggerDirection`. Nested parents orchestrate their own children.
 - **Scroll / in-view:** `runInView="once"` or `"always"`, and `whileInView`.
 - **Scroll-linked values:** `[motionScroll]` maps scroll progress to styles (parallax, progress bars, pinned sections) and exposes `progress()` and `velocity()` signals.
@@ -59,6 +59,7 @@ export class CardComponent {}
 - **SVG line drawing:** `pathLength`, `pathOffset` and `pathSpacing` on any SVG shape, with every trigger (enter, hover, in view, scroll, `[motionStyle]`).
 - **Layout animations:** `motionLayout` glides elements to their new place and size after any layout change, and `motionLayoutId` makes shared-element transitions.
 - **Exit animations:** `*motionIf` and `*motionPresence` keep elements in the DOM until their exit animation finishes. If shown again mid-exit, they animate back in.
+- **Presence modes:** `*motionKey` swaps content when a key changes, with `mode: 'wait'`, `'sync'` or `'popLayout'` (the leaving element is taken out of the layout so the rest glide up at once).
 - **Variants:** named, reusable animation states.
 - **Timelines:** sequence several steps on one element.
 - **Transform shortcuts:** `x`, `y`, `scale`, `rotate` and `skew`, instead of transform strings.
@@ -307,6 +308,17 @@ Each exposes signals: `active()` (magnetic, follow) and `hovering()` (tilt).
 | `dragThreshold` | 3 | Pixels to move before a drag starts, so clicks inside still work |
 
 Outputs: `dragStart`, `dragMove` and `dragEnd`, each with `{ x, y, offset, velocity }`. Signals: `x()`, `y()`, `dragging()`. Method: `moveTo(x, y?)`.
+
+Add `motionone` to the same element for `whileDrag`: styles while it's dragged, sprung back when it's let go. A variant name passes down to children, as with the other gestures. Drag owns `x` and `y`, so they're left out of `whileDrag`, and ending a gesture never pulls the element back from where it was dropped.
+
+```html
+<div motionDrag motionone [whileDrag]="{ scale: 1.1, rotate: -4, boxShadow: '0 16px 32px rgba(0,0,0,.4)' }">…</div>
+
+<!-- Every card on the track shrinks while the track is dragged -->
+<div class="track" motionDrag="x" motionone whileDrag="grab">
+  <div class="card" motionone [variants]="{ grab: { scale: 0.92 } }">…</div>
+</div>
+```
 
 The click that ends a drag is swallowed, so links inside a draggable don't open by accident. It sets `touch-action` for the axis (dragging along x still lets the page scroll vertically on touch screens). Don't give the dragged element a CSS transform of its own; wrap it instead.
 
@@ -571,6 +583,42 @@ Alternative structural directive with identical functionality, named for develop
 </div>
 ```
 
+### Presence Modes and `*motionKey`
+
+`*motionKey` re-creates its content whenever the key changes, like a changing `key` inside Framer Motion's `<AnimatePresence>`: the old content plays its `exit` states and is removed, the new content plays its enter animation. The key is available as `let`.
+
+```html
+<!-- One step at a time: the next comes in once the last has gone -->
+<div *motionKey="step(); mode: 'wait'; let s"
+     motionone [initial]="{ opacity: 0, x: 40 }" [animate]="{ opacity: 1, x: 0 }" [exit]="{ opacity: 0, x: -40 }">
+  Step {{ s }}
+</div>
+
+<!-- A counter: the old number is lifted out of the line while the new one comes in -->
+<span *motionKey="count(); mode: 'popLayout'; let n"
+      motionone [initial]="{ y: 20, opacity: 0 }" [animate]="{ y: 0, opacity: 1 }" [exit]="{ y: -20, opacity: 0 }">{{ n }}</span>
+```
+
+| Mode | What happens |
+|---|---|
+| `sync` (default) | The exit and the enter run together. Stack them in CSS (e.g. both in one grid cell) |
+| `wait` | The new content enters once the exit has finished. Change the key several times meanwhile and only the latest is shown |
+| `popLayout` | The leaving element is taken out of the layout (absolutely positioned where it was) as its exit starts, so what follows moves up at once; give those elements `motionLayout` and they glide. Its parent needs `position: relative` |
+
+Change the key back while the old content is still leaving (before anything new is shown) and it animates back in. `*motionIf` and `*motionPresence` take `popLayout` too, which suits lists where each item can leave:
+
+```html
+<div class="list" style="position: relative">
+  @for (n of notes; track n.id) {
+    <div *motionIf="!dismissed().has(n.id); mode: 'popLayout'" motionLayout>
+      <div motionone [exit]="{ opacity: 0, x: 80 }">{{ n.title }}</div>
+    </div>
+  }
+</div>
+```
+
+Why not View Transitions? `document.startViewTransition` can cross-fade a swap too, but it animates snapshots of the page while it runs, plays one transition at a time, and restarts if you click again. Presence modes animate the real elements with your own `exit` states, stay clickable, interrupt smoothly (back to a leaving key and it returns), and work in every browser. For a full route change, View Transitions remain a good choice.
+
 ### Using with Angular's New Control Flow
 
 The directives work seamlessly with Angular's new control flow syntax:
@@ -597,12 +645,13 @@ The directives work seamlessly with Angular's new control flow syntax:
 |----------------------|---------------------|
 | `<motion.div>` | `<div motionone>` |
 | `initial` / `animate` / `exit` props | `[initial]` / `[animate]` / `[exit]` inputs |
-| `whileHover` / `whileTap` / `whileFocus` | `[whileHover]` / `[whileTap]` / `[whileFocus]` |
+| `whileHover` / `whileTap` / `whileFocus` / `whileDrag` | `[whileHover]` / `[whileTap]` / `[whileFocus]` / `[whileDrag]` |
 | `whileHover="hover"` passed down to children's `variants` | `whileHover="hover"` with `[variants]` on the children |
 | `whileInView`, `viewport={{ once: true }}` | `[whileInView]`, `runInView="once"` |
 | `variants` + `staggerChildren` | `[variants]` + `[transition]="{ staggerChildren }"` |
 | `transition={{ type: 'spring' }}` | `[transition]="{ type: 'spring' }"` |
 | `<AnimatePresence>` | `*motionIf` or `*motionPresence` |
+| `<AnimatePresence mode="wait">` with a changing `key` | `*motionKey="value; mode: 'wait'"` (also `'sync'`, `'popLayout'`) |
 | `useScroll` + `useTransform` | `[motionScroll]` |
 | `drag`, `dragConstraints`, `dragElastic`, `dragMomentum` | `motionDrag`, `dragConstraints`, `dragElastic`, `dragMomentum` |
 | `onPan`, `whilePan` | `motionPan` with `(pan)`, `[whilePan]` |
@@ -627,6 +676,7 @@ A lot of animation is plain CSS now, and where CSS is enough it is the better ch
 | Hover, tap, focus | ✅ `:hover`, `:active`, `:focus-visible` | Physics spring-back; `whileTap` on touch screens; composes with drag and pointer effects |
 | Enter animations | ✅ `@starting-style`; Angular's `animate.enter` | Declarative `initial` → `animate` states |
 | Exit animations | ⚠️ Only for elements that stay in the DOM (`allow-discrete`, popovers, dialogs); Angular's `animate.leave` waits for a CSS animation | `*motionIf` / `*motionPresence` with `exit` states; shown again mid-exit, it animates back in |
+| Swapping content | ⚠️ View Transitions cross-fade snapshots, one at a time, restarting if interrupted | `*motionKey` with `wait`, `sync` or `popLayout`: real elements, your own exit states, interruptible |
 | Stagger | ⚠️ A delay per item via custom properties; `sibling-index()` only in Chrome | `staggerChildren`, `delayChildren`, direction, nested parents |
 | Sequences | ⚠️ Percentages in one `@keyframes`; several elements need hand-tuned delays | Timelines, `repeat` with `mirror` / `reverse`, per-property transitions |
 | Play once when scrolled into view | ❌ No trigger yet (`animation-trigger` is experimental); needs IntersectionObserver | `runInView`, `whileInView` |
@@ -644,6 +694,12 @@ A lot of animation is plain CSS now, and where CSS is enough it is the better ch
 **Use CSS for** hover and focus styling, simple enter animations, looping decorations and fixed-length transitions. **Use ngx-motion for** gestures and pointer effects, interruptible springs, exits from `@if` and `@for`, scroll triggers, and layout animations inside a page. For full-page route changes, View Transitions are often the better tool (the demo's Route Transitions examples use them).
 
 ## Changelog
+
+**2.8.0**
+- `*motionKey`: swap content with exit and enter animations whenever a key changes, with presence modes `wait`, `sync` and `popLayout`. See [Presence Modes](#presence-modes-and-motionkey).
+- `popLayout` for `*motionIf` and `*motionPresence` (`*motionIf="open(); mode: 'popLayout'"`): the leaving element is taken out of the layout so what follows moves up at once, gliding with `motionLayout`.
+- `whileDrag` on `motionone` with `motionDrag`: styles or a variant name (passed down to children) while dragged. Drag sits above tap, focus and hover. See [Drag](#drag).
+- Fixed: on a `motionDrag` element whose resting state set `x` or `y` (an enter that slides in, say), the end of a `whileTap` or other gesture pulled it back there, away from where it was dropped.
 
 **2.7.0**
 - Gesture variants: `whileHover`, `whileTap` and `whileFocus` take a variant name that passes down to children with that variant, with `staggerChildren` / `delayChildren` from the parent's variant. See [Gesture Variants](#gesture-variants).
@@ -739,6 +795,7 @@ npm run publish:lib
 | `whileHover` | `VariantWithTransition` | Animation while hovering |
 | `whileTap` | `VariantWithTransition` | Animation while pressing |
 | `whileFocus` | `VariantWithTransition` | Animation while focused |
+| `whileDrag` | `VariantWithTransition \| string` | Animation while dragged (with `motionDrag` on the same element) |
 | `whileInView` | `VariantWithTransition` | Animation while the element is in the viewport |
 | `runInView` | `'once' \| 'always' \| 'never'` | Play `animate` when scrolled into view: once, or reset and replay every time |
 | `staggerChildren` | `number` | Seconds between direct `motionone` children (default `0`) |
@@ -808,7 +865,7 @@ Yes. Animation code only runs in the browser, so server rendering outputs the el
 No. Animations, timers and gesture listeners run outside Angular's zone.
 
 ### How do I animate a list as items are added and removed?
-Put `motionone` on each `@for` item for enter animations. Wrap items in `*motionPresence` (or `*motionIf`) to animate them out before they are removed. See the [Dynamic List example](https://rikisommers.github.io/angular-motion-poc/examples/dynamic-list).
+Put `motionone` on each `@for` item for enter animations. Wrap items in `*motionPresence` (or `*motionIf`) to animate them out before they are removed; add `mode: 'popLayout'` and `motionLayout` so the rest glide up as one leaves. See the [Dynamic List example](https://rikisommers.github.io/angular-motion-poc/examples/dynamic-list).
 
 ### Can I start animations from TypeScript?
 Yes. `injectAnimate()` animates elements (by selector, inside the component), number signals and sequences from any method, for example after a request. It returns controls you can await, pause or stop, and cleans up when the component is destroyed. See [Animate from Code](#animate-from-code).

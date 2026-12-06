@@ -13,7 +13,9 @@ import {
   Inject,
   AfterContentInit,
   NgZone,
-  inject
+  inject,
+  effect,
+  untracked
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { MotionOneService } from '../services/motion-one.service';
@@ -28,6 +30,7 @@ import { VariantWithTransition, TransitionOptions, TimelineStep } from '../types
 import { MOTION_DEFAULTS } from '../constants/motion-defaults.constants';
 import { extractStyleProperties, applyInlineStyles } from '../utils/style-extraction.utils';
 import { resolveVariant } from '../utils/variant.utils';
+import { MotionDragDirective } from './motion-drag.directive';
 
 let uniqueIdCounter = 0;
 
@@ -42,6 +45,8 @@ function nearestMotionAncestor(el: Element, stop: Element): MotionOneDirective |
   }
   return undefined;
 }
+
+type Gesture = 'hover' | 'tap' | 'focus' | 'drag';
 
 /** Where transforms rest when nothing else says. */
 const NEUTRAL_TRANSFORMS: Record<string, number> = {
@@ -71,6 +76,11 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   @Input() staggerDirection: number = MOTION_DEFAULTS.STAGGER_DIRECTION;
   @Input() whileTap: VariantWithTransition | string = {};
   @Input() whileFocus: VariantWithTransition | string = {};
+  /**
+   * State (or variant name) while the element is dragged by motionDrag on the
+   * same element. Drag moves it with x/y, so those keys are left out here.
+   */
+  @Input() whileDrag: VariantWithTransition | string = {};
   @Input() whileInView: VariantWithTransition = {};
   @Input() runInView?: 'never' | 'once' | 'always';
   @Input() variants: { [key: string]: VariantWithTransition } = {};
@@ -110,6 +120,8 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
    * motion children; grandchildren are orchestrated by their own parent.
    */
   private parentMotion = inject(MotionOneDirective, { optional: true, skipSelf: true });
+  /** motionDrag on the same element: it owns x/y, and its drags drive whileDrag. */
+  private readonly dragHost = inject(MotionDragDirective, { optional: true, self: true });
   private readonly motionChildren: MotionOneDirective[] = [];
   /** Set once this directive has wired up its children (see initChildren). */
   private childrenInitialized = false;
@@ -185,7 +197,26 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
       }
       (this.el.nativeElement as any)._motionDirective = this;
       this.motionService.registerMotionElement(this);
+
+      const drag = this.dragHost;
+      if (drag) {
+        let dragging = false;
+        effect(() => {
+          const now = drag.dragging();
+          if (now === dragging) return;
+          dragging = now;
+          untracked(() => (now ? this.beginGesture('drag', this.dragState()) : this.endGesture('drag', this.dragState())));
+        });
+      }
     }
+  }
+
+  /** whileDrag without x/y (the drag moves those); a variant name stays a name so it propagates. */
+  private dragState(): VariantWithTransition | string {
+    if (!this.dragHost || !this.hasKeys(this.whileDrag)) return {};
+    const { x, y, ...rest } = resolveVariant(this.whileDrag, this.variants) as Record<string, unknown>;
+    if (typeof this.whileDrag === 'string' && x === undefined && y === undefined) return this.whileDrag;
+    return rest as VariantWithTransition;
   }
 
   /** Write styles synchronously and remember them as the next animation's start values. */
@@ -668,6 +699,14 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
    * its hover state.
    */
   private restTarget(gesture: VariantWithTransition | string): VariantWithTransition | string {
+    const target = this.restTargetAll(gesture);
+    if (!this.dragHost) return target;
+    // motionDrag owns x/y: returning them to rest would pull the element back from where it was dropped
+    const { x, y, ...rest } = resolveVariant(target, this.variants) as Record<string, unknown>;
+    return rest as VariantWithTransition;
+  }
+
+  private restTargetAll(gesture: VariantWithTransition | string): VariantWithTransition | string {
     const rest = this.restingState();
     const resolved = resolveVariant(rest, this.variants);
     const missing = Object.keys(extractStyleProperties(resolveVariant(gesture, this.variants))).filter(k => !(k in resolved));
@@ -681,11 +720,13 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   }
 
   /** Gestures in progress on this element. */
-  private readonly activeGestures = new Set<'hover' | 'tap' | 'focus'>();
+  private readonly activeGestures = new Set<Gesture>();
 
-  /** The gesture that shows: tap over focus over hover, as in Framer Motion. */
-  private topGesture(): { type: 'hover' | 'tap' | 'focus'; value: VariantWithTransition | string } | undefined {
-    const order: ['tap' | 'focus' | 'hover', VariantWithTransition | string][] = [['tap', this.whileTap], ['focus', this.whileFocus], ['hover', this.whileHover]];
+  /** The gesture that shows: drag over tap over focus over hover, as in Framer Motion. */
+  private topGesture(): { type: Gesture; value: VariantWithTransition | string } | undefined {
+    const order: [Gesture, VariantWithTransition | string][] = [
+      ['drag', this.dragState()], ['tap', this.whileTap], ['focus', this.whileFocus], ['hover', this.whileHover],
+    ];
     const top = order.find(([type, value]) => this.activeGestures.has(type) && this.hasKeys(value));
     return top && { type: top[0], value: top[1] };
   }
@@ -695,7 +736,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   }
 
   /** Start a gesture; it only shows if no stronger gesture is on. */
-  private beginGesture(type: 'hover' | 'tap' | 'focus', value: VariantWithTransition | string) {
+  private beginGesture(type: Gesture, value: VariantWithTransition | string) {
     this.activeGestures.add(type);
     if (this.topGesture()?.type !== type) return;
     this.captureGestureBase(value);
@@ -704,7 +745,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   }
 
   /** End a gesture: fall back to one still on (hover under a released tap), else to rest. */
-  private endGesture(type: 'hover' | 'tap' | 'focus', value: VariantWithTransition | string) {
+  private endGesture(type: Gesture, value: VariantWithTransition | string) {
     const wasTop = this.topGesture()?.type === type;
     this.activeGestures.delete(type);
     if (!wasTop) return;
@@ -968,7 +1009,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
    */
   private playAnimationToTarget(
     targetState: VariantWithTransition | string,
-    gestureType?: 'hover' | 'tap' | 'focus'
+    gestureType?: Gesture
   ) {
     if (!targetState || !isPlatformBrowser(this.platformId)) return;
 
@@ -990,7 +1031,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   private playAnimation(
     startState: VariantWithTransition | string,
     targetState: VariantWithTransition | string,
-    gestureType?: 'hover' | 'tap' | 'focus'
+    gestureType?: Gesture
   ) {
     if (!targetState || !isPlatformBrowser(this.platformId)) return;
 
@@ -1013,7 +1054,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
    */
   private animateToTarget(
     resolvedTargetState: VariantWithTransition,
-    gestureType?: 'hover' | 'tap' | 'focus'
+    gestureType?: Gesture
   ) {
     // Timeline takes precedence
     if (this.timeline && this.timeline.length > 0) {
@@ -1051,7 +1092,7 @@ export class MotionOneDirective implements OnInit, OnDestroy, OnChanges, AfterCo
   private continueAnimation(
     resolvedTargetState: VariantWithTransition,
     isInitialAnimation: boolean,
-    gestureType?: 'hover' | 'tap' | 'focus'
+    gestureType?: Gesture
   ) {
     // Timeline takes precedence
     if (this.timeline && this.timeline.length > 0) {

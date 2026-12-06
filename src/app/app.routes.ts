@@ -180,6 +180,12 @@ export const routes: Routes = [
     loadComponent: () => import('./examples/presence/presence-example.component').then(m => m.PresenceExampleComponent)
   },
   {
+    path: 'examples/presence-modes',
+    title: 'Presence modes',
+    data: { description: 'Swap content with exit and enter animations in Angular using ngx-motion *motionKey: wait, sync and popLayout modes, with lists that glide up as items leave.' },
+    loadComponent: () => import('./examples/presence-modes/presence-modes-example.component').then(m => m.PresenceModesExampleComponent)
+  },
+  {
     path: 'examples/dynamic-list',
     title: 'Dynamic list',
     data: { description: 'Animate items in and out as an Angular @for list changes, with ngx-motion enter and exit animations.' },

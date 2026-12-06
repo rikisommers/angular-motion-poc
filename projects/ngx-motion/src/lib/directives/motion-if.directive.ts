@@ -1,5 +1,6 @@
 import { Directive, Input, TemplateRef, ViewContainerRef, OnDestroy, EmbeddedViewRef, ChangeDetectorRef } from '@angular/core';
 import { MotionOneDirective } from './motion-one.directive';
+import { PresenceMode, motionDirectivesIn, popOut, unpop } from '../utils/presence.utils';
 
 /**
  * Structural directive for animated presence with proper enter/exit lifecycle.
@@ -16,6 +17,10 @@ import { MotionOneDirective } from './motion-one.directive';
  *   </div>
  * </div>
  * ```
+ *
+ * `*motionIf="open(); mode: 'popLayout'"` takes the element out of the layout
+ * as it starts to leave, so what follows moves up at once (glides, with
+ * motionLayout). See PresenceMode.
  */
 @Directive({
   selector: '[motionIf]',
@@ -32,6 +37,9 @@ export class MotionIfDirective implements OnDestroy {
     private viewContainer: ViewContainerRef,
     private cdr: ChangeDetectorRef
   ) {}
+
+  /** `popLayout` takes the leaving element out of the layout. */
+  @Input() motionIfMode: PresenceMode = 'sync';
 
   /** True while exit animations run and the view is waiting to be removed. */
   private exiting = false;
@@ -68,6 +76,7 @@ export class MotionIfDirective implements OnDestroy {
       this.exitTimeout = null;
     }
     this.exiting = false;
+    unpop(this.currentView);
     // Only the elements that ran an exit animation need to come back
     this.motionDirectives
       .filter(directive => directive.exit && Object.keys(directive.exit).length > 0)
@@ -85,6 +94,7 @@ export class MotionIfDirective implements OnDestroy {
 
     if (directivesWithExit.length > 0) {
       this.exiting = true;
+      if (this.motionIfMode === 'popLayout') popOut(this.currentView);
       directivesWithExit.forEach(directive => directive.runExitAnimation());
 
       // Remove the view after the longest exit animation
@@ -117,28 +127,7 @@ export class MotionIfDirective implements OnDestroy {
   }
 
   private findMotionDirectives(view: EmbeddedViewRef<any> | null): MotionOneDirective[] {
-    if (!view) return [];
-    
-    const directives: MotionOneDirective[] = [];
-    
-    view.rootNodes.forEach((node: any) => {
-      // Check if root node has motion directive
-      if (node?._motionDirective) {
-        directives.push(node._motionDirective);
-      }
-      
-      // Search children recursively
-      if (node?.querySelectorAll) {
-        const elements = node.querySelectorAll('[motionone]');
-        elements.forEach((el: any) => {
-          if (el._motionDirective) {
-            directives.push(el._motionDirective);
-          }
-        });
-      }
-    });
-    
-    return directives;
+    return motionDirectivesIn(view);
   }
 
   ngOnDestroy() {

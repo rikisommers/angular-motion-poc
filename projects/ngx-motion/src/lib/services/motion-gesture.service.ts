@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 
 export interface GestureAnimationState {
   isAnimating: boolean;
-  gestureType: 'hover' | 'tap' | 'focus' | null;
+  gestureType: 'hover' | 'tap' | 'focus' | 'drag' | null;
   targetState: string | null;
   controls: any;
   startTime: number;
@@ -19,7 +19,7 @@ export class MotionGestureService {
    * Check if a gesture should be allowed based on timing
    * Prevents rapid-fire gesture triggers that cause aggressive spring behavior
    */
-  shouldAllowGesture(elementId: string, gestureType: 'hover' | 'tap' | 'focus'): boolean {
+  shouldAllowGesture(elementId: string, gestureType: 'hover' | 'tap' | 'focus' | 'drag'): boolean {
     const state = this.gestureStates.get(elementId);
 
     if (!state) {
@@ -41,7 +41,7 @@ export class MotionGestureService {
    */
   startGesture(
     elementId: string,
-    gestureType: 'hover' | 'tap' | 'focus',
+    gestureType: 'hover' | 'tap' | 'focus' | 'drag',
     targetState: string,
     controls: any
   ): void {
@@ -107,7 +107,7 @@ export class MotionGestureService {
   /**
    * Check if an element currently has an active gesture animation
    */
-  isGestureActive(elementId: string, gestureType?: 'hover' | 'tap' | 'focus'): boolean {
+  isGestureActive(elementId: string, gestureType?: 'hover' | 'tap' | 'focus' | 'drag'): boolean {
     const state = this.gestureStates.get(elementId);
 
     if (!state || !state.isAnimating) {
