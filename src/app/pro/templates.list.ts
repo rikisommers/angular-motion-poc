@@ -41,6 +41,13 @@ export const TEMPLATES: ProTemplate[] = [
     sections: ['navbar-launch', 'hero-desk', 'horizontal-scroll', 'velocity-marquee', 'footer-minimal'],
   },
   {
+    id: 'board', tier: 'pro', title: 'Board',
+    description: 'Kanban board app: cards lift, follow the pointer and tilt as you drag; the others glide aside across columns and the card flies into its slot. Keyboard moves, label filters, add card, WIP limits and a details drawer.',
+    route: '/templates/board',
+    sections: [],
+    pages: ['Board', 'Task drawer'],
+  },
+  {
     id: 'studio', tier: 'pro', title: 'Studio',
     description: 'Multi-page agency site on a light theme: curtain route transitions, a project index with hover preview, case studies, about and an animated contact brief.',
     route: '/templates/studio',

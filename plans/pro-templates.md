@@ -279,6 +279,16 @@ Not done yet:
 - **New pieces:** `pro-phone` (a CSS phone frame), the `hero-phone` and `hero-desk` sections (in the gallery under Hero).
 - **Examples page:** Scroll-Linked, Pointer and Drag moved up, right after Showcase and the route transitions (tiles, pager order, and a new "Featured" sidebar group).
 
+### Board template, pan/swipe and reorder (December 2026): built
+
+- **Library (2.1.0):** `motionPan` (pan events, `whilePan`, `swipe`) and drag-to-reorder lists (`motionReorderGroup` / `motionReorderItem`).
+- **Board** (`/templates/board`): Lanes, a fictional team task board (blue accent, dark by default). An app screen rather than a landing page.
+  - Drag uses the overlay pattern: `motionPan` detects the pick-up, the card lifts into a floating copy that follows the pointer and tilts with its speed, and a dashed placeholder moves through the lists (across columns too) while the other cards glide aside (FLIP). On release the card flies into its slot. Esc puts it back. The board auto-scrolls near its edges.
+  - Cross-column moves recreate the card's element (each column has its own `@for`), which is why the drag is tracked on the window after the pick-up rather than by the card's own directive. Reorder directives stay single-list, like Framer's.
+  - Keyboard: Alt + arrows move the focused card within and across columns; Enter opens it; moves are announced in a live region.
+  - Also: label filters, add a card, column counters with a WIP limit that shakes when exceeded, sprint progress, and a details drawer (status buttons move the card; a checklist).
+  - Touch: a grip handle starts the drag on coarse pointers, so the rest of the card still scrolls the board.
+
 ## 8. Decisions needed
 
 - Name: "ngx-motion Pro"? A different brand?
