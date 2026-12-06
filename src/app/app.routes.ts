@@ -44,6 +44,18 @@ export const routes: Routes = [
     loadComponent: () => import('./pro/templates/agent/agent-template.component').then(m => m.AgentTemplateComponent)
   },
   {
+    path: 'templates/app',
+    title: 'App: mobile app launch template',
+    data: { bare: true, description: 'App, a mobile app launch page template for Angular built with ngx-motion: a phone with swipeable flashcards, a pinned scroll story whose phone turns as you scroll, a velocity marquee and a draggable screen tour.' },
+    loadComponent: () => import('./pro/templates/app/app-template.component').then(m => m.AppTemplateComponent)
+  },
+  {
+    path: 'templates/desk',
+    title: 'Desk: playful portfolio template',
+    data: { bare: true, description: 'Desk, a playful portfolio template for Angular built with ngx-motion: a desk of things you can drag and throw, scroll-driven horizontal work, tilt cards, a draggable quote carousel and a magnetic contact link.' },
+    loadComponent: () => import('./pro/templates/desk/desk-template.component').then(m => m.DeskTemplateComponent)
+  },
+  {
     path: 'templates/canvas',
     title: 'Canvas: infinite gallery template',
     data: { bare: true, description: 'Canvas, an infinite gallery template for Angular built with ngx-motion: an endless grid you pan in any direction, and works that fly from their tile into a detail view.' },

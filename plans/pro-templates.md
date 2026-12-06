@@ -267,6 +267,18 @@ Not done yet:
   - Examples: new Scroll-Linked, Pointer and Drag examples (grid tiles, sidebar, pager).
 - **Dropped:** the docs template (not a good fit for motion).
 
+### App and Desk templates (December 2026): built
+
+- **App** (`/templates/app`): Pip, a fictional language-learning app (coral accent, light by default).
+  - The hero phone holds a real swipe stack of flashcards ("Again" / "Got it" fills the progress bar). The phone sinks and turns as the hero scrolls out, and three badges drift at different speeds.
+  - "How it works" is the pinned scroll story with a projected phone: it turns with the story's progress and its screen changes per step.
+  - Also: a velocity marquee of greetings, tilt features, a draggable tour of six tilting phone screens, pricing, FAQ, CTA and a minimal footer.
+- **Desk** (`/templates/desk`): Juno Park, a fictional designer's one-page portfolio (paper and tangerine, light by default).
+  - The hero is a desk of polaroids, notes, a business card, a sticker, a ticket, a mug and a pencil. Each can be dragged and thrown and stays on the desk; the last one picked up comes to the top. A "drag me" label follows the pointer over them, and "Tidy up" springs everything back with `moveTo()`.
+  - Also: selected work as a horizontal scroll track, a playground of tilt cards with glare, a velocity marquee, a draggable quote carousel, and a contact section with a magnetic email and a cursor glow.
+- **New pieces:** `pro-phone` (a CSS phone frame), the `hero-phone` and `hero-desk` sections (in the gallery under Hero).
+- **Examples page:** Scroll-Linked, Pointer and Drag moved up, right after Showcase and the route transitions (tiles, pager order, and a new "Featured" sidebar group).
+
 ## 8. Decisions needed
 
 - Name: "ngx-motion Pro"? A different brand?

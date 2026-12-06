@@ -18,6 +18,8 @@ import { ProScrollStoryComponent } from './sections/scroll/scroll-story.componen
 import { ProHorizontalScrollComponent } from './sections/scroll/horizontal-scroll.component';
 import { ProVelocityMarqueeComponent } from './sections/scroll/velocity-marquee.component';
 import { ProHeroAgentComponent } from './sections/hero/hero-agent.component';
+import { ProHeroPhoneComponent } from './sections/hero/hero-phone.component';
+import { ProHeroDeskComponent } from './sections/hero/hero-desk.component';
 import { ProTiltFeaturesComponent } from './sections/features/tilt-features.component';
 import { ProSwipeReviewComponent } from './sections/showcase/swipe-review.component';
 import { ProUseCaseCarouselComponent } from './sections/showcase/use-case-carousel.component';
@@ -51,6 +53,10 @@ export const SECTIONS: ProBlock[] = [
     description: 'Copy, visual and glow leave at different speeds as the hero scrolls away.', uses: ['motionScroll', 'split text'] },
   { id: 'hero-agent', tier: 'pro', category: 'Hero', title: 'Hero: AI agent', component: ProHeroAgentComponent,
     description: 'A light that follows the pointer, magnetic buttons, and a chat demo that types, runs tools and streams its answer.', uses: ['motionFollowPointer', 'motionMagnetic', 'split text'] },
+  { id: 'hero-phone', tier: 'pro', category: 'Hero', title: 'Hero: app phone', component: ProHeroPhoneComponent,
+    description: 'A phone with flashcards you can swipe; it sinks and turns as you scroll while floating badges drift at their own speeds.', uses: ['motionDrag', 'motionScroll', 'motionMagnetic'] },
+  { id: 'hero-desk', tier: 'pro', category: 'Hero', title: 'Hero: desk', component: ProHeroDeskComponent,
+    description: 'A desk of polaroids, notes and odds and ends to pick up and throw; the last one picked up comes to the top, and "Tidy up" springs them back.', uses: ['motionDrag', 'motionFollowPointer', 'moveTo'] },
   { id: 'scroll-story', tier: 'pro', category: 'Scroll', title: 'Pinned scroll story', component: ProScrollStoryComponent,
     description: 'A sticky stage whose captions cross-fade with the scroll; project a visual and drive it from the story progress.', uses: ['motionScroll', 'progress signal', 'sticky'] },
   { id: 'horizontal-scroll', tier: 'pro', category: 'Scroll', title: 'Horizontal scroll track', component: ProHorizontalScrollComponent,

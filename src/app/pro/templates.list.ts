@@ -29,6 +29,18 @@ export const TEMPLATES: ProTemplate[] = [
     sections: ['navbar-launch', 'hero-agent', 'logo-wall', 'tilt-features', 'swipe-review', 'use-case-carousel', 'pricing-tiers', 'faq', 'cta-panel', 'footer-columns'],
   },
   {
+    id: 'app', tier: 'pro', title: 'App',
+    description: 'Mobile app launch page: a phone whose flashcards you can swipe, a pinned scroll story where the phone turns and changes screen, a velocity marquee and a draggable tour of every screen.',
+    route: '/templates/app',
+    sections: ['navbar-launch', 'hero-phone', 'scroll-story', 'velocity-marquee', 'tilt-features', 'pricing-tiers', 'faq', 'cta-panel', 'footer-minimal'],
+  },
+  {
+    id: 'desk', tier: 'pro', title: 'Desk',
+    description: 'Playful portfolio: a desk of polaroids, notes and odds and ends you can pick up and throw, work that slides sideways as you scroll, tilt cards, a draggable quote carousel and a magnetic contact link.',
+    route: '/templates/desk',
+    sections: ['navbar-launch', 'hero-desk', 'horizontal-scroll', 'velocity-marquee', 'footer-minimal'],
+  },
+  {
     id: 'studio', tier: 'pro', title: 'Studio',
     description: 'Multi-page agency site on a light theme: curtain route transitions, a project index with hover preview, case studies, about and an animated contact brief.',
     route: '/templates/studio',
