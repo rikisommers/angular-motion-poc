@@ -4,20 +4,28 @@ import { SeoTitleStrategy } from './seo.strategy';
 
 import { routes } from './app.routes';
 
-function inRoutingExample(route: ActivatedRouteSnapshot): boolean {
+/**
+ * The route in this chain that animates its own page changes: the routing
+ * example, or a route with `data.ownTransitions` (multi-page templates).
+ */
+function transitionOwner(route: ActivatedRouteSnapshot): string | null {
   for (let r: ActivatedRouteSnapshot | null = route.root; r; r = r.firstChild) {
-    if (r.routeConfig?.path === 'examples/routing' || r.routeConfig?.path === 'examples/routing-page') return true;
+    const path = r.routeConfig?.path;
+    if (path === 'examples/routing' || path === 'examples/routing-page') return 'examples/routing';
+    if (r.routeConfig?.data?.['ownTransitions']) return path ?? null;
   }
-  return false;
+  return null;
 }
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes, withViewTransitions({
-      // The routing example animates its own pages; a page-wide crossfade on top would fight it
+      // Within the routing example or a multi-page template, the pages animate
+      // themselves; a page-wide crossfade on top would fight it
       onViewTransitionCreated: ({ transition, from, to }) => {
-        if (inRoutingExample(from) && inRoutingExample(to)) {
+        const owner = transitionOwner(from);
+        if (owner && owner === transitionOwner(to)) {
           // Make the page-wide crossfade instant (see styles.scss). skipTransition()
           // would reject promises the router itself awaits and log AbortErrors.
           const root = document.documentElement;

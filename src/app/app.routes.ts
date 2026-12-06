@@ -44,9 +44,19 @@ export const routes: Routes = [
     loadComponent: () => import('./pro/templates/canvas/canvas-template.component').then(m => m.CanvasTemplateComponent)
   },
   {
+    path: 'templates/shop',
+    title: 'Shop: e-commerce template',
+    data: { bare: true, ownTransitions: true, description: 'Shop, an e-commerce template for Angular built with ngx-motion: a catalog that re-flows as you filter, product images that carry over between pages, add to cart that flies to the cart, and a cart drawer.' },
+    loadComponent: () => import('./pro/templates/shop/shop-shell.component').then(m => m.ShopShellComponent),
+    children: [
+      { path: '', loadComponent: () => import('./pro/templates/shop/shop-catalog.component').then(m => m.ShopCatalogComponent) },
+      { path: 'p/:slug', loadComponent: () => import('./pro/templates/shop/shop-product.component').then(m => m.ShopProductComponent) },
+    ]
+  },
+  {
     path: 'templates/studio',
     title: 'Studio: agency template',
-    data: { bare: true, description: 'Studio, a multi-page agency and portfolio template for Angular built with ngx-motion: curtain route transitions, project index with hover preview, case studies and an animated contact form.' },
+    data: { bare: true, ownTransitions: true, description: 'Studio, a multi-page agency and portfolio template for Angular built with ngx-motion: curtain route transitions, project index with hover preview, case studies and an animated contact form.' },
     loadComponent: () => import('./pro/templates/studio/studio-shell.component').then(m => m.StudioShellComponent),
     children: [
       { path: '', canDeactivate: [studioCurtain], loadComponent: () => import('./pro/templates/studio/studio-home.component').then(m => m.StudioHomeComponent) },

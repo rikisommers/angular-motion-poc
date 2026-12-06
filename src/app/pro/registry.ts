@@ -18,7 +18,7 @@ import { ProScrollStoryComponent } from './sections/scroll/scroll-story.componen
 import { ProHorizontalScrollComponent } from './sections/scroll/horizontal-scroll.component';
 import { ProVelocityMarqueeComponent } from './sections/scroll/velocity-marquee.component';
 import {
-  GradientDemo, MarqueeDemo, RotatingDemo, ScrambleDemo, SplitTextDemo, TickerDemo, TypewriterDemo,
+  CommerceDemo, DrawerDemo, GradientDemo, MarqueeDemo, RotatingDemo, ScrambleDemo, SplitTextDemo, TickerDemo, TypewriterDemo,
 } from './components/demos';
 
 import { ProTemplate, TEMPLATES, Tier } from './templates.list';
@@ -88,4 +88,8 @@ export const COMPONENTS: ProBlock[] = [
     description: 'Words roll through one slot sized to the longest, so nothing around it moves.', uses: ['animate on state'] },
   { id: 'marquee', tier: 'pro', category: 'Layout', title: 'Marquee', component: MarqueeDemo,
     description: 'Seamless loop of any template, pauses on hover and focus, fades at the edges.', uses: [] },
+  { id: 'drawer', tier: 'pro', category: 'Overlay', title: 'Drawer', component: DrawerDemo,
+    description: 'Side sheet that slides in over a scrim and out before it leaves. Modal: focus in and back, Esc and scrim close.', uses: ['motionIf', 'exit'] },
+  { id: 'swatches-stepper', tier: 'pro', category: 'Commerce', title: 'Swatches and stepper', component: CommerceDemo,
+    description: 'Colour swatches with a ring that springs to the choice, and a quantity stepper whose number rolls with the change.', uses: ['spring', 'animate on state'] },
 ];

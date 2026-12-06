@@ -36,4 +36,11 @@ export const TEMPLATES: ProTemplate[] = [
     sections: [],
     pages: ['Infinite grid', 'Detail view'],
   },
+  {
+    id: 'shop', tier: 'pro', title: 'Shop',
+    description: 'E-commerce for a fictional ceramics studio: the catalog re-flows as you filter and sort, product images carry over between pages, add to cart flies into the cart, and a cart drawer with a free-shipping meter.',
+    route: '/templates/shop',
+    sections: [],
+    pages: ['Catalog', 'Product ×12', 'Cart drawer'],
+  },
 ];
