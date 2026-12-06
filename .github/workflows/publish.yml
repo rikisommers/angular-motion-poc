@@ -1,4 +1,4 @@
-name: Publish to GitHub Packages
+name: Deploy demo to GitHub Pages
 
 on:
   push:
@@ -9,45 +9,6 @@ on:
   workflow_dispatch:
 
 jobs:
-  publish:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          registry-url: 'https://npm.pkg.github.com'
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Check if version changed
-        id: version-check
-        run: |
-          # Get current version from package.json
-          CURRENT_VERSION=$(node -p "require('./package.json').version")
-
-          # Check if this version already exists in registry
-          if npm view @rs-components/ng-motion@$CURRENT_VERSION 2>/dev/null; then
-            echo "Version $CURRENT_VERSION already exists, skipping publish"
-            echo "should_publish=false" >> $GITHUB_OUTPUT
-          else
-            echo "Version $CURRENT_VERSION is new, will publish"
-            echo "should_publish=true" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Prepare library for publishing
-        if: steps.version-check.outputs.should_publish == 'true'
-        run: |
-          # Copy library files to root for publishing
-          cp -r projects/ngx-motion/src/lib/* ./
-          cp projects/ngx-motion/src/public-api.ts ./index.ts
-
   publish-pages:
     runs-on: ubuntu-latest
     permissions:
@@ -66,8 +27,10 @@ jobs:
       - name: Build ngx-motion library
         run: npm run build:lib
 
-      - name: Build Angular app (pre-renders every route to static HTML)
-        run: npm run build -- --base-href=/angular-motion-poc/
+      # Pre-renders every route to static HTML (base href from angular.json's
+      # production config), then writes sitemap.xml, robots.txt and llms.txt
+      - name: Build Angular app
+        run: npm run build
 
       - name: Prepare GitHub Pages output
         run: |

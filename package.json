@@ -13,6 +13,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "postbuild": "node scripts/seo-files.mjs",
     "build:lib": "ng build ngx-motion",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",

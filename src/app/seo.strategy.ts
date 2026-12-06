@@ -2,8 +2,14 @@ import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
-/** Public URL of the deployed demo (GitHub Pages). */
+/**
+ * Public URL of the deployed demo (GitHub Pages) and of the source. The only
+ * place they are written: page tags, structured data, sitemap.xml, robots.txt
+ * and llms.txt (scripts/seo-files.mjs) all read them from here. The base href
+ * in angular.json must match SITE_URL's path.
+ */
 export const SITE_URL = 'https://rikisommers.github.io/angular-motion-poc';
+export const REPO_URL = 'https://github.com/rikisommers/angular-motion-poc';
 const SITE_NAME = 'ngx-motion';
 const DEFAULT_TITLE = 'ngx-motion: Framer Motion-style animations for Angular';
 const DEFAULT_DESCRIPTION =
@@ -39,6 +45,9 @@ export class SeoTitleStrategy extends TitleStrategy {
     this.meta.updateTag({ property: 'og:url', content: url });
     this.meta.updateTag({ name: 'twitter:title', content: title });
     this.meta.updateTag({ name: 'twitter:description', content: description });
+    this.meta.updateTag({ property: 'og:image', content: `${SITE_URL}/og-image.jpg` });
+    this.meta.updateTag({ name: 'twitter:image', content: `${SITE_URL}/og-image.jpg` });
+    this.updateStructuredData();
 
     let canonical = this.document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
@@ -47,5 +56,17 @@ export class SeoTitleStrategy extends TitleStrategy {
       this.document.head.appendChild(canonical);
     }
     canonical.href = url;
+  }
+
+  /** The JSON-LD block in index.html gets its URLs from here. */
+  private updateStructuredData() {
+    const script = this.document.head.querySelector('script[type="application/ld+json"]');
+    if (!script?.textContent) return;
+    try {
+      const data = JSON.parse(script.textContent);
+      data.url = `${SITE_URL}/`;
+      data.codeRepository = REPO_URL;
+      script.textContent = JSON.stringify(data, null, 2);
+    } catch { /* leave it as written */ }
   }
 }
