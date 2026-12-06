@@ -6,6 +6,9 @@ export const EXAMPLES: ReadonlyArray<{ path: string; title: string }> = [
   { path: '/examples/showcase', title: 'Showcase' },
   { path: '/examples/routing', title: 'Route Transitions: Elements' },
   { path: '/examples/routing-page', title: 'Route Transitions: Page' },
+  { path: '/examples/scroll', title: 'Scroll-Linked' },
+  { path: '/examples/pointer', title: 'Pointer' },
+  { path: '/examples/drag', title: 'Drag' },
   { path: '/examples/basic', title: 'Basic Animation' },
   { path: '/examples/hover', title: 'Hover Effects' },
   { path: '/examples/text-animation', title: 'Text Animation' },
@@ -21,9 +24,6 @@ export const EXAMPLES: ReadonlyArray<{ path: string; title: string }> = [
   { path: '/examples/presence', title: 'Exit Animations' },
   { path: '/examples/dynamic-list', title: 'Dynamic List' },
   { path: '/examples/in-view', title: 'Run In View' },
-  { path: '/examples/scroll', title: 'Scroll-Linked' },
-  { path: '/examples/pointer', title: 'Pointer' },
-  { path: '/examples/drag', title: 'Drag' },
 ];
 
 /** Previous and next example around the one at `url` (wrapping at both ends). */

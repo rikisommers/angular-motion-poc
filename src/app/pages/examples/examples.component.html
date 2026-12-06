@@ -6,6 +6,37 @@
 
       <ul class="flex sticky top-24 flex-col gap-2 p-16 text-white">
         <li class="flex flex-col gap-2">
+          <h5 class="px-16 py-8 text-xs font-normal text-gray-400 uppercase">Featured</h5>
+          <p class="px-16 py-8 text-xs font-normal text-gray-400">Whole scenes, transitions, scroll, pointer and drag.</p>
+        </li>
+        <li class="flex">
+          <a routerLink="/examples/showcase" routerLinkActive="active"
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Showcase</a>
+        </li>
+        <li class="flex">
+          <a routerLink="/examples/routing" routerLinkActive="active"
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Route Transitions: Elements</a>
+        </li>
+        <li class="flex">
+          <a routerLink="/examples/routing-page" routerLinkActive="active"
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Route Transitions: Page</a>
+        </li>
+        <li class="flex">
+          <a routerLink="/examples/scroll" routerLinkActive="active"
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Scroll-Linked</a>
+        </li>
+        <li class="flex">
+          <a routerLink="/examples/pointer" routerLinkActive="active"
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Pointer</a>
+        </li>
+        <li class="flex">
+          <a routerLink="/examples/drag" routerLinkActive="active"
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Drag</a>
+        </li>
+      </ul>
+
+      <ul class="flex sticky top-24 flex-col gap-2 p-16 text-white">
+        <li class="flex flex-col gap-2">
           <h5 class="px-16 py-8 text-xs font-normal text-gray-400 uppercase">Fundamentals</h5>
           <p class="px-16 py-8 text-xs font-normal text-gray-400">Basic animations and interactions.</p>
         </li>
@@ -75,30 +106,6 @@
         <li class="flex">
           <a routerLink="/examples/in-view" routerLinkActive="active"
           class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Run In View</a>
-        </li>
-        <li class="flex">
-          <a routerLink="/examples/scroll" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Scroll-Linked</a>
-        </li>
-        <li class="flex">
-          <a routerLink="/examples/pointer" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Pointer</a>
-        </li>
-        <li class="flex">
-          <a routerLink="/examples/drag" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Drag</a>
-        </li>
-        <li class="flex">
-          <a routerLink="/examples/routing" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Route Transitions: Elements</a>
-        </li>
-        <li class="flex">
-          <a routerLink="/examples/routing-page" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Route Transitions: Page</a>
-        </li>
-        <li class="flex">
-          <a routerLink="/examples/showcase" routerLinkActive="active"
-          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Showcase</a>
         </li>
       </ul>
 
@@ -230,6 +237,53 @@
               [initial]="{ y: '101%' }"
               [animate]="{ y: ['101%', '101%', '0%', '0%', '-101%'] }"
               [transition]="{ duration: 2.6, ease: 'easeInOut', repeat: Infinity, repeatType: 'loop' }"></div>
+          </div>
+        </div>
+        </app-tile>
+      </a>
+
+      <a routerLink="/examples/scroll" class="no-underline grid__item">
+        <app-tile
+          [title]="'Scroll-Linked'"
+          [subtitle]="'Tie styles to scroll position: progress, parallax, pinning.'"
+          [tags]="['New', 'Scroll']">
+        <div class="flex flex-col gap-[12px] justify-center items-center w-full h-full">
+          <div class="w-[128px] h-[6px] bg-gray-700 rounded overflow-hidden">
+            <div motionone [initial]="{ scaleX: 0 }" [animate]="{ scaleX: 1 }"
+              [transition]="{ duration: 1.6, ease: 'easeInOut', repeat: Infinity, repeatType: 'reverse' }" class="h-full bg-yellow-300 origin-left"></div>
+          </div>
+          <div motionone [initial]="{ x: -40, rotate: -8 }" [animate]="{ x: 40, rotate: 8 }"
+            [transition]="{ duration: 1.6, ease: 'easeInOut', repeat: Infinity, repeatType: 'reverse' }" class="w-[64px] h-[48px] bg-pink-300 rounded-lg"></div>
+        </div>
+        </app-tile>
+      </a>
+
+      <a routerLink="/examples/pointer" class="no-underline grid__item">
+        <app-tile
+          [title]="'Pointer'"
+          [subtitle]="'Magnetic buttons, 3D tilt cards and cursor followers.'"
+          [tags]="['New', 'Pointer']">
+        <div class="flex justify-center items-center w-full h-full" style="perspective: 400px">
+          <div motionone [initial]="{ rotateY: -18, rotateX: 8 }" [animate]="{ rotateY: 18, rotateX: -8 }"
+            [transition]="{ duration: 2, ease: 'easeInOut', repeat: Infinity, repeatType: 'reverse' }"
+            class="w-[80px] h-[96px] rounded-xl bg-gradient-to-br from-purple-500 to-pink-500"></div>
+        </div>
+        </app-tile>
+      </a>
+
+      <a routerLink="/examples/drag" class="no-underline grid__item">
+        <app-tile
+          [title]="'Drag'"
+          [subtitle]="'Constraints, elastic edges, momentum and snap points.'"
+          [tags]="['New', 'Drag']">
+        <div class="flex justify-center items-center w-full h-full">
+          <div class="flex gap-[8px] w-[160px] overflow-hidden">
+            <div motionone [initial]="{ x: 0 }" [animate]="{ x: [0, 0, -56, -56, -112, -112, 0] }"
+              [transition]="{ duration: 4, times: [0, 0.2, 0.3, 0.5, 0.6, 0.85, 1], ease: 'easeInOut', repeat: Infinity }" class="flex gap-[8px]">
+              @for (c of ['bg-yellow-300', 'bg-pink-300', 'bg-sky-300', 'bg-emerald-300', 'bg-orange-300']; track c) {
+                <div class="w-[48px] h-[64px] shrink-0 rounded-lg" [class]="c"></div>
+              }
+            </div>
           </div>
         </div>
         </app-tile>
@@ -501,52 +555,6 @@
         </app-tile>
       </a>
 
-      <a routerLink="/examples/scroll" class="no-underline grid__item">
-        <app-tile
-          [title]="'Scroll-Linked'"
-          [subtitle]="'Tie styles to scroll position: progress, parallax, pinning.'"
-          [tags]="['New', 'Scroll']">
-        <div class="flex flex-col gap-[12px] justify-center items-center w-full h-full">
-          <div class="w-[128px] h-[6px] bg-gray-700 rounded overflow-hidden">
-            <div motionone [initial]="{ scaleX: 0 }" [animate]="{ scaleX: 1 }"
-              [transition]="{ duration: 1.6, ease: 'easeInOut', repeat: Infinity, repeatType: 'reverse' }" class="h-full bg-yellow-300 origin-left"></div>
-          </div>
-          <div motionone [initial]="{ x: -40, rotate: -8 }" [animate]="{ x: 40, rotate: 8 }"
-            [transition]="{ duration: 1.6, ease: 'easeInOut', repeat: Infinity, repeatType: 'reverse' }" class="w-[64px] h-[48px] bg-pink-300 rounded-lg"></div>
-        </div>
-        </app-tile>
-      </a>
-
-      <a routerLink="/examples/pointer" class="no-underline grid__item">
-        <app-tile
-          [title]="'Pointer'"
-          [subtitle]="'Magnetic buttons, 3D tilt cards and cursor followers.'"
-          [tags]="['New', 'Pointer']">
-        <div class="flex justify-center items-center w-full h-full" style="perspective: 400px">
-          <div motionone [initial]="{ rotateY: -18, rotateX: 8 }" [animate]="{ rotateY: 18, rotateX: -8 }"
-            [transition]="{ duration: 2, ease: 'easeInOut', repeat: Infinity, repeatType: 'reverse' }"
-            class="w-[80px] h-[96px] rounded-xl bg-gradient-to-br from-purple-500 to-pink-500"></div>
-        </div>
-        </app-tile>
-      </a>
-
-      <a routerLink="/examples/drag" class="no-underline grid__item">
-        <app-tile
-          [title]="'Drag'"
-          [subtitle]="'Constraints, elastic edges, momentum and snap points.'"
-          [tags]="['New', 'Drag']">
-        <div class="flex justify-center items-center w-full h-full">
-          <div class="flex gap-[8px] w-[160px] overflow-hidden">
-            <div motionone [initial]="{ x: 0 }" [animate]="{ x: [0, 0, -56, -56, -112, -112, 0] }"
-              [transition]="{ duration: 4, times: [0, 0.2, 0.3, 0.5, 0.6, 0.85, 1], ease: 'easeInOut', repeat: Infinity }" class="flex gap-[8px]">
-              @for (c of ['bg-yellow-300', 'bg-pink-300', 'bg-sky-300', 'bg-emerald-300', 'bg-orange-300']; track c) {
-                <div class="w-[48px] h-[64px] shrink-0 rounded-lg" [class]="c"></div>
-              }
-            </div>
-          </div>
-        </div>
-        </app-tile>
-      </a>
 
     </div>
   </div>
