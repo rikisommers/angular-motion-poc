@@ -7,7 +7,7 @@
       <ul class="flex sticky top-24 flex-col gap-2 p-16 text-white">
         <li class="flex flex-col gap-2">
           <h5 class="px-16 py-8 text-xs font-normal text-gray-400 uppercase">Featured</h5>
-          <p class="px-16 py-8 text-xs font-normal text-gray-400">Whole scenes, transitions, scroll, pointer and drag.</p>
+          <p class="px-16 py-8 text-xs font-normal text-gray-400">Whole scenes, transitions, scroll, pointer, drag and gestures.</p>
         </li>
         <li class="flex">
           <a routerLink="/examples/showcase" routerLinkActive="active"
@@ -32,6 +32,14 @@
         <li class="flex">
           <a routerLink="/examples/drag" routerLinkActive="active"
           class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Drag</a>
+        </li>
+        <li class="flex">
+          <a routerLink="/examples/gestures" routerLinkActive="active"
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Pan &amp; Swipe</a>
+        </li>
+        <li class="flex">
+          <a routerLink="/examples/reorder" routerLinkActive="active"
+          class="px-16 py-8 w-full text-gray-100 rounded-lg transition-colors hover:bg-[#161616]" motionone [whileHover]="{ x: 2 }" [transition]="{ type: 'spring', stiffness: 500, damping: 40 }">Reorder</a>
         </li>
       </ul>
 
@@ -284,6 +292,42 @@
                 <div class="w-[48px] h-[64px] shrink-0 rounded-lg" [class]="c"></div>
               }
             </div>
+          </div>
+        </div>
+        </app-tile>
+      </a>
+
+      <a routerLink="/examples/gestures" class="no-underline grid__item">
+        <app-tile
+          [title]="'Pan & Swipe'"
+          [subtitle]="'Pan events, whilePan and swipe directions.'"
+          [tags]="['New', 'Gestures']">
+        <div class="flex justify-center items-center w-full h-full">
+          <div class="relative w-[120px] h-[80px] rounded-xl border border-dashed border-gray-600 flex items-center justify-center">
+            <div motionone [initial]="{ x: 0, opacity: 1 }" [animate]="{ x: [0, 0, 40, 40, 0], opacity: [1, 1, 0, 0, 1] }"
+              [transition]="{ duration: 2.4, times: [0, 0.2, 0.5, 0.8, 1], ease: 'easeInOut', repeat: Infinity }"
+              class="text-[28px] leading-none text-yellow-300">→</div>
+          </div>
+        </div>
+        </app-tile>
+      </a>
+
+      <a routerLink="/examples/reorder" class="no-underline grid__item">
+        <app-tile
+          [title]="'Reorder'"
+          [subtitle]="'Drag-to-reorder lists that glide into place.'"
+          [tags]="['New', 'Drag']">
+        <div class="flex justify-center items-center w-full h-full">
+          <div class="relative w-[140px] h-[92px]">
+            <div motionone [initial]="{ y: 0 }" [animate]="{ y: [0, 0, 64, 64, 0] }"
+              [transition]="{ duration: 3, times: [0, 0.15, 0.45, 0.7, 1], ease: 'easeInOut', repeat: Infinity }"
+              class="absolute left-0 top-0 z-10 w-[140px] h-[26px] rounded-md bg-yellow-300 shadow-lg"></div>
+            <div motionone [initial]="{ y: 32 }" [animate]="{ y: [32, 32, 0, 0, 32] }"
+              [transition]="{ duration: 3, times: [0, 0.2, 0.35, 0.7, 1], ease: 'easeInOut', repeat: Infinity }"
+              class="absolute left-0 top-0 w-[140px] h-[26px] rounded-md bg-gray-700"></div>
+            <div motionone [initial]="{ y: 64 }" [animate]="{ y: [64, 64, 32, 32, 64] }"
+              [transition]="{ duration: 3, times: [0, 0.3, 0.45, 0.85, 1], ease: 'easeInOut', repeat: Infinity }"
+              class="absolute left-0 top-0 w-[140px] h-[26px] rounded-md bg-gray-700"></div>
           </div>
         </div>
         </app-tile>
