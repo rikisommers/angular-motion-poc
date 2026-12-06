@@ -150,6 +150,31 @@ readonly skew = mapSignal(velocitySignal(this.scroll.offset), [-3000, 3000], [-1
       example: '/examples/values',
     },
     {
+      id: 'draw', title: 'SVG Line Drawing', since: '2.5',
+      intro: 'Animate how much of a line is drawn (Framer Motion\'s pathLength) on any SVG shape: path, circle, rect, line, polyline. The keys work in every state and trigger. A simple hover draw is fine in plain CSS (pathLength="1" and a stroke-dashoffset transition); use these when a line should draw as it scrolls into view, one part after another, as the page scrolls, on exit, follow a value on a spring, or spring and loop on hover and settle smoothly when the pointer leaves.',
+      code: `<!-- Draws in view, one part after another -->
+<svg motionone runInView="always" [staggerChildren]="0.12" [initial]="{}" [animate]="{}">
+  <path d="…" motionone [initial]="{ pathLength: 0 }" [animate]="{ pathLength: 1 }" />
+  <path d="…" motionone [initial]="{ pathLength: 0 }" [animate]="{ pathLength: 1 }" />
+</svg>
+
+<!-- Draws as the page scrolls -->
+<path d="…" [motionScroll]="{ pathLength: [0, 1] }" />
+
+<!-- Follows a value on a spring -->
+readonly smooth = springSignal(this.value);
+readonly length = mapSignal(this.smooth, [0, 100], [0, 1]);
+<path d="…" [motionStyle]="{ pathLength: length }" />`,
+      api: [
+        ['pathLength', 'How much is drawn, 0 to 1, as a fraction of the shape\'s own length.'],
+        ['pathOffset', 'Where the drawn part starts, 0 to 1. Animate it alone to move a dash along the line.'],
+        ['pathSpacing', 'The gap after each drawn part (default 1). Dash + gap = 1 repeats evenly and loops seamlessly.'],
+        ['Round line caps', 'A line at pathLength 0 still shows a dot: fade it in too, with opacity 0 → 1.'],
+        ['Hover', 'whileHover with a spring, or a repeating loop: on leave it settles from where it is (a CSS loop snaps back).'],
+      ],
+      example: '/examples/draw',
+    },
+    {
       id: 'layout', title: 'Layout Animations', since: '2.2',
       intro: 'Change the layout however you like (reorder, filter, flex to grid, a class) and motionLayout animates each element from where it was to where it is now. motionLayoutId hands one element\'s place to the next with the same id: sliding tab pills, and thumbnails that grow into a lightbox and fly back.',
       code: `<!-- Glides to its new place and size -->

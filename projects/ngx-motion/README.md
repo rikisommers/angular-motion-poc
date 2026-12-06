@@ -55,6 +55,7 @@ export class CardComponent {}
 - **Pan and swipe:** `motionPan` reports pointer movement and swipe directions, with `whilePan` styles.
 - **Reorder:** `motionReorderGroup` and `motionReorderItem` for drag-to-reorder lists, with keyboard support.
 - **Motion values:** `motionSignal`, `mapSignal`, `springSignal`, `velocitySignal` and `scrollSignal`: values that change every frame, as Angular signals, bound to styles with `[motionStyle]` without change detection.
+- **SVG line drawing:** `pathLength`, `pathOffset` and `pathSpacing` on any SVG shape, with every trigger (enter, hover, in view, scroll, `[motionStyle]`).
 - **Layout animations:** `motionLayout` glides elements to their new place and size after any layout change, and `motionLayoutId` makes shared-element transitions.
 - **Exit animations:** `*motionIf` and `*motionPresence` keep elements in the DOM until their exit animation finishes. If shown again mid-exit, they animate back in.
 - **Variants:** named, reusable animation states.
@@ -368,6 +369,44 @@ export class Example {
 - `[motionStyle]`: transform shortcuts `x`, `y`, `z` (px), `scale`, `scaleX`, `scaleY`, `rotate`, `rotateX/Y/Z`, `skewX/Y` (deg) are combined into `transform`, so don't animate the same element's transform another way. Other styles use camelCase names; numbers get px except unitless ones such as `opacity`. CSS custom properties (`'--progress'`) take any value.
 - With reduced motion, and on the server, springs go straight to their target.
 
+### SVG Line Drawing
+Like Framer Motion's `pathLength`. Animate how much of a line is drawn, from 0 to 1, on any SVG shape: `path`, `circle`, `rect`, `line`, `polyline`, `polygon`, `ellipse`. It works with every trigger.
+
+A simple hover draw is fine in plain CSS: give the shape `pathLength="1"`, set `stroke-dasharray: 1; stroke-dashoffset: 1` and transition `stroke-dashoffset`. Use ngx-motion when a line should draw when it scrolls into view, one part after another, as the page scrolls (in every browser), on exit, follow a value on a spring, or spring and loop on hover and settle smoothly when the pointer leaves (a CSS loop snaps back).
+
+```html
+<!-- Draws when scrolled into view, one part after another -->
+<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6"
+  motionone runInView="once" [staggerChildren]="0.12" [initial]="{}" [animate]="{}">
+  <circle cx="50" cy="50" r="42"
+    motionone [initial]="{ pathLength: 0 }" [animate]="{ pathLength: 1 }" />
+  <path d="M30 52 L45 66 L72 36"
+    motionone [initial]="{ pathLength: 0 }" [animate]="{ pathLength: 1 }" />
+</svg>
+
+<!-- Draws as the page scrolls -->
+<path d="…" [motionScroll]="{ pathLength: [0, 1] }" />
+
+<!-- On hover: draws in and runs off the end, round and round; on leave it finishes forward -->
+<path d="…" motionone
+  [initial]="{ pathLength: 0, pathOffset: 1 }"
+  [whileHover]="{ pathLength: [0, 1, 0], pathOffset: [0, 0, 1], transition: { duration: 1.6, repeat: Infinity } }" />
+
+<!-- A dash running round a circle: dash 0.25 + gap 0.75 = 1, so it loops seamlessly -->
+<circle cx="50" cy="50" r="40"
+  motionone [initial]="{ pathLength: 0.25, pathSpacing: 0.75, pathOffset: 0 }" [animate]="{ pathOffset: 1 }"
+  [transition]="{ duration: 1.2, ease: 'linear', repeat: Infinity }" />
+
+<!-- Or follow a value on a spring (a gauge) -->
+<path d="…" [motionStyle]="{ pathLength: length }" />
+<!-- readonly length = mapSignal(springSignal(this.value), [0, 100], [0, 1]); -->
+```
+
+- `pathLength`: how much is drawn (0 to 1). `pathOffset`: where the drawn part starts. `pathSpacing`: the gap after each drawn part (default 1).
+- They are fractions of the shape's own length: the shape gets `pathLength="1"`, and `stroke-dasharray` / `stroke-dashoffset` are set for you.
+- With round or square line caps a line at `pathLength: 0` still shows a dot, so fade it in too (`opacity: 0` → `1`).
+- Animating only `pathOffset` or `pathSpacing` keeps the dash length it had.
+
 ### Layout Animations
 Like Framer Motion's `layout` and `layoutId`. Change the layout however you like (reorder or filter a list, switch flex to grid, toggle a class) and `motionLayout` animates each element from where it was drawn to where it is now. No positions to calculate.
 
@@ -504,6 +543,7 @@ The directives work seamlessly with Angular's new control flow syntax:
 | `<Reorder.Group values onReorder>` / `<Reorder.Item value>` | `[(motionReorderGroup)]` / `[motionReorderItem]` |
 | `useMotionValue`, `useTransform`, `useSpring`, `useVelocity`, `useScroll` | `motionSignal`, `mapSignal`, `springSignal`, `velocitySignal`, `scrollSignal` |
 | `style={{ x, opacity }}` with motion values | `[motionStyle]="{ x: x, opacity: opacity }"` |
+| `pathLength`, `pathOffset`, `pathSpacing` | the same keys in `[initial]`, `[animate]`, `[whileHover]`, `[motionScroll]`, `[motionStyle]` |
 | `layout`, `layout="position"` | `motionLayout`, `motionLayout="position"` |
 | `layoutId` | `motionLayoutId` |
 | `<LayoutGroup>` | not needed: every layout element is measured after every render |
@@ -523,6 +563,7 @@ A lot of animation is plain CSS now, and where CSS is enough it is the better ch
 | Sequences | ⚠️ Percentages in one `@keyframes`; several elements need hand-tuned delays | Timelines, `repeat` with `mirror` / `reverse`, per-property transitions |
 | Play once when scrolled into view | ❌ No trigger yet (`animation-trigger` is experimental); needs IntersectionObserver | `runInView`, `whileInView` |
 | Scroll-linked values | ✅ / ⚠️ `animation-timeline: scroll()` / `view()` in Chrome and Safari 26, not in Firefox by default | Same API everywhere (uses the native timeline where available), plus `progress()` and `velocity()` signals |
+| SVG line drawing | ✅ / ⚠️ `pathLength="1"` plus a `stroke-dashoffset` transition or `@keyframes` covers simple hover, enter and looping spinners; no springs, a loop snaps back when hover ends, no in-view trigger, scroll-linked only with scroll timelines | Hover that springs or loops and settles on leave; draw when scrolled into view, staggered; scroll-linked in every browser; undraw on exit; follow a value on a spring |
 | Magnetic, tilt, follow-pointer | ❌ CSS can't read the pointer position | `motionMagnetic`, `motionTilt` (sets `--motion-pointer-x/y` for CSS), `motionFollowPointer` |
 | Drag | ❌ | Constraints, elastic edges, momentum, snap points |
 | Pan and swipe | ❌ Only `touch-action` and scroll snap | Offset, delta, velocity and swipe direction |
@@ -535,6 +576,12 @@ A lot of animation is plain CSS now, and where CSS is enough it is the better ch
 **Use CSS for** hover and focus styling, simple enter animations, looping decorations and fixed-length transitions. **Use ngx-motion for** gestures and pointer effects, interruptible springs, exits from `@if` and `@for`, scroll triggers, and layout animations inside a page. For full-page route changes, View Transitions are often the better tool (the demo's Route Transitions examples use them).
 
 ## Changelog
+
+**2.5.0**
+- SVG line drawing: `pathLength`, `pathOffset` and `pathSpacing` on any SVG shape, in every state (`initial`, `animate`, `whileHover`, `whileInView`, `exit`), in `[motionScroll]` and in `[motionStyle]`. See [SVG Line Drawing](#svg-line-drawing).
+- Fixed: SVG shapes (path, circle…) with styles in `initial`, such as `opacity: 0`, stayed at those values. The starting values are now written as attributes, which is how Motion animates SVG, so the animation shows.
+- Fixed: Motion's easing names (`'linear'`, `'easeOut'`, `'backOut'`, `'anticipate'`…) and easing functions were replaced by ease-in-out. They are now passed to Motion as given.
+- Fixed: `springSignal` following a value that changes every frame (pointer, drag) no longer jitters: the spring keeps its position and speed, and only its target moves.
 
 **2.4.0**
 - Motion values as Angular signals: `motionSignal`, `mapSignal`, `springSignal`, `velocitySignal` and `scrollSignal`, and the `[motionStyle]` directive, which writes them to the element without change detection. See [Motion Values](#motion-values).
@@ -651,6 +698,8 @@ interface TransitionOptions {
 - `'ease-in'` - CSS ease-in
 - `'ease-out'` - CSS ease-out
 - `'ease-in-out'` - CSS ease-in-out
+- `'linear'`, `'easeIn'`, `'easeOut'`, `'easeInOut'`, `'circIn'`, `'circOut'`, `'circInOut'`, `'backIn'`, `'backOut'`, `'backInOut'`, `'anticipate'` - Motion's named easings
+- `(t) => number` - An easing function
 - `[0.4, 0, 0.2, 1]` - Custom cubic bezier
 - `{ type: 'spring', stiffness: 400, damping: 17 }` - Spring physics
 
