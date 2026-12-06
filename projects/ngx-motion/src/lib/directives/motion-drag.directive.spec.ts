@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DragInfo, MotionDragDirective } from './motion-drag.directive';
+import { DragInfo, MotionDragDirective, MotionDragHandleDirective } from './motion-drag.directive';
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
 const tx = (el: Element) => new DOMMatrix(getComputedStyle(el).transform).m41;
@@ -129,5 +129,68 @@ describe('MotionDragDirective', () => {
     await wait(1000);
     expect(tx(root.querySelector('.snap')!)).toBeCloseTo(-600, 0);
     expect(fixture.componentInstance.snap.x()).toBeCloseTo(-600, 0);
+  });
+});
+
+@Component({
+  imports: [MotionDragDirective, MotionDragHandleDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <div class="win" style="position: fixed; left: 0; top: 0; width: 200px; height: 120px"
+      motionDrag [dragMomentum]="false" #win="motionDrag">
+      <div class="bar" style="height: 30px" [motionDragHandle]="win" (click)="barClicks = barClicks + 1"></div>
+      <div class="body" style="height: 90px"></div>
+    </div>
+    <div class="sheet" style="position: fixed; left: 300px; top: 0; width: 100px; height: 100px"
+      motionDrag="y" [dragListener]="false" [dragMomentum]="false" #sheet="motionDrag"></div>
+    <div class="grip" style="position: fixed; left: 300px; top: 200px; width: 40px; height: 20px"
+      (pointerdown)="sheet.start($event)"></div>
+  `,
+})
+class HandleHost {
+  @ViewChild('win') win!: MotionDragDirective;
+  @ViewChild('sheet') sheet!: MotionDragDirective;
+  barClicks = 0;
+}
+
+describe('Drag handles', () => {
+  let fixture: ComponentFixture<HandleHost>;
+  let root: HTMLElement;
+  const q = (s: string) => root.querySelector(s)!;
+
+  beforeEach(async () => {
+    fixture = TestBed.createComponent(HandleHost);
+    document.body.appendChild(fixture.nativeElement);
+    fixture.detectChanges();
+    root = fixture.nativeElement;
+    await wait(50);
+  });
+  afterEach(() => fixture.destroy());
+
+  it('with a motionDragHandle, only the handle starts a drag', async () => {
+    await drag(q('.body'), [100, 80], [160, 100], 8, 120);
+    await wait(50);
+    expect(tx(q('.win'))).toBe(0);
+    // The element itself no longer blocks scrolling; the handle does
+    expect((q('.win') as HTMLElement).style.touchAction).toBe('');
+    expect((q('.bar') as HTMLElement).style.touchAction).toBe('none');
+
+    await drag(q('.bar'), [100, 15], [160, 45], 8, 120);
+    // The click that ends the drag on the handle is swallowed
+    q('.bar').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(fixture.componentInstance.barClicks).toBe(0);
+    await wait(400);
+    expect(tx(q('.win'))).toBeCloseTo(60, 0);
+    expect(ty(q('.win'))).toBeCloseTo(30, 0);
+  });
+
+  it('dragListener=false with start() from another element', async () => {
+    await drag(q('.sheet'), [350, 50], [350, 110], 8, 120);
+    await wait(50);
+    expect(ty(q('.sheet'))).toBe(0);
+    await drag(q('.grip'), [320, 210], [320, 270], 8, 120);
+    await wait(400);
+    expect(ty(q('.sheet'))).toBeCloseTo(60, 0);
+    expect(tx(q('.sheet'))).toBe(0);
   });
 });

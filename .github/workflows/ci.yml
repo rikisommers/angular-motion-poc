@@ -56,3 +56,24 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  # The StackBlitz starter (starter/) builds against the published package
+  starter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: starter
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build starter
+        run: npm run build

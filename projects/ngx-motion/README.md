@@ -6,9 +6,11 @@
 
 **@hilux/ngx-motion** is an Angular animation library that brings a Framer Motion-style declarative API to Angular templates. Add `motionone` to any element and describe its `initial`, `animate` and `exit` states. You also get spring physics, hover/tap/focus gestures, staggered children, scroll-triggered (in-view) animation and exit animations. It's built on [Motion](https://motion.dev) (motion.dev), so animations run on the Web Animations API where possible.
 
-**[Live demo and examples →](https://rikisommers.github.io/angular-motion-poc/examples)** · **[Docs →](https://rikisommers.github.io/angular-motion-poc/docs)** · **[npm →](https://www.npmjs.com/package/@hilux/ngx-motion)**
+**[Live demo and examples →](https://rikisommers.github.io/angular-motion-poc/examples)** · **[Try it on StackBlitz →](https://stackblitz.com/github/rikisommers/angular-motion-poc/tree/main/starter?file=src%2Fapp%2Fapp.ts)** · **[Docs →](https://rikisommers.github.io/angular-motion-poc/docs)** · **[npm →](https://www.npmjs.com/package/@hilux/ngx-motion)**
 
 ## Quick start
+
+No install needed to try it: the [StackBlitz starter](https://stackblitz.com/github/rikisommers/angular-motion-poc/tree/main/starter?file=src%2Fapp%2Fapp.ts) is a small Angular app with hover, exit, drag and layout animations to edit in the browser.
 
 ```bash
 npm install @hilux/ngx-motion motion
@@ -306,8 +308,22 @@ Each exposes signals: `active()` (magnetic, follow) and `hovering()` (tilt).
 | `dragSnap` | none | `{ x: [...], y: [...] }`: settle on the point nearest where it was heading |
 | `dragTransition` | spring | Spring for settling and `moveTo()` |
 | `dragThreshold` | 3 | Pixels to move before a drag starts, so clicks inside still work |
+| `dragListener` | auto | Whether pressing the element itself starts a drag: yes, unless it has a `motionDragHandle` |
 
-Outputs: `dragStart`, `dragMove` and `dragEnd`, each with `{ x, y, offset, velocity }`. Signals: `x()`, `y()`, `dragging()`. Method: `moveTo(x, y?)`.
+Outputs: `dragStart`, `dragMove` and `dragEnd`, each with `{ x, y, offset, velocity }`. Signals: `x()`, `y()`, `dragging()`. Methods: `moveTo(x, y?)`, `start(event)`.
+
+**Drag handles.** To drag only by a title bar or a grip, give that element `[motionDragHandle]`. The element itself then stops starting drags, so text and inputs inside work normally. For a handle somewhere else on the page, call `start(event)` from its `pointerdown` (and give it `touch-action: none`), like Framer Motion's `dragControls`:
+
+```html
+<div class="window" motionDrag dragConstraints="parent" #win="motionDrag">
+  <header [motionDragHandle]="win">notes.txt</header>
+  <p>Text here can be selected.</p>
+</div>
+
+<!-- A bottom sheet dragged from a grip outside it -->
+<div class="sheet" motionDrag="y" [dragListener]="false" #sheet="motionDrag">…</div>
+<button class="grip" style="touch-action: none" (pointerdown)="sheet.start($event)"></button>
+```
 
 Add `motionone` to the same element for `whileDrag`: styles while it's dragged, sprung back when it's let go. A variant name passes down to children, as with the other gestures. Drag owns `x` and `y`, so they're left out of `whileDrag`, and ending a gesture never pulls the element back from where it was dropped.
 
@@ -654,6 +670,7 @@ The directives work seamlessly with Angular's new control flow syntax:
 | `<AnimatePresence mode="wait">` with a changing `key` | `*motionKey="value; mode: 'wait'"` (also `'sync'`, `'popLayout'`) |
 | `useScroll` + `useTransform` | `[motionScroll]` |
 | `drag`, `dragConstraints`, `dragElastic`, `dragMomentum` | `motionDrag`, `dragConstraints`, `dragElastic`, `dragMomentum` |
+| `useDragControls()`, `dragListener={false}` | `[motionDragHandle]="drag"`, or `drag.start($event)` with `[dragListener]="false"` |
 | `onPan`, `whilePan` | `motionPan` with `(pan)`, `[whilePan]` |
 | `<Reorder.Group values onReorder>` / `<Reorder.Item value>` | `[(motionReorderGroup)]` / `[motionReorderItem]` |
 | `useMotionValue`, `useTransform`, `useSpring`, `useVelocity`, `useScroll` | `motionSignal`, `mapSignal`, `springSignal`, `velocitySignal`, `scrollSignal` |
@@ -694,6 +711,10 @@ A lot of animation is plain CSS now, and where CSS is enough it is the better ch
 **Use CSS for** hover and focus styling, simple enter animations, looping decorations and fixed-length transitions. **Use ngx-motion for** gestures and pointer effects, interruptible springs, exits from `@if` and `@for`, scroll triggers, and layout animations inside a page. For full-page route changes, View Transitions are often the better tool (the demo's Route Transitions examples use them).
 
 ## Changelog
+
+**2.9.0**
+- Drag handles: `[motionDragHandle]="drag"` makes an element (a title bar, a grip) the only place a drag starts; `start(event)` starts one from any `pointerdown`, and `dragListener` turns the element's own listener off, like Framer Motion's `dragControls`. See [Drag](#drag).
+- The click that ends a drag is now swallowed wherever the drag started (a handle outside the element too).
 
 **2.8.0**
 - `*motionKey`: swap content with exit and enter animations whenever a key changes, with presence modes `wait`, `sync` and `popLayout`. See [Presence Modes](#presence-modes-and-motionkey).

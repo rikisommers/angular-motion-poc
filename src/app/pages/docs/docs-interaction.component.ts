@@ -96,6 +96,7 @@ export class DocsInteractionComponent {
         ['dragElastic, dragMomentum', 'Stretch past the constraints (0.35), and glide on after a throw.'],
         ['dragSnap, moveTo()', 'Settle on the nearest snap point; move it from code via #drag="motionDrag".'],
         ['whileDrag (2.8)', 'With motionone on the same element: styles, or a variant name passed to children, while dragged.'],
+        ['motionDragHandle (2.9)', 'Drag only by a handle: [motionDragHandle]="drag" on a title bar or grip; or drag.start($event) with [dragListener]="false".'],
       ],
       example: '/examples/drag',
     },
