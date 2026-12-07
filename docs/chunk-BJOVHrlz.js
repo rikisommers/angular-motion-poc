@@ -1,1 +1,0 @@
-import{$t as lE,Nt as cc,en as lc,jt as bI}from"./main-WBFDVNGY.js";var s=class e{static ɵfac=function(t){return new(t||e)};static ɵcmp=lE({type:e,selectors:[[`app-tutorials`]],decls:2,vars:0,template:function(t,p){t&1&&(cc(0,`p`),bI(1,`tutorials works!`),lc())},encapsulation:2,changeDetection:1})};export{s as TutorialsComponent};
