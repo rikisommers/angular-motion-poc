@@ -74,6 +74,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pro/templates/album/album-template.component').then(m => m.AlbumTemplateComponent)
   },
   {
+    path: 'templates/dashboard',
+    title: 'Pulse: analytics dashboard template',
+    data: { bare: true, description: 'Pulse, an analytics dashboard template for Angular built with ngx-motion: numbers that count on springs, a chart whose line morphs point by point, lists that re-sort with layout animations, a live feed and a collapsible sidebar.' },
+    loadComponent: () => import('./pro/templates/dashboard/dashboard-template.component').then(m => m.DashboardTemplateComponent)
+  },
+  {
     path: 'templates/shop',
     title: 'Shop: e-commerce template',
     data: { bare: true, ownTransitions: true, description: 'Shop, an e-commerce template for Angular built with ngx-motion: a catalog that re-flows as you filter, product images that carry over between pages, add to cart that flies to the cart, and a cart drawer.' },

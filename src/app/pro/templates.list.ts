@@ -69,6 +69,13 @@ export const TEMPLATES: ProTemplate[] = [
     pages: ['Library', 'Lightbox'],
   },
   {
+    id: 'dashboard', tier: 'pro', title: 'Pulse',
+    description: 'Analytics dashboard: switch project or range and everything re-targets. Numbers count on springs, the chart line morphs point by point with a spring crosshair, channels and top pages re-sort with layout animations, a live feed slides events in and out, and the sidebar collapses.',
+    route: '/templates/dashboard',
+    sections: [],
+    pages: ['Overview'],
+  },
+  {
     id: 'shop', tier: 'pro', title: 'Shop',
     description: 'E-commerce for a fictional ceramics studio: the catalog re-flows as you filter and sort, product images carry over between pages, add to cart flies into the cart, and a cart drawer with a free-shipping meter.',
     route: '/templates/shop',
