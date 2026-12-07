@@ -8,6 +8,8 @@
 
 **[Live demo and examples →](https://rikisommers.github.io/angular-motion-poc/examples)** · **[Try it on StackBlitz →](https://stackblitz.com/github/rikisommers/angular-motion-poc/tree/main/starter?file=src%2Fapp%2Fapp.ts)** · **[Docs →](https://rikisommers.github.io/angular-motion-poc/docs)** · **[npm →](https://www.npmjs.com/package/@hilux/ngx-motion)**
 
+[![ngx-motion demos: an infinite canvas, a drag-and-drop board, swipe cards and a layout shuffle](https://raw.githubusercontent.com/rikisommers/angular-motion-poc/main/.github/assets/demo.gif)](https://rikisommers.github.io/angular-motion-poc/examples)
+
 ## Quick start
 
 No install needed to try it: the [StackBlitz starter](https://stackblitz.com/github/rikisommers/angular-motion-poc/tree/main/starter?file=src%2Fapp%2Fapp.ts) is a small Angular app with hover, exit, drag and layout animations to edit in the browser.
