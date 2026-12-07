@@ -125,7 +125,10 @@
           "builder": "@angular/build:library",
           "options": {
             "tsConfig": "projects/ngx-motion/tsconfig.lib.json",
-            "outputPath": "dist/ngx-motion"
+            "outputPath": "dist/ngx-motion",
+            "assets": [
+              { "glob": "SKILL.md", "input": "projects/ngx-motion/ai", "output": "ai" }
+            ]
           },
           "configurations": {
             "production": {
