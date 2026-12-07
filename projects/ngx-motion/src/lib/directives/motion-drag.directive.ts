@@ -1,4 +1,4 @@
-import { DestroyRef, Directive, ElementRef, NgZone, PLATFORM_ID, afterNextRender, inject, input, output, signal } from '@angular/core';
+import { DestroyRef, Directive, ElementRef, NgZone, PLATFORM_ID, afterNextRender, computed, inject, input, output, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { MotionAnimationService } from '../services/motion-animation.service';
 
@@ -46,6 +46,10 @@ export interface DragOverrides {
  * - Sets `touch-action` so the other axis keeps scrolling on touch screens.
  * - On release it glides on (momentum) and settles inside the constraints, or
  *   on the snap point nearest to where it was heading.
+ *
+ * Drag by a handle (a title bar, a grip): give the handle
+ * `[motionDragHandle]="win"` (with `#win="motionDrag"`), and the element
+ * itself stops starting drags. Or call `start(event)` from any pointerdown.
  */
 @Directive({
   selector: '[motionDrag]',
@@ -66,6 +70,11 @@ export class MotionDragDirective {
   readonly dragTransition = input<Record<string, unknown>>(SETTLE);
   readonly dragThreshold = input(3);
   readonly dragDisabled = input(false);
+  /**
+   * Whether pressing the element itself starts a drag. By default yes, unless
+   * it has a motionDragHandle; set false to start drags only with start().
+   */
+  readonly dragListener = input<boolean | undefined>(undefined);
 
   readonly dragStart = output<DragInfo>();
   readonly dragMove = output<DragInfo>();
@@ -85,11 +94,17 @@ export class MotionDragDirective {
   private settle?: { stop(): void; then(fn: () => void): Promise<void> };
   private raf = 0;
   /** Offset when the current drag started, and its limits (both in offset space). */
-  private start = { x: 0, y: 0 };
+  private dragFrom = { x: 0, y: 0 };
   private limits: Required<DragBounds> = { top: -Infinity, left: -Infinity, right: Infinity, bottom: Infinity };
 
   /** @internal Set by directives that build on drag (see DragOverrides). */
   readonly overrides = signal<DragOverrides>({});
+
+  /** @internal Handles registered by motionDragHandle. */
+  readonly handles = signal(0);
+  /** Whether the element's own pointerdown starts a drag. */
+  private readonly listens = computed(() => this.dragListener() ?? this.handles() === 0);
+  private begin?: (e: PointerEvent) => void;
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -100,7 +115,16 @@ export class MotionDragDirective {
 
   touchAction() {
     const axis = this.axis();
-    return this.dragDisabled() ? null : axis === 'x' ? 'pan-y' : axis === 'y' ? 'pan-x' : 'none';
+    return this.dragDisabled() || !this.listens() ? null : axis === 'x' ? 'pan-y' : axis === 'y' ? 'pan-x' : 'none';
+  }
+
+  /**
+   * Start a drag from a pointerdown somewhere else (a handle, a button):
+   * `(pointerdown)="win.start($event)"`. Give that element `touch-action: none`
+   * so touch screens don't scroll instead.
+   */
+  start(event: PointerEvent) {
+    this.begin?.(event);
   }
 
   /** Move to an offset (e.g. from prev/next buttons), on the drag spring unless you pass a transition. */
@@ -115,7 +139,7 @@ export class MotionDragDirective {
    */
   rebase(dx: number, dy: number) {
     if (!dx && !dy) return;
-    this.start = { x: this.start.x - dx, y: this.start.y - dy };
+    this.dragFrom = { x: this.dragFrom.x - dx, y: this.dragFrom.y - dy };
     const x = this._x() - dx, y = this._y() - dy;
     this._x.set(x); this._y.set(y);
     this.motion.animate(this.el, { x, y }, { duration: 0 });
@@ -193,7 +217,7 @@ export class MotionDragDirective {
   }
 
   private info(velocity: { x: number; y: number }): DragInfo {
-    const x = this._x(), y = this._y(), start = this.start;
+    const x = this._x(), y = this._y(), start = this.dragFrom;
     return { x, y, offset: { x: x - start.x, y: y - start.y }, velocity };
   }
 
@@ -215,7 +239,7 @@ export class MotionDragDirective {
     };
 
     on(el, 'dragstart', e => e.preventDefault());
-    on(el, 'pointerdown', e => {
+    const begin = (e: PointerEvent) => {
       if (this.dragDisabled() || e.button !== 0 || pointer !== null) return;
       pointer = e.pointerId;
       moved = false;
@@ -226,10 +250,12 @@ export class MotionDragDirective {
       const now = this.read();
       this._x.set(now.x); this._y.set(now.y);
       origin = { x: e.clientX, y: e.clientY };
-      this.start = { x: now.x, y: now.y };
+      this.dragFrom = { x: now.x, y: now.y };
       last = { x: e.clientX, y: e.clientY, t: e.timeStamp };
       velocity = { x: 0, y: 0 };
-    });
+    };
+    this.begin = begin;
+    on(el, 'pointerdown', e => { if (this.listens()) begin(e); });
     // Moves and release are heard on the window from pointerdown on: a quick first
     // movement can leave the element before the drag has started
     on(window, 'pointermove', e => {
@@ -251,7 +277,7 @@ export class MotionDragDirective {
         y: velocity.y * 0.2 + ((e.clientY - last.y) / dt) * 0.8,
       };
       last = { x: e.clientX, y: e.clientY, t: e.timeStamp };
-      const start = this.start, bounds = this.limits;
+      const start = this.dragFrom, bounds = this.limits;
       set(
         this.axisX() ? this.elastic(start.x + dx, bounds.left, bounds.right) : start.x,
         this.axisY() ? this.elastic(start.y + dy, bounds.top, bounds.bottom) : start.y,
@@ -269,7 +295,7 @@ export class MotionDragDirective {
       if (!this.axisX()) velocity.x = 0;
       if (!this.axisY()) velocity.y = 0;
       this._dragging.set(false);
-      const snap = this.dragSnap(), bounds = this.limits, start = this.start;
+      const snap = this.dragSnap(), bounds = this.limits, start = this.dragFrom;
       const x = this.target(this._x(), velocity.x, bounds.left, bounds.right, this.axisX() ? snap?.x : undefined);
       const y = this.target(this._y(), velocity.y, bounds.top, bounds.bottom, this.axisY() ? snap?.y : undefined);
       this.glide({ x, y }, this.dragTransition(), velocity);
@@ -277,7 +303,42 @@ export class MotionDragDirective {
     };
     on(window, 'pointerup', end);
     on(window, 'pointercancel', end);
-    // The click that ends a drag is not a click
-    on(el, 'click', e => { if (swallowClick) { e.preventDefault(); e.stopPropagation(); swallowClick = false; } }, { capture: true });
+    // The click that ends a drag is not a click (heard on the window: a drag
+    // started from a handle outside the element ends with a click there)
+    on(window, 'click', e => { if (swallowClick) { e.preventDefault(); e.stopPropagation(); swallowClick = false; } }, { capture: true });
+  }
+}
+
+/**
+ * Makes an element the handle of a motionDrag: pressing it drags the other
+ * element, which no longer starts drags itself (see dragListener).
+ *
+ *   <div class="window" motionDrag dragConstraints="parent" #win="motionDrag">
+ *     <header [motionDragHandle]="win">Title</header>
+ *     <p>Text here can be selected; only the header drags the window.</p>
+ *   </div>
+ */
+@Directive({
+  selector: '[motionDragHandle]',
+  host: { '[style.touch-action]': '"none"', '(pointerdown)': 'press($event)' },
+})
+export class MotionDragHandleDirective {
+  readonly motionDragHandle = input.required<MotionDragDirective>();
+  private registered?: MotionDragDirective;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.registered?.handles.update(n => n - 1));
+  }
+
+  ngOnChanges() {
+    const drag = this.motionDragHandle();
+    if (drag === this.registered) return;
+    this.registered?.handles.update(n => n - 1);
+    drag.handles.update(n => n + 1);
+    this.registered = drag;
+  }
+
+  press(event: PointerEvent) {
+    this.motionDragHandle().start(event);
   }
 }

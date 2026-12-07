@@ -6,9 +6,11 @@
 
 **@hilux/ngx-motion** is an Angular animation library that brings a Framer Motion-style declarative API to Angular templates. Add `motionone` to any element and describe its `initial`, `animate` and `exit` states. You also get spring physics, hover/tap/focus gestures, staggered children, scroll-triggered (in-view) animation and exit animations. It's built on [Motion](https://motion.dev) (motion.dev), so animations run on the Web Animations API where possible.
 
-**[Live demo and examples →](https://rikisommers.github.io/angular-motion-poc/examples)** · **[Docs →](https://rikisommers.github.io/angular-motion-poc/docs)** · **[npm →](https://www.npmjs.com/package/@hilux/ngx-motion)**
+**[Live demo and examples →](https://rikisommers.github.io/angular-motion-poc/examples)** · **[Try it on StackBlitz →](https://stackblitz.com/github/rikisommers/angular-motion-poc/tree/main/starter?file=src%2Fapp%2Fapp.ts)** · **[Docs →](https://rikisommers.github.io/angular-motion-poc/docs)** · **[npm →](https://www.npmjs.com/package/@hilux/ngx-motion)**
 
 ## Quick start
+
+No install needed to try it: the [StackBlitz starter](https://stackblitz.com/github/rikisommers/angular-motion-poc/tree/main/starter?file=src%2Fapp%2Fapp.ts) is a small Angular app with hover, exit, drag and layout animations to edit in the browser.
 
 ```bash
 npm install @hilux/ngx-motion motion

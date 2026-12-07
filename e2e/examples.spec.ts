@@ -206,6 +206,29 @@ test('drag: the track snaps to a card; whileDrag shrinks the cards meanwhile', a
   await poll(() => cards.evaluateAll(els => els.every(e => new DOMMatrix(getComputedStyle(e).transform).a > 0.99))).toBe(true);
 });
 
+test('drag: the window moves only by its title bar', async ({ page }) => {
+  await open(page, 'drag');
+  const win = page.locator('.window');
+  const offset = async () => { const s = await state(page, '.window'); return [s.x, s.y]; };
+  const dragFrom = async (selector: string, dx: number, dy: number) => {
+    const b = (await page.locator(selector).boundingBox())!;
+    await page.mouse.move(b.x + 20, b.y + 15);
+    await page.mouse.down();
+    for (let i = 1; i <= 8; i++) {
+      await page.mouse.move(b.x + 20 + (dx * i) / 8, b.y + 15 + (dy * i) / 8);
+      await page.waitForTimeout(16);
+    }
+    await page.waitForTimeout(150);
+    await page.mouse.up();
+  };
+  await dragFrom('.window-body', 60, 30);
+  await page.waitForTimeout(300);
+  expect(await offset()).toEqual([0, 0]);
+  await dragFrom('.titlebar', 50, 40);
+  await poll(async () => (await offset()).join()).toBe('50,40');
+  await expect(win).toBeVisible();
+});
+
 test('reduced motion: movement is skipped, content still shows', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce', baseURL: 'http://localhost:4300/angular-motion-poc/' });
   const page = await context.newPage();
