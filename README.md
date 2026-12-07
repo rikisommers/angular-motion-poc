@@ -38,6 +38,25 @@ import { MotionOneDirective } from '@hilux/ngx-motion';
 export class CardComponent {}
 ```
 
+## Using with AI coding assistants
+
+AI assistants don't know ngx-motion yet, so they guess its API. The package ships a short guide for them at `node_modules/@hilux/ngx-motion/ai/SKILL.md`: what to import, the main patterns, the mistakes to avoid and the Framer Motion mapping. Every example in it compiles.
+
+- **Any agent that reads `AGENTS.md`** (Codex, Copilot, Cursor, Gemini CLI and others): add a line to it. Pointing at the package keeps the guide up to date as you upgrade.
+
+  ```markdown
+  For animations, use @hilux/ngx-motion and follow node_modules/@hilux/ngx-motion/ai/SKILL.md.
+  ```
+
+- **Claude Code:** install it as a skill, which loads when a task involves animation.
+
+  ```bash
+  mkdir -p .claude/skills/ngx-motion && cp node_modules/@hilux/ngx-motion/ai/SKILL.md .claude/skills/ngx-motion/
+  ```
+
+- **Cursor:** `cp node_modules/@hilux/ngx-motion/ai/SKILL.md .cursor/rules/ngx-motion.mdc`
+- **Chat assistants:** paste or link the [full reference as one markdown file](https://rikisommers.github.io/angular-motion-poc/llms-full.txt) or the [guide](https://rikisommers.github.io/angular-motion-poc/ai/SKILL.md). The site also has an [`llms.txt`](https://rikisommers.github.io/angular-motion-poc/llms.txt).
+
 ## Requirements
 
 | Package | Version |

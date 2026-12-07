@@ -38,6 +38,25 @@ import { MotionOneDirective } from '@hilux/ngx-motion';
 export class CardComponent {}
 ```
 
+## Using with AI coding assistants
+
+AI assistants don't know ngx-motion yet, so they guess its API. The package ships a short guide for them at `node_modules/@hilux/ngx-motion/ai/SKILL.md`: what to import, the main patterns, the mistakes to avoid and the Framer Motion mapping. Every example in it compiles.
+
+- **Any agent that reads `AGENTS.md`** (Codex, Copilot, Cursor, Gemini CLI and others): add a line to it. Pointing at the package keeps the guide up to date as you upgrade.
+
+  ```markdown
+  For animations, use @hilux/ngx-motion and follow node_modules/@hilux/ngx-motion/ai/SKILL.md.
+  ```
+
+- **Claude Code:** install it as a skill, which loads when a task involves animation.
+
+  ```bash
+  mkdir -p .claude/skills/ngx-motion && cp node_modules/@hilux/ngx-motion/ai/SKILL.md .claude/skills/ngx-motion/
+  ```
+
+- **Cursor:** `cp node_modules/@hilux/ngx-motion/ai/SKILL.md .cursor/rules/ngx-motion.mdc`
+- **Chat assistants:** paste or link the [full reference as one markdown file](https://rikisommers.github.io/angular-motion-poc/llms-full.txt) or the [guide](https://rikisommers.github.io/angular-motion-poc/ai/SKILL.md). The site also has an [`llms.txt`](https://rikisommers.github.io/angular-motion-poc/llms.txt).
+
 ## Requirements
 
 | Package | Version |
@@ -67,7 +86,7 @@ export class CardComponent {}
 - **Variants:** named, reusable animation states.
 - **Timelines:** sequence several steps on one element.
 - **Transform shortcuts:** `x`, `y`, `scale`, `rotate` and `skew`, instead of transform strings.
-- **Repeat:** `repeat: Infinity` with `loop`, `reverse` or `mirror`.
+- **Repeat:** `repeat: true` (forever) or a count, with `loop`, `reverse` or `mirror`.
 - **Per-property transitions:** different timing for each property.
 - **Reduced motion:** with `prefers-reduced-motion`, movement jumps to its end while fades still play. Change it with `provideMotionConfig`.
 - **Performance:** animations, timers and listeners run outside Angular's change detection, and gesture listeners are only attached when used.
@@ -439,12 +458,12 @@ A simple hover draw is fine in plain CSS: give the shape `pathLength="1"`, set `
 <!-- On hover: draws in and runs off the end, round and round; on leave it finishes forward -->
 <path d="…" motionone
   [initial]="{ pathLength: 0, pathOffset: 1 }"
-  [whileHover]="{ pathLength: [0, 1, 0], pathOffset: [0, 0, 1], transition: { duration: 1.6, repeat: Infinity } }" />
+  [whileHover]="{ pathLength: [0, 1, 0], pathOffset: [0, 0, 1], transition: { duration: 1.6, repeat: true } }" />
 
 <!-- A dash running round a circle: dash 0.25 + gap 0.75 = 1, so it loops seamlessly -->
 <circle cx="50" cy="50" r="40"
   motionone [initial]="{ pathLength: 0.25, pathSpacing: 0.75, pathOffset: 0 }" [animate]="{ pathOffset: 1 }"
-  [transition]="{ duration: 1.2, ease: 'linear', repeat: Infinity }" />
+  [transition]="{ duration: 1.2, ease: 'linear', repeat: true }" />
 
 <!-- Or follow a value on a spring (a gauge) -->
 <path d="…" [motionStyle]="{ pathLength: length }" />
@@ -713,6 +732,10 @@ A lot of animation is plain CSS now, and where CSS is enough it is the better ch
 **Use CSS for** hover and focus styling, simple enter animations, looping decorations and fixed-length transitions. **Use ngx-motion for** gestures and pointer effects, interruptible springs, exits from `@if` and `@for`, scroll triggers, and layout animations inside a page. For full-page route changes, View Transitions are often the better tool (the demo's Route Transitions examples use them).
 
 ## Changelog
+
+**2.9.1**
+- A guide for AI coding assistants ships in the package at `ai/SKILL.md`, and the docs site has the full reference as one markdown file (`llms-full.txt`). See [Using with AI coding assistants](#using-with-ai-coding-assistants).
+- Docs: infinite repeats in templates use `repeat: true`. Templates can't read the global `Infinity`, so the earlier `repeat: Infinity` examples didn't compile.
 
 **2.9.0**
 - Drag handles: `[motionDragHandle]="drag"` makes an element (a title bar, a grip) the only place a drag starts; `start(event)` starts one from any `pointerdown`, and `dragListener` turns the element's own listener off, like Framer Motion's `dragControls`. See [Drag](#drag).
