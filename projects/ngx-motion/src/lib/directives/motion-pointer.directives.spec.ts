@@ -68,11 +68,15 @@ describe('pointer directives', () => {
     expect(fixture.componentInstance.tilt.hovering()).toBeTrue();
     expect(card.style.getPropertyValue('--motion-pointer-x')).toBe('100.0%');
     expect(card.style.getPropertyValue('--motion-pointer-y')).toBe('0.0%');
-    expect(card.style.transform).toContain('rotateY(10deg)');
-    expect(card.style.transform).toContain('rotateX(10deg)');
+    // Read the rendered matrix, not style.transform: Motion 15 runs transforms as a
+    // Web Animation and leaves the inline style empty. m31 is sin(rotateY) and m23
+    // sin(rotateX), both times the hover scale: sin(10deg) is about 0.17.
+    expect(matrix(card).m31).toBeCloseTo(0.17, 1);
+    expect(matrix(card).m23).toBeCloseTo(0.17, 1);
     card.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' }));
     await wait(900);
-    expect(card.style.transform).not.toContain('rotateY(10deg)');
+    expect(Math.abs(matrix(card).m31)).toBeLessThan(0.01);
+    expect(Math.abs(matrix(card).m23)).toBeLessThan(0.01);
   });
 
   it('motionFollowPointer centres on the pointer inside its parent and hides when it leaves', async () => {

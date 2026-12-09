@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/@hilux/ngx-motion.svg)](https://www.npmjs.com/package/@hilux/ngx-motion)
 [![license](https://img.shields.io/npm/l/@hilux/ngx-motion.svg)](LICENSE)
-![Angular 22+](https://img.shields.io/badge/Angular-22%2B-dd0031)
+![Angular 21+](https://img.shields.io/badge/Angular-21%2B-dd0031)
 
 **@hilux/ngx-motion** is an Angular animation library that brings a Framer Motion-style declarative API to Angular templates. Add `motionone` to any element and describe its `initial`, `animate` and `exit` states. You also get spring physics, hover/tap/focus gestures, staggered children, scroll-triggered (in-view) animation and exit animations. It's built on [Motion](https://motion.dev) (motion.dev), so animations run on the Web Animations API where possible.
 
@@ -61,9 +61,9 @@ AI assistants don't know ngx-motion yet, so they guess its API. The package ship
 
 | Package | Version |
 |---------|---------|
-| Angular (`@angular/core`, `@angular/common`) | 22+ (for Angular 19, use `@hilux/ngx-motion@1`) |
-| `motion` | 12, 13 or 14 |
-| Node.js | 22.22+ or 24.15+ |
+| Angular (`@angular/core`, `@angular/common`) | 21 or 22 (for Angular 19, use `@hilux/ngx-motion@1`) |
+| `motion` | 12, 13, 14 or 15 |
+| Node.js | What your Angular version needs (Angular 22: 22.22+ or 24.15+) |
 
 ## Features
 
@@ -733,6 +733,12 @@ A lot of animation is plain CSS now, and where CSS is enough it is the better ch
 
 ## Changelog
 
+**2.10.0**
+- Angular 21 support: the peer range is now `^21.0.0 || ^22.0.0`. Nothing in 2.x needed Angular 22; the library tests pass on both.
+- `motion` 15 support.
+- Fix: `injectAnimate()` selectors stayed inside their component only with `motion` up to 12.29. From 12.30 (and in 13 and 14), Motion changed `createScopedAnimate`, so `animate('.card', …)` matched `.card` anywhere on the page. Selectors are scoped again with every supported `motion` version.
+- CI runs the library tests against Angular 21 and the latest `motion` too, not just the versions in the lockfile.
+
 **2.9.1**
 - A guide for AI coding assistants ships in the package at `ai/SKILL.md`, and the docs site has the full reference as one markdown file (`llms-full.txt`). See [Using with AI coding assistants](#using-with-ai-coding-assistants).
 - Docs: infinite repeats in templates use `repeat: true`. Templates can't read the global `Infinity`, so the earlier `repeat: Infinity` examples didn't compile.
@@ -794,14 +800,14 @@ A lot of animation is plain CSS now, and where CSS is enough it is the better ch
 - **Stagger delays are applied once.** 1.x applied each child's stagger delay twice, so staggered sequences now run twice as fast; double your `staggerChildren` value to keep the old timing.
 - **Plain child elements are no longer animated with their parent.** 1.x animated every non-`motionone` child to the parent's target too, compounding transforms.
 - **Parents only orchestrate their direct `motionone` children**; nested parents pass the animation down. `childMotionDirectives` is now an array of direct children.
-- **Requires Angular 22+.** `@angular/router` is no longer a peer dependency.
+- **Requires Angular 22+** (2.10.0 adds Angular 21). `@angular/router` is no longer a peer dependency.
 
 ## Development Setup
 
 ### Prerequisites
 - Node.js 22.22+ or 24.15+ (required by Angular 22)
-- Angular 22+ (for Angular 19, use `@hilux/ngx-motion@1`)
-- `motion` 12, 13 or 14
+- Angular 21 or 22 (for Angular 19, use `@hilux/ngx-motion@1`)
+- `motion` 12, 13, 14 or 15
 
 ### Running the Demo
 ```bash
@@ -891,7 +897,7 @@ interface TransitionOptions {
 It's the closest equivalent. Framer Motion (now Motion for React) is React-only. ngx-motion offers the same model in Angular templates: `initial`/`animate`/`exit` states, gesture states, variants, stagger, springs and presence. It uses the same Motion engine underneath.
 
 ### Which Angular versions are supported?
-2.x supports Angular 22 and later. 1.x supports Angular 19.
+2.x supports Angular 21 and 22 (Angular 21 from 2.10.0). 1.x supports Angular 19.
 
 ### Do I need it, or is CSS enough?
 Often CSS is enough. See [CSS or ngx-motion?](#css-or-ngx-motion) for a feature-by-feature table.
