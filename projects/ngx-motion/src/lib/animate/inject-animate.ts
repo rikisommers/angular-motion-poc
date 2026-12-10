@@ -88,6 +88,9 @@ export function injectAnimate(options: InjectAnimateOptions = {}): ScopedAnimate
   const scope = {
     get current() { return resolve(options.scope) ?? (host?.nativeElement as Element | undefined); },
     animations: [] as { stop(): void }[],
+    // Motion 12.30+ takes createScopedAnimate({ scope }), earlier versions createScopedAnimate(scope).
+    // Pointing scope at itself makes one object work as both, so selectors stay inside the host either way.
+    get scope() { return scope; },
   };
   const scoped = createScopedAnimate(scope as never) as unknown as (...args: unknown[]) => AnimationControls;
   const running = new Set<AnimationControls>();

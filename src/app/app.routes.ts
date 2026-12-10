@@ -6,7 +6,7 @@ export const routes: Routes = [
     path: '',
     pathMatch: 'full',
     title: 'Framer Motion-style animations for Angular',
-    data: { description: 'ngx-motion brings Framer Motion-style animation to Angular: springs, gestures, stagger, scroll and exit animations, declared in your templates. Angular 22+.' },
+    data: { description: 'ngx-motion brings Framer Motion-style animation to Angular: springs, gestures, stagger, scroll and exit animations, declared in your templates. Angular 21+.' },
     loadComponent: () => import('./pages/landing/landing.component').then(m => m.LandingComponent)
   },
   {
@@ -17,7 +17,7 @@ export const routes: Routes = [
   {
     path: 'docs',
     title: 'Documentation',
-    data: { description: 'How to install and use ngx-motion: declarative initial/animate/exit states, springs, gestures, stagger, scroll-triggered and exit animations for Angular 22+.' },
+    data: { description: 'How to install and use ngx-motion: declarative initial/animate/exit states, springs, gestures, stagger, scroll-triggered and exit animations for Angular 21+.' },
     loadComponent: () => import('./pages/docs/docs.component').then(m => m.DocsComponent)
   },
   {

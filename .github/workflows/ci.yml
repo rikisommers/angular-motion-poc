@@ -57,6 +57,41 @@ jobs:
           path: playwright-report/
           retention-days: 7
 
+  # The test job uses the lockfile's versions. Users get whatever the peer ranges
+  # allow, so run the library tests on the edges too: the oldest supported Angular,
+  # and the newest motion (motion 12.30+ changed createScopedAnimate, which the
+  # lockfile's 12.23 never showed).
+  compat:
+    name: compat (Angular ${{ matrix.angular }}, motion ${{ matrix.motion }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { angular: '21', motion: '12' }
+          - { angular: '21', motion: '15' }
+          - { angular: '22', motion: '15' }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Switch versions
+        run: node scripts/test-versions.mjs --angular ${{ matrix.angular }} --motion ${{ matrix.motion }}
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund --legacy-peer-deps
+
+      - name: Show versions
+        run: npm ls @angular/core motion framer-motion typescript || true
+
+      - name: Library tests
+        run: npx ng test ngx-motion --watch=false --browsers=ChromeHeadlessCI
+
   # The StackBlitz starter (starter/) builds against the published package
   starter:
     runs-on: ubuntu-24.04
