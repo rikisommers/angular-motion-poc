@@ -3,7 +3,7 @@ import { MotionDragDirective, MotionIfDirective, MotionLayoutDirective, MotionOn
 
 /**
  * Four things ngx-motion does, one per card. Change the numbers and see what
- * happens. Docs: https://rikisommers.github.io/angular-motion-poc/docs
+ * happens. Docs: https://angularmotion.dev/docs
  */
 @Component({
   selector: 'app-root',

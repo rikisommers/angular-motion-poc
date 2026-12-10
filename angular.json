@@ -43,7 +43,7 @@
           },
           "configurations": {
             "production": {
-              "baseHref": "/angular-motion-poc/",
+              "baseHref": "/",
               "budgets": [
                 {
                   "type": "initial",
@@ -106,7 +106,7 @@
         "deploy": {
           "builder": "angular-cli-ghpages:deploy",
           "options": {
-            "baseHref": "/angular-motion-poc/",
+            "baseHref": "/",
             "outputPath": "dist/angular-motion-poc/browser"
           }
         }

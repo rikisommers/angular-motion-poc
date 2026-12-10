@@ -15,4 +15,4 @@ const body = match[1].trim().replace(/\]\(#([a-z0-9-]+)\)/g, `](${base}#$1)`);
 console.log(`${body}
 
 ---
-\`npm install @hilux/ngx-motion@${version}\` · [Docs and examples](https://rikisommers.github.io/angular-motion-poc/) · [npm](https://www.npmjs.com/package/@hilux/ngx-motion/v/${version})`);
+\`npm install @hilux/ngx-motion@${version}\` · [Docs and examples](https://angularmotion.dev/) · [npm](https://www.npmjs.com/package/@hilux/ngx-motion/v/${version})`);

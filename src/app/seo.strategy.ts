@@ -3,12 +3,12 @@ import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
 /**
- * Public URL of the deployed demo (GitHub Pages) and of the source. The only
+ * Public URL of the deployed demo (Vercel) and of the source. The only
  * place they are written: page tags, structured data, sitemap.xml, robots.txt
  * and llms.txt (scripts/seo-files.mjs) all read them from here. The base href
- * in angular.json must match SITE_URL's path.
+ * in angular.json must match SITE_URL's path (none: the site is at the domain root).
  */
-export const SITE_URL = 'https://rikisommers.github.io/angular-motion-poc';
+export const SITE_URL = 'https://angularmotion.dev';
 export const REPO_URL = 'https://github.com/rikisommers/angular-motion-poc';
 const SITE_NAME = 'ngx-motion';
 const DEFAULT_TITLE = 'ngx-motion: Framer Motion-style animations for Angular';

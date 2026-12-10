@@ -11,7 +11,7 @@ export class AudioService {
   playClick(): void {
     // Audio only exists in the browser (pages are pre-rendered on the server)
     if (!this.isBrowser) return;
-    // Relative path so it resolves against the base href (/angular-motion-poc/ on GitHub Pages)
+    // Relative path so it resolves against the base href (/ in production)
     this.clickSound ??= new Audio('assets/sounds/click.wav');
     this.clickSound.currentTime = 0;
     this.clickSound.play().catch(error => {

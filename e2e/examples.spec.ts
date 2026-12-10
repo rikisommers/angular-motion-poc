@@ -230,7 +230,7 @@ test('drag: the window moves only by its title bar', async ({ page }) => {
 });
 
 test('reduced motion: movement is skipped, content still shows', async ({ browser }) => {
-  const context = await browser.newContext({ reducedMotion: 'reduce', baseURL: 'http://localhost:4300/angular-motion-poc/' });
+  const context = await browser.newContext({ reducedMotion: 'reduce', baseURL: 'http://localhost:4300/' });
   const page = await context.newPage();
   await page.goto('examples/basic');
   await page.waitForLoadState('networkidle');

@@ -1,4 +1,7 @@
-name: Deploy demo to GitHub Pages
+# The site is served by Vercel at angularmotion.dev (see vercel.json). GitHub
+# Pages now only redirects the old address, rikisommers.github.io/angular-motion-poc,
+# page by page, so old links and search results land on the same page there.
+name: Deploy redirects to GitHub Pages
 
 on:
   push:
@@ -27,22 +30,17 @@ jobs:
       - name: Build ngx-motion library
         run: npm run build:lib
 
-      # Pre-renders every route to static HTML (base href from angular.json's
-      # production config), then writes sitemap.xml, robots.txt and llms.txt
+      # The redirects are generated from the site's own sitemap, so every page
+      # the build pre-renders gets one
       - name: Build Angular app
         run: npm run build
 
-      - name: Prepare GitHub Pages output
-        run: |
-          # Unknown URLs fall back to the client-side app
-          cp dist/angular-motion-poc/browser/index.csr.html dist/angular-motion-poc/browser/404.html
-          # Serve files as-is (no Jekyll processing)
-          touch dist/angular-motion-poc/browser/.nojekyll
+      - name: Write redirect pages
+        run: node scripts/redirect-pages.mjs
 
       - name: Deploy to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          # The application builder writes the site to browser/
-          folder: dist/angular-motion-poc/browser
+          folder: dist/redirects
           branch: main
           target-folder: docs
