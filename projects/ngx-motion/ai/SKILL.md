@@ -1,6 +1,6 @@
 ---
 name: ngx-motion
-description: Write Angular animations with @hilux/ngx-motion, a Framer Motion-style directive library (motionone, *motionIf, *motionKey, motionLayout, motionDrag, motionScroll, injectAnimate). Use when adding or changing enter/exit animations, springs, gestures, drag, layout animations or scroll effects in an Angular 22+ app that depends on @hilux/ngx-motion.
+description: Write Angular animations with @hilux/ngx-motion, a Framer Motion-style directive library (motionone, *motionIf, *motionKey, motionLayout, motionDrag, motionScroll, injectAnimate). Use when adding or changing enter/exit animations, springs, gestures, drag, layout animations or scroll effects in an Angular 21+ app that depends on @hilux/ngx-motion.
 ---
 
 # ngx-motion
@@ -16,7 +16,7 @@ Examples: https://rikisommers.github.io/angular-motion-poc/examples
 npm install @hilux/ngx-motion motion
 ```
 
-Angular 22+ and `motion` 12–14. Every feature is a standalone directive or function: import exactly what the template uses.
+Angular 21 or 22 and `motion` 12–15. Every feature is a standalone directive or function: import exactly what the template uses.
 
 | In the template or code | Import |
 |---|---|
