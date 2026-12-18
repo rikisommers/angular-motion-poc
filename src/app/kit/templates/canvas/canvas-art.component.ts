@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { Work, rng } from './canvas-data';
 
-interface Shape { tag: 'rect' | 'circle' | 'path'; attrs: Record<string, string | number> }
+/** Shapes set only the attributes they use; the template falls back for the rest. */
+interface Shape { tag: 'rect' | 'circle' | 'path'; attrs: Partial<Record<string, string | number>> }
 
 /**
  * A generated artwork: a few shapes from the work's palette, laid out by its
@@ -22,8 +23,8 @@ export class CanvasArtComponent {
     const r = rng(seed);
     const rect = (x: number, y: number, w: number, h: number, fill: string, o = 1, rx = 0): Shape => ({ tag: 'rect', attrs: { x, y, w, h, fill, o, rx } });
     const circle = (cx: number, cy: number, rad: number, a: Partial<Record<string, string | number>>): Shape =>
-      ({ tag: 'circle', attrs: { cx, cy, r: rad, ...a } as Record<string, string | number> });
-    const path = (d: string, a: Partial<Record<string, string | number>>): Shape => ({ tag: 'path', attrs: { d, ...a } as Record<string, string | number> });
+      ({ tag: 'circle', attrs: { cx, cy, r: rad, ...a } });
+    const path = (d: string, a: Partial<Record<string, string | number>>): Shape => ({ tag: 'path', attrs: { d, ...a } });
     const out: Shape[] = [];
 
     switch (kind) {
