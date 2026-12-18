@@ -92,6 +92,55 @@ jobs:
       - name: Library tests
         run: npx ng test ngx-motion --watch=false --browsers=ChromeHeadlessCI
 
+  # The templates' downloadable code builds in a fresh app on every supported
+  # Angular major: the packed library, the files from the code bundles, and the
+  # routes each SETUP.md says to add (see scripts/template-app.mjs)
+  templates:
+    name: templates (Angular ${{ matrix.angular }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        angular: ['21', '22']
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and pack the library
+        run: |
+          npm run build:lib
+          cd dist/ngx-motion && npm pack --pack-destination "$RUNNER_TEMP"
+
+      - name: Create the template app
+        run: |
+          node scripts/template-code.mjs
+          node scripts/template-app.mjs --angular ${{ matrix.angular }} \
+            --lib "$(ls "$RUNNER_TEMP"/hilux-ngx-motion-*.tgz)" --out "$RUNNER_TEMP/template-app"
+
+      - name: Install the app's dependencies
+        working-directory: ${{ runner.temp }}/template-app
+        run: npm install --no-audit --no-fund
+
+      - name: Show versions
+        working-directory: ${{ runner.temp }}/template-app
+        run: npm ls @angular/core @hilux/ngx-motion motion typescript || true
+
+      # Warnings fail the build too: they are what someone copying the code would see
+      - name: Build the templates
+        working-directory: ${{ runner.temp }}/template-app
+        run: |
+          npx ng build 2>&1 | tee build.log
+          if grep -q 'WARNING' build.log; then echo "::error::The templates build with warnings"; exit 1; fi
+
   # The StackBlitz starter (starter/) builds against the published package
   starter:
     runs-on: ubuntu-24.04
