@@ -55,7 +55,7 @@ Install: `npm install @hilux/ngx-motion motion`, then add `MotionOneDirective` t
 
 ## Templates
 
-- [Templates](https://rikisommers.github.io/angular-motion-poc/templates): ngx-motion Pro preview: animated Angular page templates, drop-in sections (heroes, pricing, FAQ, testimonials) and text-effect components.
+- [Templates](https://rikisommers.github.io/angular-motion-poc/templates): Free animated Angular page templates with full source, drop-in sections (heroes, pricing, FAQ, testimonials) and text-effect components.
 - [Launch: SaaS landing template](https://rikisommers.github.io/angular-motion-poc/templates/launch): Launch, an animated SaaS landing page template for Angular built with ngx-motion: masked hero reveal, bento features, pricing switch, testimonial marquee and FAQ.
 - [Agent: AI product landing template](https://rikisommers.github.io/angular-motion-poc/templates/agent): Agent, an AI product landing page template for Angular built with ngx-motion: a live chat demo, cursor-following light, magnetic buttons, 3D tilt cards, swipe-to-approve cards and a draggable carousel.
 - [App: mobile app launch template](https://rikisommers.github.io/angular-motion-poc/templates/app): App, a mobile app launch page template for Angular built with ngx-motion: a phone with swipeable flashcards, a pinned scroll story whose phone turns as you scroll, a velocity marquee and a draggable screen tour.

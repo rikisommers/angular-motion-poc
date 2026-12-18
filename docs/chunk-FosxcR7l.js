@@ -1,0 +1,7 @@
+import{t as K}from"./chunk-BVGBHS7B.js";import"./chunk-Kqo-1UR1.js";import"./chunk-CvDETDjT.js";import{Bt as ap,It as Zo,Lt as aE,X as Hy,bt as SI,hn as sp,pn as sc,t as xt}from"./main-ZONMGFEY.js";var y=()=>({opacity:0,scale:.5});var x=()=>({opacity:1,scale:1});var f=()=>({duration:.5,ease:`easeOut`});var r=class t{codeExample=`<div
+  motionone
+  [initial]="{ opacity: 0, scale: 0.5 }"
+  [animate]="{ opacity: 1, scale: 1 }"
+  [transition]="{ duration: 0.5, ease: 'easeOut' }"
+  class="w-[64px] h-[64px] bg-blue-500 rounded-lg"
+></div>`;static ɵfac=function(e){return new(e||t)};static ɵcmp=aE({type:t,selectors:[[`app-basic-animation-example`]],decls:4,vars:9,consts:[[1,`p-8`,`h-screen`],[`title`,`Basic Animation`,`description`,`Simple fade and scale animations.`,`language`,`html`,3,`showBreadcrumbs`,`exampleTitle`,`codeString`],[`content`,``,1,`flex`,`justify-center`,`items-center`],[`motionone`,``,1,`w-[64px]`,`h-[64px]`,`bg-blue-500`,`rounded-lg`,3,`initial`,`animate`,`transition`]],template:function(e,u){e&1&&(Zo(0,`div`,0)(1,`block-example`,1)(2,`div`,2),ap(3,`div`,3),sc()()()),e&2&&(Hy(),sp(`showBreadcrumbs`,!0)(`exampleTitle`,`Basic Animation`)(`codeString`,u.codeExample),Hy(2),sp(`initial`,SI(6,y))(`animate`,SI(7,x))(`transition`,SI(8,f)))},dependencies:[K,xt],encapsulation:2,changeDetection:1})};export{r as BasicAnimationExampleComponent};
