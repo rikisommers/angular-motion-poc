@@ -1,0 +1,47 @@
+<section kitSection width="wide" space="lg">
+  <h1><kit-split-text text="We design calm software for noisy markets." [stagger]="0.06" [delay]="0.35" /></h1>
+  <div class="lede" kitReveal [transition]="{ duration: 0.8, ease: ease, delay: 0.9 }">
+    <kit-eyebrow>Fieldwork, independent studio</kit-eyebrow>
+    <span>Currently doing <b><kit-rotating-words [words]="disciplines" /></b></span>
+  </div>
+</section>
+
+<section kitSection width="wide" space="sm" aria-labelledby="studio-work">
+  <div class="index">
+    <div class="list">
+      <span class="view" motionFollowPointer aria-hidden="true">View</span>
+      <kit-eyebrow><h2 id="studio-work" style="font: inherit">Selected work, {{ projects.length }}</h2></kit-eyebrow>
+      <ol [class.dim]="hovered() !== null" kitRevealGroup>
+        @for (p of projects; track p.slug; let i = $index) {
+          <li kitReveal [initial]="{ opacity: 0, y: 24 }">
+            <a [routerLink]="['work', p.slug]" [class.hot]="hovered() === i"
+              (mouseenter)="hover(i)" (mouseleave)="unhover()" (focus)="hover(i)" (blur)="unhover()">
+              <span class="title">{{ p.title }}</span>
+              <span class="meta">{{ p.discipline }} · {{ p.year }}</span>
+              <span class="summary">{{ p.summary }}</span>
+              <studio-art class="inline-art" [project]="p" />
+            </a>
+          </li>
+        }
+      </ol>
+    </div>
+    <div class="preview" aria-hidden="true">
+      @for (p of projects; track p.slug; let i = $index) {
+        <studio-art [project]="p" motionone [initial]="i === 0 ? shown : hidden" [animate]="i === (hovered() ?? last()) ? shown : hidden"
+          [transition]="{ duration: 0.6, ease: ease }" />
+      }
+    </div>
+  </div>
+</section>
+
+<section kitSection width="wide" space="lg">
+  <div class="services" kitRevealGroup>
+    <kit-eyebrow kitReveal style="padding-top: 48px">What we do</kit-eyebrow>
+    <h2 kitReveal>Small team, senior hands, one project at a time.</h2>
+    <div class="grid" kitRevealGroup>
+      @for (s of services; track s.n) {
+        <div kitReveal><kit-eyebrow>{{ s.n }}</kit-eyebrow><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div>
+      }
+    </div>
+  </div>
+</section>

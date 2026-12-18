@@ -24,9 +24,6 @@
               "base": "dist/angular-motion-poc"
             },
             "index": "src/index.html",
-            "polyfills": [
-              "zone.js"
-            ],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
@@ -37,7 +34,7 @@
             ],
             "styles": [
               "src/styles.scss",
-              "src/app/pro/shared/pro-theme.scss"
+              "src/app/kit/shared/kit-theme.scss"
             ],
             "scripts": [],
             "browser": "src/main.ts",
@@ -101,7 +98,7 @@
             ],
             "styles": [
               "src/styles.scss",
-              "src/app/pro/shared/pro-theme.scss"
+              "src/app/kit/shared/kit-theme.scss"
             ],
             "scripts": []
           }

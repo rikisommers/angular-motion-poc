@@ -1,0 +1,15 @@
+<section kitSection [id]="anchor()">
+  <kit-section-header [eyebrow]="eyebrow()" [title]="title()" [subtitle]="subtitle()" />
+  <div class="grid" kitRevealGroup>
+    @for (f of items(); track f.title) {
+      <div kitReveal>
+        <article class="cell kit-glare" kitCard [motionTilt]="8">
+          <span class="glyph" aria-hidden="true">{{ f.glyph }}</span>
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.body }}</p>
+          @if (f.tag) { <span class="tag">{{ f.tag }}</span> }
+        </article>
+      </div>
+    }
+  </div>
+</section>

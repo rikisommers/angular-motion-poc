@@ -1,0 +1,3 @@
+:host { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
+.mark { width: 22px; height: 22px; border-radius: 7px; background: var(--kit-accent); display: grid; place-items: center; flex-shrink: 0; }
+.mark i { width: 8px; height: 8px; border-radius: 50%; background: var(--kit-accent-fg); }

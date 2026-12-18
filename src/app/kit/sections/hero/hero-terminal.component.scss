@@ -1,0 +1,17 @@
+:host { display: block; }
+.inner { max-width: 880px; margin: 0 auto; padding: 112px 24px 96px; text-align: center; }
+h1 { font-size: clamp(40px, 6.4vw, 76px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 600; }
+.sub { margin: 22px auto 0; max-width: 520px; font-size: 18px; line-height: 1.55; color: var(--kit-muted); }
+.term { margin: 48px auto 0; max-width: 640px; text-align: left; border-radius: 14px; border: 1px solid var(--kit-border); background: var(--kit-bg);
+  box-shadow: var(--kit-shadow); overflow: hidden; }
+.chrome { display: flex; gap: 6px; padding: 12px 14px; border-bottom: 1px solid var(--kit-border); }
+.chrome i { width: 10px; height: 10px; border-radius: 50%; background: var(--kit-border-strong); }
+.chrome span { margin: 0 auto; font-size: 12px; color: var(--kit-subtle); font-family: var(--kit-font-mono); transform: translateX(-24px); }
+pre { margin: 0; padding: 20px 20px 24px; font-family: var(--kit-font-mono); font-size: 14px; line-height: 1.8; color: var(--kit-muted); white-space: pre-wrap; min-height: 220px; }
+.p { color: var(--kit-subtle); }
+.cmd { color: var(--kit-fg); }
+.ok { color: var(--kit-success); }
+.hl { color: var(--kit-accent-ink); }
+.line { display: block; }
+.ctas { margin-top: 36px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.mono { font-family: var(--kit-font-mono); font-size: 14px; }

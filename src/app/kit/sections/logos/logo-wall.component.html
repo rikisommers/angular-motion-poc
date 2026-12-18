@@ -1,0 +1,20 @@
+<section kitSection space="sm">
+  <p class="label">{{ label() }}</p>
+  <div class="grid" kitRevealGroup [transition]="{ staggerChildren: 0.06 }">
+    @for (l of logos(); track l.name) {
+      <div class="tile" [class]="l.style" kitReveal [initial]="{ opacity: 0, y: 10 }">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          @switch (l.shape) {
+            @case ('circle') { <circle cx="12" cy="12" r="9" /> }
+            @case ('square') { <rect x="4" y="4" width="16" height="16" rx="4" /> }
+            @case ('tri') { <path d="M12 3l9 17H3z" /> }
+            @case ('ring') { <path fill-rule="evenodd" d="M12 3a9 9 0 110 18 9 9 0 010-18zm0 5a4 4 0 100 8 4 4 0 000-8z" /> }
+            @case ('bars') { <path d="M4 5h4v14H4zM10 9h4v10h-4zM16 3h4v16h-4z" /> }
+            @case ('diamond') { <path d="M12 2l10 10-10 10L2 12z" /> }
+          }
+        </svg>
+        <span>{{ l.name }}</span>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,50 @@
+@for (p of current(); track p.slug) {
+  <div class="wrap">
+    <div class="media">
+      <!-- Tilt on a wrapper: the image itself carries the page-to-page flight -->
+      <div class="tilt kit-glare" [motionTilt]="5" [tiltScale]="1">
+        <div class="hero" #hero><shop-art [shape]="p.shape" [color]="color()" [label]="p.name + ' in ' + glaze()" /></div>
+      </div>
+    </div>
+    <div class="info" #info>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a routerLink="/templates/shop" (click)="store.filter.set('All')">Shop</a><span aria-hidden="true">/</span>
+        <a routerLink="/templates/shop" (click)="store.filter.set(p.category)">{{ p.category }}</a>
+      </nav>
+      <h1>{{ p.name }}</h1>
+      <p class="price">${{ p.price }}</p>
+      <p class="blurb">{{ p.blurb }}</p>
+      <div class="opt">
+        <span>Glaze: <b>{{ glaze() }}</b></span>
+        <kit-swatches label="Glaze" [options]="p.glazes" [(value)]="glaze" />
+      </div>
+      <div class="buy">
+        <kit-quantity-stepper label="Quantity" [(value)]="qty" />
+        <button kitButton="primary" size="lg" type="button" (click)="add()" [motionMagnetic]="0.15">
+          <span class="label" aria-live="polite">
+            @for (s of [added()]; track s) {
+              <span motionone [initial]="{ y: 18, opacity: 0 }" [animate]="{ y: 0, opacity: 1 }" [transition]="{ duration: 0.35, ease: ease }">
+                {{ s ? 'Added to cart' : 'Add to cart · $' + p.price * qty() }}
+              </span>
+            }
+          </span>
+        </button>
+      </div>
+      <kit-check-list [items]="['Ships in 3–5 working days', 'Dishwasher and oven safe', 'Free returns for 30 days']" />
+      <kit-accordion [initiallyOpen]="null">
+        <kit-accordion-item title="Size and weight">{{ p.size }} · stoneware, fired to 1280 °C. Every piece varies a little in size and glaze.</kit-accordion-item>
+        <kit-accordion-item title="Care">Dishwasher safe. Avoid sudden temperature changes: no freezer to oven.</kit-accordion-item>
+        <kit-accordion-item title="Shipping and returns">Packed in recycled paper pulp. Free shipping over $150; free returns within 30 days.</kit-accordion-item>
+      </kit-accordion>
+    </div>
+  </div>
+
+  <section class="related" aria-labelledby="shop-related">
+    <h2 id="shop-related">Pairs well with</h2>
+    <kit-drag-carousel [items]="related()" label="Pairs well with" [itemWidth]="280" [gap]="24">
+      <ng-template let-r>
+        <shop-card [product]="r" (open)="openRelated($event)" (quickAdd)="store.addWithFlight($event.art, $event.product.slug, $event.glaze)" />
+      </ng-template>
+    </kit-drag-carousel>
+  </section>
+}

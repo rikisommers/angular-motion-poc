@@ -1,0 +1,37 @@
+<div class="bar"><i aria-hidden="true"></i>{{ title() }}<span>{{ status() }}</span></div>
+<div class="log" #log role="log" aria-live="off" [attr.aria-label]="title() + ' conversation (example)'">
+  @for (e of entries(); track e.id) {
+    @if (e.role === 'user') {
+      <div class="msg user" motionone [initial]="{ opacity: 0, y: 12, scale: 0.96 }" [animate]="{ opacity: 1, y: 0, scale: 1 }"
+        [transition]="{ type: 'spring', stiffness: 400, damping: 30 }">{{ e.text }}</div>
+    } @else {
+      <div class="msg agent" motionone [initial]="{ opacity: 0, y: 8 }" [animate]="{ opacity: 1, y: 0 }" [transition]="{ duration: 0.4, ease: ease }">
+        <span class="who"><span class="avatar" aria-hidden="true">{{ title()[0] }}</span>{{ title() }}</span>
+        @if (e.thinking) { <span class="dots" aria-label="Thinking"><b></b><b></b><b></b></span> }
+        @for (t of e.tools; track t.name) {
+          <div class="tool" [class.open]="t.open" motionone [initial]="{ opacity: 0, y: 6 }" [animate]="{ opacity: 1, y: 0 }" [transition]="{ duration: 0.35, ease: ease }">
+            <button type="button" [attr.aria-expanded]="t.open" (click)="toggle(e, t)" [disabled]="!t.done">
+              @if (t.done) { <span class="ok" aria-hidden="true">✓</span> } @else { <span class="spin" aria-hidden="true"></span> }
+              <code>{{ t.name }}</code><span class="d">{{ t.detail }}</span><span class="chev" aria-hidden="true">›</span>
+            </button>
+            <div class="res"><div><p>{{ t.result }}</p></div></div>
+          </div>
+        }
+        @if (e.text || (!e.thinking && !e.tools.length)) {
+          <div class="text">{{ e.text }}@if (streaming() === e.id) {<span class="caret" aria-hidden="true"></span>}</div>
+        }
+        @if (e.card && e.showCard) {
+          <div class="card" motionone [initial]="{ opacity: 0, y: 10, scale: 0.97 }" [animate]="{ opacity: 1, y: 0, scale: 1 }"
+            [transition]="{ type: 'spring', stiffness: 320, damping: 26 }">
+            <b>{{ e.card.title }}</b><small>{{ e.card.meta }}</small>
+            <div class="acts">@for (a of e.card.actions; track a) { <span>{{ a }}</span> }</div>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>
+<div class="composer" aria-hidden="true">
+  <span class="t" [class.ph]="!draft()">{{ draft() || 'Ask ' + title() + ' anything…' }}</span>
+  <span class="send" [class.ready]="!!draft()">↑</span>
+</div>

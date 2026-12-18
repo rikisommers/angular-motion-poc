@@ -1,0 +1,8 @@
+<button type="button" [attr.aria-label]="'Decrease ' + label()" [disabled]="value() <= min()" (click)="step(-1)">−</button>
+<span class="val" aria-live="polite">
+  @for (v of [value()]; track v) {
+    <span motionone [initial]="{ y: dir() * 12, opacity: 0 }" [animate]="{ y: 0, opacity: 1 }"
+      [transition]="{ type: 'spring', stiffness: 500, damping: 32 }">{{ v }}</span>
+  }
+</span>
+<button type="button" [attr.aria-label]="'Increase ' + label()" [disabled]="value() >= max()" (click)="step(1)">+</button>

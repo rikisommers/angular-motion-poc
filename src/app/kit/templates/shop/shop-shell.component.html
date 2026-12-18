@@ -1,0 +1,66 @@
+<div class="shop" kitPage="light" #scroller>
+  <p class="note">Free shipping on orders over ${{ freeShipping }}</p>
+  <header>
+    <a routerLink="/templates/shop" aria-label="Kiln home"><kit-brand [name]="name" /></a>
+    <nav aria-label="Shop">
+      <a routerLink="/templates/shop">Shop</a>
+      <a href="#">Journal</a>
+      <a href="#">Studio</a>
+    </nav>
+    <div class="end">
+      <kit-theme-toggle />
+      <button class="cart" #cartBtn type="button" (click)="store.drawer.set(true)" aria-haspopup="dialog"
+        [attr.aria-label]="'Cart, ' + store.count() + (store.count() === 1 ? ' item' : ' items')">
+        Cart <span class="cart-count" #count>{{ store.count() }}</span>
+      </button>
+    </div>
+  </header>
+
+  <router-outlet />
+
+  <kit-footer-minimal [brand]="name" [links]="['Shipping', 'Returns', 'Care guide', 'Contact']" note="Fired in small batches" />
+
+  <kit-drawer [(open)]="store.drawer" label="Cart">
+    <div class="d-head">
+      <h2>Your cart</h2>
+      <button class="x" type="button" aria-label="Close cart" (click)="store.drawer.set(false)">×</button>
+    </div>
+    @if (store.rows().length) {
+      <div class="ship" aria-live="polite">
+        {{ store.toFreeShipping() ? 'Spend $' + store.toFreeShipping() + ' more for free shipping' : 'Your order ships free' }}
+        <div class="track"><span class="fill" motionone [initial]="{ scaleX: shipped() }" [animate]="{ scaleX: shipped() }"
+          [transition]="{ type: 'spring', stiffness: 200, damping: 30 }"></span></div>
+      </div>
+      <ul class="lines">
+        @for (r of store.rows(); track r.key) {
+          <li class="line" #line motionone [initial]="{ opacity: 0, y: 12 }" [animate]="{ opacity: 1, y: 0 }" [transition]="{ duration: 0.4 }">
+            <span class="thumb"><shop-art [shape]="r.product.shape" [color]="r.color" /></span>
+            <span class="meta">
+              <b>{{ r.product.name }}</b><span>{{ r.glaze }} · ${{ r.product.price }}</span>
+              <kit-quantity-stepper size="sm" [label]="r.product.name + ' quantity'" [value]="r.qty" (valueChange)="store.setQty(r.key, $event)" />
+            </span>
+            <span class="side">
+              ${{ r.total }}
+              <button class="rm" type="button" (click)="remove(r, line)">Remove</button>
+            </span>
+          </li>
+        }
+      </ul>
+      <div class="d-foot">
+        <div class="sum"><span>Subtotal</span><kit-number-ticker [value]="store.subtotal()" [from]="store.subtotal()" prefix="$" [duration]="0.6" /></div>
+        <small>Taxes and shipping are worked out at checkout.</small>
+        <button kitButton="primary" size="lg" type="button" (click)="demo.set(true)">Checkout</button>
+        <div *motionIf="demo()">
+          <p class="demo" motionone [initial]="{ opacity: 0, y: -6 }" [animate]="{ opacity: 1, y: 0 }" [exit]="{ opacity: 0 }">
+            This is a template: checkout isn't connected.
+          </p>
+        </div>
+      </div>
+    } @else {
+      <div class="empty">
+        <p>Your cart is empty.</p>
+        <a kitButton="secondary" routerLink="/templates/shop" (click)="store.drawer.set(false)">Browse the shop</a>
+      </div>
+    }
+  </kit-drawer>
+</div>

@@ -1,0 +1,21 @@
+/* Brand yellow, so the template nav stands out over any template */
+$accent: #fff312;
+
+:host { position: fixed; right: 16px; bottom: 16px; z-index: 1000; }
+nav { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px;
+  background: rgba(20, 20, 20, 0.86); border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.5); }
+.hint { margin: 0 8px; font-size: 12px; color: $accent; white-space: nowrap; text-decoration: none; transition: color .2s; }
+.hint:hover { color: #fff; }
+kbd { padding: 0 4px; border: 1px solid rgba(255, 243, 18, 0.4); border-radius: 4px; font: inherit; }
+@media (max-width: 767px) {
+  :host { right: 12px; bottom: 12px; }
+  .hint { display: none; }
+  :host ::ng-deep .label { display: none; }
+}
+
+/* The shared button is grey by default; links here use the brand yellow */
+:host nav ::ng-deep .button-container[data-type='secondaryText'] {
+  color: $accent;
+  &:hover:not(:disabled) { color: #fff; background-color: rgba(255, 243, 18, 0.12); }
+}

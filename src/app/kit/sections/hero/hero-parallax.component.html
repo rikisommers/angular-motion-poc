@@ -1,0 +1,19 @@
+<section class="hero" #hero>
+  <div class="glow" aria-hidden="true" [motionScroll]="{ scale: [1, 1.5], opacity: [1, 0.2] }" [scrollTarget]="hero" [scrollOffset]="leaving"></div>
+  <div class="copy" [motionScroll]="{ y: [0, -180], opacity: [1, 0] }" [scrollTarget]="hero" [scrollOffset]="leaving">
+    <div class="copy" kitRevealGroup runInView="never" [transition]="{ staggerChildren: 0.1, delayChildren: 0.2 }">
+      @if (eyebrow()) { <kit-eyebrow kitReveal>{{ eyebrow() }}</kit-eyebrow> }
+      <h1><kit-split-text [text]="headline()" [stagger]="0.05" [delay]="0.25" /></h1>
+      <p kitReveal>{{ sub() }}</p>
+      <div class="ctas" kitReveal>
+        <a kitButton="accent" size="lg" href="#">{{ primaryCta() }}</a>
+        @if (secondaryCta()) { <a kitButton="secondary" size="lg" href="#">{{ secondaryCta() }}</a> }
+      </div>
+    </div>
+  </div>
+  <div class="visual" [motionScroll]="{ y: [0, 140], scale: [1, 0.86] }" [scrollTarget]="hero" [scrollOffset]="leaving">
+    <div kitReveal [initial]="{ opacity: 0, y: 60 }" [transition]="{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.5 }">
+      <ng-content select="[visual]" />
+    </div>
+  </div>
+</section>

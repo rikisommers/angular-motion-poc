@@ -1,0 +1,37 @@
+<div class="studio" kitPage="light" #scroller>
+  <header>
+    <a class="logo" routerLink="/templates/studio">{{ name }}</a>
+    <nav aria-label="Studio">
+      @for (l of links; track l.path) {
+        <a [routerLink]="l.path" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: l.exact }">{{ l.label }}</a>
+      }
+    </nav>
+    <kit-theme-toggle />
+    <button class="menu-btn" type="button" (click)="menu.set(!menu())" [attr.aria-expanded]="menu()" aria-controls="studio-sheet">
+      {{ menu() ? 'Close' : 'Menu' }}
+    </button>
+  </header>
+
+  <div *motionIf="menu()">
+    <div class="sheet inverse" id="studio-sheet" motionone
+      [initial]="{ clipPath: 'inset(0 0 100% 0)' }" [animate]="{ clipPath: 'inset(0 0 0% 0)' }"
+      [exit]="{ clipPath: 'inset(0 0 100% 0)', transition: { duration: 0.4, ease: ease } }"
+      [transition]="{ duration: 0.5, ease: ease, staggerChildren: 0.05, delayChildren: 0.15 }">
+      @for (l of links; track l.path) {
+        <a [routerLink]="l.path" (click)="menu.set(false)" motionone [initial]="{ opacity: 0, y: 24 }" [animate]="{ opacity: 1, y: 0 }"
+          [transition]="{ duration: 0.5, ease: ease }">{{ l.label }}</a>
+      }
+    </div>
+  </div>
+
+  <router-outlet />
+
+  <footer class="foot inverse">
+    <a kitArrowLink routerLink="/templates/studio/contact" [motionMagnetic]="0.12" [magneticRadius]="60">Have a project?<br><em>Let's talk</em></a>
+    <div class="row"><span>© 2026 {{ name }}. A fictional studio.</span><span>Wellington · Lisbon</span></div>
+  </footer>
+
+  <div class="curtain inverse" aria-hidden="true" motionone #curtain="motionone" [initial]="{ y: '101%' }">
+    <span>{{ state.label() }}</span>
+  </div>
+</div>

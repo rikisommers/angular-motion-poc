@@ -1,0 +1,6 @@
+:host { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; white-space: nowrap; }
+:host([data-tone='accent']) { background: var(--kit-accent); color: var(--kit-accent-fg); }
+:host([data-tone='neutral']) { background: var(--kit-surface-2); color: var(--kit-muted); border: 1px solid var(--kit-border); }
+:host([data-tone='success']) { background: color-mix(in srgb, var(--kit-success) 16%, transparent); color: var(--kit-success); }
+:host([data-tone='outline']) { border: 1px solid var(--kit-border-strong); color: var(--kit-muted); font-weight: 500; }

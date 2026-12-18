@@ -1,0 +1,30 @@
+<div class="wrap">
+  <nav class="bar" aria-label="Main">
+    <a href="#top"><kit-brand [name]="brand()" /></a>
+    <div class="links">
+      @for (l of links(); track l.label) { <a [href]="l.href">{{ l.label }}</a> }
+    </div>
+    <div class="actions">
+      <kit-theme-toggle />
+      @if (secondaryCta()) { <a class="desk" kitButton="ghost" size="sm" href="#">{{ secondaryCta() }}</a> }
+      <a class="desk" kitButton="primary" size="sm" href="#">{{ cta() }}</a>
+      <button class="burger" type="button" (click)="open.set(!open())"
+        [attr.aria-expanded]="open()" aria-controls="kit-nav-panel" [attr.aria-label]="open() ? 'Close menu' : 'Open menu'">
+        <span motionone [initial]="{ y: -4, rotate: 0 }" [animate]="open() ? { y: 0, rotate: 45 } : { y: -4, rotate: 0 }" [transition]="press"></span>
+        <span motionone [initial]="{ y: 4, rotate: 0 }" [animate]="open() ? { y: 0, rotate: -45 } : { y: 4, rotate: 0 }" [transition]="press"></span>
+      </button>
+    </div>
+  </nav>
+  @if (progress()) { <kit-scroll-progress class="progress" /> }
+</div>
+<div *motionIf="open()">
+  <div id="kit-nav-panel" class="panel" motionone
+    [initial]="{ opacity: 0, y: -8, scale: 0.98 }" [animate]="{ opacity: 1, y: 0, scale: 1 }"
+    [exit]="{ opacity: 0, y: -8, scale: 0.98, transition: { duration: 0.18 } }"
+    [transition]="{ duration: 0.3, ease: ease, staggerChildren: 0.04, delayChildren: 0.05 }">
+    @for (l of links(); track l.label) {
+      <a [href]="l.href" (click)="open.set(false)" motionone [initial]="item" [animate]="itemTo" [transition]="itemT">{{ l.label }}</a>
+    }
+    <a kitButton="primary" href="#">{{ cta() }}</a>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+:host { display: block; position: relative; border-radius: var(--kit-radius); border: 1px solid var(--kit-border); background: var(--kit-surface);
+  padding: 24px; transition: border-color .25s, background-color .35s; }
+:host([data-pad='lg']) { padding: 32px; }
+:host([data-pad='none']) { padding: 0; overflow: hidden; }
+:host(.interactive:hover) { border-color: var(--kit-border-strong); }
+:host(.featured) { border-color: color-mix(in srgb, var(--kit-accent) 60%, var(--kit-border));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--kit-accent) 8%, var(--kit-surface)), var(--kit-surface) 45%); }

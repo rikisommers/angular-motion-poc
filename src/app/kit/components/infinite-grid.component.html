@@ -1,0 +1,10 @@
+<div class="plane" #plane>
+  @for (c of cells(); track c.key) {
+    <div class="cell" [style.width.px]="tileWidth()" [style.height.px]="tileHeight()" [style.transform]="'translate(' + c.x + 'px,' + c.y + 'px)'">
+      <button type="button" class="tile" [class.hidden]="c.key === activeKey()" [style.--d]="c.delay + 's'"
+        [attr.aria-label]="describe()(c.item)" (click)="choose(c, $event)" (focus)="reveal(c)">
+        <ng-container *ngTemplateOutlet="tileTemplate() ?? null; context: { $implicit: c.item, index: c.index }" />
+      </button>
+    </div>
+  }
+</div>

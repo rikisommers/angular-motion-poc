@@ -1,0 +1,12 @@
+<section kitSection id="faq">
+  <div class="cols">
+    <kit-section-header [title]="heading()">
+      <p class="contact">Something else? <a href="#">Ask the team</a>, we answer within a day.</p>
+    </kit-section-header>
+    <kit-accordion kitRevealGroup [transition]="{ staggerChildren: 0.06 }">
+      @for (item of items(); track item.q) {
+        <kit-accordion-item [title]="item.q" kitReveal [initial]="{ opacity: 0, y: 12 }">{{ item.a }}</kit-accordion-item>
+      }
+    </kit-accordion>
+  </div>
+</section>

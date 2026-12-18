@@ -1,0 +1,13 @@
+<section kitSection space="sm">
+  <div kitRevealGroup>
+    <div class="panel" kitReveal [initial]="{ opacity: 0, scale: 0.94 }" [animate]="{ opacity: 1, scale: 1 }" [transition]="{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }">
+      <div class="rings" aria-hidden="true"></div>
+      <h2><kit-split-text [text]="heading()" trigger="inView" [delay]="0.2" [stagger]="0.06" /></h2>
+      <p>{{ sub() }}</p>
+      <div class="ctas">
+        <a kitButton="primary" size="lg" href="#" motionMagnetic>{{ primaryCta() }}</a>
+        <a kitButton="secondary" size="lg" href="#" [motionMagnetic]="0.2">{{ secondaryCta() }}</a>
+      </div>
+    </div>
+  </div>
+</section>

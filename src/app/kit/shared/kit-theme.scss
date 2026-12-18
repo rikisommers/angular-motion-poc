@@ -1,0 +1,101 @@
+/*
+ * Design tokens for the templates, in a dark and a light set.
+ *
+ * Every primitive, section and template reads colours, radii and type from
+ * these variables. Themes are scoped by attribute, so they nest: put
+ * data-kit-theme="dark" on any element inside a light page (the terminal in
+ * the terminal hero does this) and everything inside it switches.
+ *
+ * To re-brand, override the variables on `.kit`, on a theme selector, or on any
+ * element: tokens cascade, so a section can carry its own palette (the accent
+ * CTA panel redefines --kit-fg and --kit-bg for its contents).
+ */
+.kit,
+[data-kit-theme='dark'] {
+  --kit-bg: #0a0a0a;
+  --kit-surface: #141414;
+  --kit-surface-2: #1a1a1a;
+  --kit-border: #262626;
+  --kit-border-strong: #3a3a3a;
+  --kit-fg: #fafafa;
+  --kit-muted: #a1a1aa;
+  --kit-subtle: #71717a;
+  /* Accent for fills (buttons, tags, panels); accent-ink for accent-coloured text */
+  --kit-accent: #fff312;
+  --kit-accent-fg: #09090b;
+  --kit-accent-ink: #fff312;
+  --kit-success: #3ddc84;
+  --kit-danger: #ff5c5c;
+  --kit-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+[data-kit-theme='light'] {
+  --kit-bg: #fafaf9;
+  --kit-surface: #ffffff;
+  --kit-surface-2: #f4f4f5;
+  --kit-border: #e4e4e7;
+  --kit-border-strong: #d4d4d8;
+  --kit-fg: #0a0a0a;
+  --kit-muted: #52525b;
+  --kit-subtle: #71717a;
+  --kit-accent: #fff312;
+  --kit-accent-fg: #09090b;
+  --kit-accent-ink: #6b6400;
+  --kit-success: #16a34a;
+  --kit-danger: #dc2626;
+  --kit-shadow: 0 24px 60px -24px rgba(24, 24, 27, 0.25);
+  color-scheme: light;
+}
+
+.kit {
+  --kit-radius: 16px;
+  --kit-radius-sm: 10px;
+  --kit-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  background: var(--kit-bg);
+  color: var(--kit-fg);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+
+  /* Zero-specificity resets, so component styles always win */
+  :where(h1, h2, h3, h4, h5, h6) { color: inherit; margin: 0; }
+  :where(p) { margin: 0; }
+  :where(a) { color: inherit; text-decoration: none; }
+  :where(button) { font: inherit; color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--kit-fg);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* A nested theme scope paints its own text colour */
+.kit [data-kit-theme] { color: var(--kit-fg); }
+
+/* Screen-reader-only text */
+.kit-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
+ * Glare for tilt cards: pair with ngx-motion's motionTilt, which sets
+ * --motion-pointer-x / --motion-pointer-y as the pointer moves.
+ *   <article class="kit-glare" [motionTilt]="10">…</article>
+ */
+.kit-glare { position: relative; isolation: isolate; }
+.kit-glare::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: radial-gradient(circle at var(--motion-pointer-x, 50%) var(--motion-pointer-y, 0%), color-mix(in srgb, var(--kit-fg) 14%, transparent), transparent 55%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.kit-glare:hover::after { opacity: 1; }

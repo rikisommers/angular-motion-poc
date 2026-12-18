@@ -1,0 +1,26 @@
+<section kitSection [id]="anchor()">
+  <div class="wrap">
+    <div>
+      <kit-section-header [eyebrow]="eyebrow()" [title]="title()" [subtitle]="subtitle()" />
+      <div class="tally" kitReveal>
+        <div class="yes"><b><kit-number-ticker [value]="approved()" /></b><span>approved</span></div>
+        <div><b><kit-number-ticker [value]="rejected()" /></b><span>sent back</span></div>
+      </div>
+      <p class="hint" kitReveal>Drag a card right to approve, left to send it back, or use the buttons and arrow keys.</p>
+    </div>
+    <div kitReveal [initial]="{ opacity: 0, y: 40 }">
+      <kit-swipe-stack [items]="items()" leftLabel="Send back" rightLabel="Approve" [width]="420" [height]="400" (swiped)="count($event)">
+        <ng-template let-item>
+          <article class="card">
+            <span class="stamp ok" data-swipe="right">APPROVE</span>
+            <span class="stamp no" data-swipe="left">SEND BACK</span>
+            <span class="tool">{{ item.tool }}</span>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.detail }}</p>
+            @if (item.diff) { <div class="diff">{{ item.diff }}</div> }
+          </article>
+        </ng-template>
+      </kit-swipe-stack>
+    </div>
+  </div>
+</section>

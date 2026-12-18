@@ -1,0 +1,11 @@
+:host { display: block; }
+.hero { position: relative; min-height: min(calc(100vh - 64px), 980px); display: grid; grid-template-rows: auto 1fr; justify-items: center; overflow: hidden;
+  padding: 88px 24px 0; text-align: center; }
+.glow { position: absolute; left: 50%; bottom: -30%; width: 120%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--kit-accent) 22%, transparent), transparent); }
+.copy { position: relative; z-index: 1; display: grid; justify-items: center; gap: 20px; max-width: 900px; }
+h1 { font-size: clamp(44px, 7vw, 96px); line-height: 0.95; letter-spacing: -0.05em; font-weight: 650; }
+p { max-width: 560px; font-size: 19px; line-height: 1.55; color: var(--kit-muted); }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.visual { position: relative; align-self: end; width: min(380px, 70%, 30vh); margin-top: 16px; }
+.visual > div { transform-origin: 50% 100%; }

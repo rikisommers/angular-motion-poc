@@ -1,0 +1,58 @@
+<div class="page" kitPage="dark">
+  <header>
+    <kit-brand name="Album" />
+    <span class="spacer"></span>
+    <kit-theme-toggle />
+  </header>
+
+  <section class="intro">
+    <div>
+      <h1>Library</h1>
+      <p class="sub">{{ shown().length }} {{ shown().length === 1 ? 'photo' : 'photos' }} · Aotearoa, 2026</p>
+    </div>
+  </section>
+
+  <div class="tools">
+    <div class="chips" role="group" aria-label="Filter photos">
+      @for (f of filters; track f) {
+        <button type="button" [attr.aria-pressed]="filter() === f" (click)="filter.set(f)">
+          @if (filter() === f) { <i class="pill" motionLayoutId="album-filter" [layoutTransition]="spring"></i> }
+          <span>{{ f === 'Favourites' ? '♥ ' + f : f }}</span>
+        </button>
+      }
+    </div>
+    <div class="density" role="group" aria-label="Grid size">
+      @for (d of densities; track d) {
+        <button type="button" [attr.aria-pressed]="density() === d" [attr.aria-label]="label(d)" (click)="density.set(d)">
+          @if (density() === d) { <i class="pill" motionLayoutId="album-density" [layoutTransition]="spring"></i> }
+          <span>{{ d }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="grid" [style.--cols]="cols()[0]" [style.--cols-phone]="cols()[1]">
+    @for (p of shown(); track p.id; let i = $index) {
+      <div class="cell" [motionLayoutId]="'photo-' + p.id" [layoutTransition]="spring" [style.--delay]="entering() ? i * 0.03 + 's' : null">
+        <button class="open" type="button" [attr.data-id]="p.id" [attr.aria-label]="'Open ' + p.title" (click)="open(p)">
+          <album-photo [photo]="p" />
+        </button>
+        <span class="cap" motionLayoutCorrect>{{ p.title }}</span>
+        <button class="fav" type="button" motionLayoutCorrect [attr.aria-pressed]="favs().has(p.id)"
+          [attr.aria-label]="(favs().has(p.id) ? 'Remove ' : 'Add ') + p.title + (favs().has(p.id) ? ' from' : ' to') + ' favourites'"
+          (click)="toggleFav(p.id)">{{ favs().has(p.id) ? '♥' : '♡' }}</button>
+      </div>
+    } @empty {
+      <p class="empty">No photos here yet. Tap ♡ on a photo to add it.</p>
+    }
+  </div>
+
+  <div *motionIf="!!current()">
+    <div class="backdrop" motionone [initial]="{ opacity: 0 }" [animate]="{ opacity: 1 }" [exit]="{ opacity: 0 }"
+      [transition]="{ duration: 0.3 }"></div>
+  </div>
+  @if (current(); as p) {
+    <album-viewer [photo]="p" [index]="index()" [total]="shown().length" [fav]="favs().has(p.id)" [direction]="dir()"
+      (closed)="close()" (step)="step($event)" (toggleFav)="toggleFav(p.id)" />
+  }
+</div>

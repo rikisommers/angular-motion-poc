@@ -1,0 +1,18 @@
+    :host { display: block; position: relative; }
+    .media { position: relative; }
+    .art { position: relative; display: block; z-index: 0; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; }
+    .art shop-art { transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.media:hover .art shop-art { transform: scale(1.04); }
+    kit-badge { position: absolute; top: 12px; left: 12px; }
+    .row { margin-top: 12px; color: inherit; display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
+    .row b { font-weight: 600; }
+    .price { font-variant-numeric: tabular-nums; }
+    .dots { display: flex; gap: 6px; margin-top: 8px; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--kit-fg) 22%, transparent); padding: 0; cursor: pointer; transition: transform .2s; }
+    .dot.on { box-shadow: 0 0 0 2px var(--kit-bg), 0 0 0 3px var(--kit-fg); }
+    .dot:hover { transform: scale(1.2); }
+    .add { position: absolute; right: 12px; bottom: 12px; height: 36px; padding: 0 14px; border-radius: 999px; border: 0; cursor: pointer;
+      background: var(--kit-bg); color: var(--kit-fg); font-size: 14px; box-shadow: var(--kit-shadow);
+      opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; }
+    :host(:hover) .add, .add:focus-visible { opacity: 1; transform: none; }
+    @media (hover: none) { .add { opacity: 1; transform: none; } }

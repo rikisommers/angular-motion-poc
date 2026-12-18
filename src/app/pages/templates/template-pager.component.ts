@@ -4,7 +4,7 @@ import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
 import { ButtonComponent } from '../../components/base/button/button.component';
-import { TEMPLATES } from '../../pro/templates.list';
+import { TEMPLATES } from '../../kit/templates.list';
 
 /**
  * Overlay pager for full-page templates, matching the examples pager:
@@ -16,20 +16,7 @@ import { TEMPLATES } from '../../pro/templates.list';
   imports: [RouterLink, ButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(document:keydown.escape)': 'onEscape($event)' },
-  styles: [`
-    :host { position: fixed; right: 16px; bottom: 16px; z-index: 1000; }
-    nav { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px;
-      background: rgba(20, 20, 20, 0.86); border: 1px solid rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.5); }
-    .hint { margin: 0 8px; font-size: 12px; color: #9ca3af; white-space: nowrap; text-decoration: none; transition: color .2s; }
-    .hint:hover { color: #e5e7eb; }
-    kbd { padding: 0 4px; border: 1px solid #4b5563; border-radius: 4px; font: inherit; }
-    @media (max-width: 767px) {
-      :host { right: 12px; bottom: 12px; }
-      .hint { display: none; }
-      :host ::ng-deep .label { display: none; }
-    }
-  `],
+  styleUrl: './template-pager.component.scss',
   template: `
     @if (!inFrame && current() !== -1) {
       <nav aria-label="Templates">
@@ -44,6 +31,9 @@ import { TEMPLATES } from '../../pro/templates.list';
             <app-button [label]="n.title" type="secondaryText" size="sm"><span icon-right class="material-icons">chevron_right</span></app-button>
           </a>
         }
+        <a [routerLink]="['/templates/code', templates[current()].id]" [attr.aria-label]="'Source code for ' + templates[current()].title" title="Get the code">
+          <app-button label="Code" type="secondaryText" size="sm"><span icon-left class="material-icons">code</span></app-button>
+        </a>
         <a routerLink="/templates" aria-label="All templates (Esc)" title="All templates (Esc)">
           <app-button type="secondaryText" size="sm"><span icon-right class="material-icons">grid_view</span></app-button>
         </a>
@@ -53,6 +43,7 @@ import { TEMPLATES } from '../../pro/templates.list';
 })
 export class TemplatePagerComponent {
   private readonly router = inject(Router);
+  readonly templates = TEMPLATES;
   readonly inFrame = isPlatformBrowser(inject(PLATFORM_ID)) && window.self !== window.top;
 
   private readonly url = toSignal(

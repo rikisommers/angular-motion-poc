@@ -1,0 +1,4 @@
+<span class="kit-sr">{{ words().join(', ') }}</span>
+<span aria-hidden="true">{{ shown() }}</span><span class="caret" aria-hidden="true" motionone
+  [initial]="{ opacity: 1 }" [animate]="{ opacity: [1, 1, 0, 0] }"
+  [transition]="{ duration: 1, repeat: Infinity, ease: 'linear' }" [style.color]="caretColor()"></span>

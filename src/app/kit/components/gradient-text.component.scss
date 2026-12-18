@@ -1,0 +1,8 @@
+:host { display: inline; }
+span {
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}

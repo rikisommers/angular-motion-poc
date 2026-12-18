@@ -1,0 +1,26 @@
+<section kitSection width="wide" space="lg">
+  <h1><kit-split-text text="Twelve years, six people, one rule: ship the simple version first." [stagger]="0.04" [delay]="0.35" /></h1>
+</section>
+
+<section kitSection width="wide" space="none" aria-labelledby="studio-principles">
+  <kit-eyebrow><h2 id="studio-principles" style="font: inherit">How we work</h2></kit-eyebrow>
+  <ol kitRevealGroup [transition]="{ staggerChildren: 0.1 }">
+    @for (p of principles; track p.title; let i = $index) {
+      <li kitReveal><kit-eyebrow>0{{ i + 1 }}</kit-eyebrow><h3>{{ p.title }}</h3><p>{{ p.text }}</p></li>
+    }
+  </ol>
+</section>
+
+<section kitSection width="wide" space="lg" aria-labelledby="studio-team">
+  <kit-eyebrow><h2 id="studio-team" style="font: inherit">The team</h2></kit-eyebrow>
+  <div class="people" kitRevealGroup [transition]="{ staggerChildren: 0.07 }">
+    @for (m of team; track m.name) {
+      <div class="person" kitReveal [initial]="{ opacity: 0, y: 32 }">
+        <div kitCard pad="none" class="face" aria-hidden="true">
+          <span motionone [whileHover]="{ scale: 1.08 }" [transition]="{ type: 'spring', stiffness: 260, damping: 20 }">{{ initials(m.name) }}</span>
+        </div>
+        <b>{{ m.name }}</b><span>{{ m.role }}</span>
+      </div>
+    }
+  </div>
+</section>

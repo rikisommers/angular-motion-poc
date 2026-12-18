@@ -1,0 +1,7 @@
+<span class="thumb" aria-hidden="true" motionone [initial]="{ x: '0%' }" [animate]="{ x: index() * 100 + '%' }"
+  [transition]="{ type: 'spring', stiffness: 420, damping: 36 }"></span>
+@for (o of options(); track o.value; let i = $index) {
+  <button type="button" role="radio" [attr.aria-checked]="i === index()" [tabindex]="i === index() ? 0 : -1" (click)="value.set(o.value)">
+    {{ o.label }}@if (o.badge) {<span class="badge">{{ o.badge }}</span>}
+  </button>
+}

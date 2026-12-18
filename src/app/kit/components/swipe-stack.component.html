@@ -1,0 +1,18 @@
+<div class="stack" [style.--w]="width() + 'px'" [style.--h]="height() + 'px'" aria-live="polite">
+  @for (c of visible(); track c.key; let i = $index) {
+    <div class="slot" [style.zIndex]="10 - i" motionone [initial]="{ scale: 0.85, y: 42, opacity: 0 }"
+      [animate]="{ scale: 1 - i * 0.05, y: i * 16, opacity: i > 2 ? 0 : 1 }" [transition]="{ type: 'spring', stiffness: 300, damping: 28 }"
+      [attr.aria-hidden]="i > 0">
+      <div class="card" motionDrag="x" [dragDisabled]="i > 0 || busy()" [dragMomentum]="false" [dragElastic]="1"
+        (dragMove)="onMove($event)" (dragEnd)="onEnd($event)">
+        <ng-container *ngTemplateOutlet="tpl(); context: { $implicit: c.item, index: c.key }" />
+      </div>
+    </div>
+  } @empty {
+    <div class="empty"><ng-content select="[stack-empty]" /></div>
+  }
+</div>
+<div class="btns">
+  <button type="button" (click)="throw('left')" [disabled]="!visible().length || busy()">← {{ leftLabel() }}</button>
+  <button type="button" (click)="throw('right')" [disabled]="!visible().length || busy()">{{ rightLabel() }} →</button>
+</div>

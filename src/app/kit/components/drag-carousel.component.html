@@ -1,0 +1,18 @@
+<div class="win" #win tabindex="0" (keydown)="onKey($event)" [attr.aria-label]="label() + ': use arrow keys or drag'">
+  <div class="track" motionDrag="x" dragConstraints="parent" [dragSnap]="{ x: snaps() }" #drag="motionDrag" (dragEnd)="onEnd($event)"
+    [style.gap.px]="gap()">
+    @for (item of items(); track $index; let i = $index) {
+      <div class="slide" role="group" aria-roledescription="slide" [attr.aria-label]="(i + 1) + ' of ' + items().length"
+        [style.width.px]="itemWidth()" (focusin)="show(i)">
+        <ng-container *ngTemplateOutlet="tpl(); context: { $implicit: item, index: i }" />
+      </div>
+    }
+  </div>
+</div>
+<div class="foot">
+  <div class="bar" aria-hidden="true"><span [style.transform]="'scaleX(' + progress() + ')'"></span></div>
+  <div class="nav">
+    <button type="button" aria-label="Previous" [disabled]="index() === 0" (click)="go(index() - 1)">←</button>
+    <button type="button" aria-label="Next" [disabled]="index() >= snaps().length - 1" (click)="go(index() + 1)">→</button>
+  </div>
+</div>

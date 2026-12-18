@@ -1,0 +1,17 @@
+:host { position: relative; display: flex; flex-direction: column; min-height: 240px; padding-left: 44px; outline: none; border-radius: 12px; }
+:host(:focus-visible) { box-shadow: 0 0 0 2px var(--kit-accent); }
+.plot { position: relative; flex: 1; min-height: 200px; touch-action: pan-y; }
+svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gridlines { position: absolute; inset: 0; display: flex; flex-direction: column-reverse; justify-content: space-between; pointer-events: none; }
+.gridlines div { position: relative; border-top: 1px dashed var(--kit-border); height: 0; }
+.gridlines span { position: absolute; right: calc(100% + 10px); top: -8px; font-size: 11px; color: var(--kit-subtle); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.x { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: var(--kit-subtle); }
+.cross { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--kit-border-strong); pointer-events: none; }
+.dot { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--kit-bg);
+  border: 2px solid var(--line); pointer-events: none; }
+.tip { position: absolute; left: 0; top: -6px; pointer-events: none; }
+.tip > div { translate: 12px 0; padding: 8px 10px; border-radius: 10px; background: var(--kit-surface-2); border: 1px solid var(--kit-border);
+  box-shadow: var(--kit-shadow); white-space: nowrap; }
+.tip.flip > div { translate: calc(-100% - 12px) 0; }
+.tip b { display: block; font-size: 15px; font-variant-numeric: tabular-nums; }
+.tip small { font-size: 11px; color: var(--kit-muted); }

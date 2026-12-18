@@ -1,0 +1,5 @@
+:host { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--kit-border-strong); background: transparent;
+  cursor: pointer; font-size: 15px; color: var(--kit-fg); overflow: hidden; isolation: isolate; transition: color .2s, border-color .2s; }
+.fill { position: absolute; inset: 0; border-radius: inherit; background: var(--kit-fg); z-index: -1; }
+.chip.on { color: var(--kit-bg); border-color: var(--kit-fg); }

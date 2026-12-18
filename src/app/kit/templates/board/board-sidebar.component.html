@@ -1,0 +1,8 @@
+<kit-brand name="Lanes" />
+<a href="#">⌂ Home</a>
+<a href="#">◎ My tasks</a>
+<a href="#">✉ Inbox <b>3</b></a>
+<h6>Projects</h6>
+@for (p of projects; track p.name) {
+  <a href="#" [class.on]="p.on" [attr.aria-current]="p.on ? 'page' : null"><i [style.background]="p.color"></i>{{ p.name }}</a>
+}

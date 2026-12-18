@@ -1,0 +1,27 @@
+<div class="inner">
+  <div kitRevealGroup runInView="never" [transition]="{ staggerChildren: 0.1 }">
+    <kit-eyebrow kitReveal>{{ eyebrow() }}</kit-eyebrow>
+    <h1 kitReveal>{{ headline() }}<br><span class="accent"><kit-rotating-words [words]="audiences()" /></span></h1>
+    <p class="sub" kitReveal>{{ sub() }}</p>
+    <kit-email-capture kitReveal label="Work email" note="Free for one page. No card needed." success="You're on the list. We'll be in touch." />
+  </div>
+
+  <div kitReveal [initial]="{ opacity: 0, x: 24 }" [animate]="{ opacity: 1, x: 0 }" [transition]="{ duration: 0.9, ease: ease, delay: 0.3 }">
+    <div kitCard>
+      <div class="card-head"><span>{{ incident() }}</span><kit-badge tone="success">Resolved</kit-badge></div>
+      <ol motionone [initial]="{}" [animate]="{}" [transition]="{ staggerChildren: 0.45, delayChildren: 0.5 }">
+        @for (u of updates(); track u.state; let last = $last) {
+          <li [class.done]="last" motionone [initial]="{ opacity: 0, y: 10 }" [animate]="{ opacity: 1, y: 0 }" [transition]="{ duration: 0.5, ease: ease }">
+            <i aria-hidden="true"></i>
+            <span class="state">{{ u.state }}</span><span class="when">{{ u.when }}</span>
+            <p class="msg">{{ u.msg }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+    <div class="stats">
+      <div kitCard><b><kit-number-ticker [value]="99.98" [decimals]="2" suffix="%" /></b><span>Uptime, 90 days</span></div>
+      <div kitCard><b><kit-number-ticker [value]="12480" /></b><span>Subscribers notified</span></div>
+    </div>
+  </div>
+</div>

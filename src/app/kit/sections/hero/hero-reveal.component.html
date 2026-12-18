@@ -1,0 +1,30 @@
+<div class="glow" aria-hidden="true"></div>
+<div class="inner">
+  <a class="pill" href="#" kitReveal>
+    <kit-badge>New</kit-badge> {{ announcement() }} <span aria-hidden="true">→</span>
+  </a>
+  <h1><kit-split-text [text]="headline()" by="chars" [stagger]="0.025" [delay]="0.15" /></h1>
+  <p class="sub" kitReveal [transition]="{ duration: 0.8, ease: ease, delay: 0.5 }">{{ sub() }}</p>
+  <div class="ctas" kitReveal [transition]="{ duration: 0.8, ease: ease, delay: 0.6 }">
+    <a kitButton="accent" href="#" motionMagnetic>{{ primaryCta() }}</a>
+    <a kitButton="secondary" href="#" [motionMagnetic]="0.2">{{ secondaryCta() }}</a>
+  </div>
+
+  <div class="board" kitReveal [initial]="{ opacity: 0, y: 40 }" [transition]="{ duration: 1, ease: ease, delay: 0.75 }"
+    aria-label="Example status page" role="img">
+    <div class="head">
+      <span class="status"><kit-status-dot /> All systems operational</span>
+      <span class="meta">last 60 days</span>
+    </div>
+    @for (s of rows(); track s.name; let i = $index) {
+      <div class="row">
+        <span>{{ s.name }}</span>
+        <span class="bars" motionone [initial]="{ clipPath: 'inset(0 100% 0 0)' }" [animate]="{ clipPath: 'inset(0 0% 0 0)' }"
+          [transition]="{ duration: 1.1, ease: ease, delay: 0.35 + i * 0.12 }">
+          @for (b of s.bars; track $index) { <i [class.warn]="b === 1" [class.down]="b === 2"></i> }
+        </span>
+        <span class="pct">{{ s.uptime }}</span>
+      </div>
+    }
+  </div>
+</div>

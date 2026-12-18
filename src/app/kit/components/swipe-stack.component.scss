@@ -1,0 +1,12 @@
+:host { display: grid; justify-items: center; gap: 24px; }
+.stack { position: relative; width: 100%; max-width: var(--w, 360px); height: var(--h, 420px); }
+.slot { position: absolute; inset: 0; }
+.card { position: absolute; inset: 0; cursor: grab; user-select: none; -webkit-user-select: none; }
+.card.motion-dragging { cursor: grabbing; }
+.empty { position: absolute; inset: 0; display: grid; place-items: center; }
+.btns { display: flex; gap: 12px; }
+.btns button { height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--kit-border-strong); background: transparent; color: var(--kit-fg);
+  font-size: 15px; cursor: pointer; transition: background-color .2s; }
+.btns button:hover:not(:disabled) { background: var(--kit-surface-2); }
+.btns button:last-child { background: var(--kit-fg); color: var(--kit-bg); border-color: var(--kit-fg); }
+.btns button:disabled { opacity: .4; cursor: default; }

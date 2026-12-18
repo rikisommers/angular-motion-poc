@@ -1,0 +1,14 @@
+:host { display: block; border-top: 1px solid var(--kit-border); overflow: hidden; }
+.inner { max-width: 1120px; margin: 0 auto; padding: 64px 24px 0; }
+.top { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 32px; }
+.tag { margin-top: 12px; font-size: 14px; color: var(--kit-subtle); max-width: 240px; line-height: 1.5; }
+h4 { font-size: 13px; font-weight: 500; }
+ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+ul a { font-size: 14px; color: var(--kit-subtle); transition: color .2s; }
+ul a:hover { color: var(--kit-fg); }
+.bottom { margin-top: 56px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--kit-subtle); }
+.ok { display: inline-flex; align-items: center; gap: 8px; }
+.word { margin-top: 32px; display: flex; justify-content: center; font-weight: 700; letter-spacing: -0.06em; line-height: 0.78;
+  font-size: clamp(96px, 24vw, 300px); color: var(--kit-surface-2); user-select: none; overflow: hidden; }
+.word span { display: inline-block; }
+@media (max-width: 860px) { .top { grid-template-columns: 1fr 1fr; } .top > :first-child { grid-column: 1 / -1; } }
