@@ -1,0 +1,100 @@
+<div class="page" kitPage="light" id="top">
+  <kit-nav-launch brand="Pip" [links]="links" cta="Get the app" [progress]="true" />
+  <main>
+    <kit-hero-phone />
+
+    <div id="how" #storyWrap>
+      <kit-scroll-story #story="kitScrollStory" eyebrow="How it works" [steps]="steps">
+        <div class="turn" [motionScroll]="{ rotate: [-7, 7], y: [24, -24] }" [scrollTarget]="storyWrap" [scrollOffset]="through">
+          <kit-phone [width]="270">
+            @switch (story.active()) {
+              @case (0) {
+                <div class="screen" motionone [initial]="enter" [animate]="shown" [transition]="t">
+                  <h4>Today</h4><p class="muted">Your goal: 5 minutes</p>
+                  <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle cx="60" cy="60" r="50" /><circle class="fill" cx="60" cy="60" r="50" pathLength="1" style="stroke-dashoffset: .3" />
+                  </svg>
+                  <div class="row"><span class="dot">🍳</span>Breakfast words<b>2 min</b></div>
+                  <div class="row"><span class="dot">🚉</span>At the station<b>3 min</b></div>
+                </div>
+              }
+              @case (1) {
+                <div class="screen" motionone [initial]="enter" [animate]="shown" [transition]="t">
+                  <h4>Review</h4><p class="muted">8 cards due</p>
+                  <div class="mini"><div></div><div></div><div>el puente<small>the bridge</small></div></div>
+                  <div class="hint"><span>← Again</span><span>Got it →</span></div>
+                </div>
+              }
+              @case (2) {
+                <div class="screen" motionone [initial]="enter" [animate]="shown" [transition]="t">
+                  <h4>Say it</h4><p class="muted">“¿Dónde está la estación?”</p>
+                  <div class="wave" aria-hidden="true">
+                    @for (h of wave; track $index) { <i [style.height.px]="h" [style.animationDelay]="($index * 0.08) + 's'"></i> }
+                  </div>
+                  <span class="mic" aria-hidden="true">🎙</span>
+                  <p class="muted" style="text-align: center">Nice accent. 92% match.</p>
+                </div>
+              }
+              @default {
+                <div class="screen" motionone [initial]="enter" [animate]="shown" [transition]="t">
+                  <h4>Streak</h4>
+                  <p class="big">🔥 12</p><p class="muted" style="text-align: center">days in a row</p>
+                  <div class="week">
+                    @for (d of week; track $index) { <span>{{ d }}<i [class.on]="$index < 6">{{ $index < 6 ? '✓' : '' }}</i></span> }
+                  </div>
+                </div>
+              }
+            }
+          </kit-phone>
+        </div>
+      </kit-scroll-story>
+    </div>
+
+    <kit-velocity-marquee [words]="greetings" />
+
+    <kit-tilt-features eyebrow="Why it sticks" title="Built around how memory works" [items]="features"
+      subtitle="Short sessions, spaced at the right moments, with a voice that sounds like a person." />
+
+    <section kitSection id="screens">
+      <kit-section-header eyebrow="Tour" title="Every screen, one swipe apart" subtitle="Drag through the app. Or use the arrows." />
+      <kit-drag-carousel kitReveal [items]="screens" label="App screens" [itemWidth]="236" [gap]="28">
+        <ng-template let-s>
+          <div class="shot">
+            <kit-phone [width]="200" [motionTilt]="7" [tiltScale]="1.03">
+              <div class="tile" [style.--tone]="s.bg">
+                @switch (s.kind) {
+                  @case ('chat') {
+                    <span class="chat them"></span><span class="chat"></span><span class="chat them"></span><span class="chat"></span>
+                  }
+                  @case ('cards') {
+                    <div class="stackd"><i></i><i></i><i></i></div><div class="blk" style="height: 34px; border-radius: 999px"></div>
+                  }
+                  @case ('listen') {
+                    <div class="orb"></div>
+                    <div class="bars">@for (h of wave; track $index) { <i [style.height.px]="h * 0.5"></i> }</div>
+                  }
+                  @case ('streak') {
+                    <div class="blk" style="height: 14px; width: 50%"></div>
+                    <div class="cal">@for (d of month; track $index) { <i [class.on]="d"></i> }</div>
+                  }
+                  @default {
+                    <div class="hero"></div><div class="blk" style="height: 14px; width: 60%"></div><div class="blk" style="height: 44px"></div>
+                    <div class="blk" style="height: 44px"></div><div class="blk" style="height: 44px"></div>
+                  }
+                }
+              </div>
+            </kit-phone>
+            <h3>{{ s.name }}</h3>
+            <p>{{ s.caption }}</p>
+          </div>
+        </ng-template>
+      </kit-drag-carousel>
+    </section>
+
+    <kit-pricing-tiers heading="Free to learn. Plus to go faster." subtitle="Every course is free. Plus removes limits and adds speaking practice." [tiers]="tiers" />
+    <kit-faq [items]="faq" />
+    <kit-cta-panel heading="Your first five minutes start now" sub="No account needed for the first lesson. Pick a language and swipe."
+      primaryCta="Get Pip, free" secondaryCta="Gift Plus" />
+  </main>
+  <kit-footer-minimal brand="Pip" [links]="footer" note="" />
+</div>

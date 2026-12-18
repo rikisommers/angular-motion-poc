@@ -1,0 +1,6 @@
+<div class="stack" motionone runInView="once" [initial]="{}" [animate]="{}" [transition]="{ staggerChildren: 0.08 }">
+  @if (eyebrow()) { <kit-eyebrow motionone [initial]="rise" [animate]="risen" [transition]="riseT">{{ eyebrow() }}</kit-eyebrow> }
+  <h2 [id]="headingId() || null" motionone [initial]="rise" [animate]="risen" [transition]="riseT">{{ title() }}</h2>
+  @if (subtitle()) { <p motionone [initial]="rise" [animate]="risen" [transition]="riseT">{{ subtitle() }}</p> }
+  <div class="extra" motionone [initial]="rise" [animate]="risen" [transition]="riseT"><ng-content /></div>
+</div>

@@ -1,0 +1,23 @@
+<footer class="inner">
+  <div class="top">
+    <div>
+      <kit-brand [name]="brand()" />
+      <p class="tag">{{ tagline() }}</p>
+    </div>
+    @for (c of columns(); track c.title) {
+      <nav [attr.aria-label]="c.title">
+        <h4>{{ c.title }}</h4>
+        <ul>@for (l of c.links; track l) { <li><a href="#">{{ l }}</a></li> }</ul>
+      </nav>
+    }
+  </div>
+  <div class="bottom">
+    <span>© 2026 {{ brand() }} Labs. A fictional company.</span>
+    <span class="ok"><kit-status-dot [pulse]="false" [size]="8" />All systems operational</span>
+  </div>
+  <div class="word" aria-hidden="true" kitRevealGroup [transition]="{ staggerChildren: 0.05 }">
+    @for (ch of letters(); track $index) {
+      <span motionone [initial]="{ y: '100%' }" [animate]="{ y: '0%' }" [transition]="{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }">{{ ch }}</span>
+    }
+  </div>
+</footer>

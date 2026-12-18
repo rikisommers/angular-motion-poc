@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, OnDestroy, Input, ChangeDetectionStrategy, ChangeDetectorRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ToastService, Toast } from '../../../services/toast.service';
 import { Subscription } from 'rxjs';
@@ -14,6 +14,8 @@ import { MotionOneDirective, MotionIfDirective } from 'ngx-motion';
 })
 export class ToastComponent implements OnInit, OnDestroy {
   toasts: Toast[] = [];
+  /** Zoneless: timers and the toast stream don't re-render by themselves. */
+  private readonly cdr = inject(ChangeDetectorRef);
   visibleToasts = new Set<string>();
   private subscription?: Subscription;
 
@@ -23,6 +25,7 @@ export class ToastComponent implements OnInit, OnDestroy {
     this.subscription = this.toastService.toasts.subscribe(toast => {
       this.toasts.push(toast);
       this.visibleToasts.add(toast.id);
+      this.cdr.markForCheck();
       if (toast.duration && toast.duration > 0) {
         setTimeout(() => {
           this.removeToast(toast.id);
@@ -37,9 +40,11 @@ export class ToastComponent implements OnInit, OnDestroy {
 
   removeToast(id: string): void {
     this.visibleToasts.delete(id);
+    this.cdr.markForCheck();
     // Remove from array after animation completes
     setTimeout(() => {
       this.toasts = this.toasts.filter(toast => toast.id !== id);
+      this.cdr.markForCheck();
     }, 300); // Match exit animation duration
   }
 

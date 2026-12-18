@@ -1,0 +1,20 @@
+<div class="wrap">
+  <section class="intro">
+    <kit-eyebrow>Spring firing · {{ total }} pieces</kit-eyebrow>
+    <h1><kit-split-text text="Everyday pieces, made slowly." [stagger]="0.06" /></h1>
+    <p>Stoneware thrown, trimmed and glazed by hand in a two-person studio. Small batches; every piece a little different.</p>
+  </section>
+
+  <div class="tools">
+    <kit-choice-chips label="Category" [options]="categories" [value]="store.filter()" (valueChange)="setFilter($event)" />
+    <kit-segmented label="Sort" [options]="sorts" [value]="sort()" (valueChange)="setSort($event)" />
+  </div>
+
+  <p class="found" aria-live="polite">{{ list().length }} {{ list().length === 1 ? 'piece' : 'pieces' }}</p>
+  <div class="grid" #grid>
+    @for (p of list(); track p.slug) {
+      <shop-card motionLayout="position" [layoutTransition]="spring" [product]="p" [initialGlaze]="returning?.slug === p.slug ? returning!.glaze : null"
+        (open)="open($event)" (quickAdd)="store.addWithFlight($event.art, $event.product.slug, $event.glaze)" />
+    }
+  </div>
+</div>

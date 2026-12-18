@@ -1,0 +1,13 @@
+:host { display: block; }
+.cards { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+.card { display: flex; flex-direction: column; }
+kit-badge { position: absolute; top: 24px; right: 24px; }
+.name { font-weight: 600; font-size: 17px; }
+.blurb { margin-top: 6px; font-size: 14px; color: var(--kit-muted); min-height: 42px; line-height: 1.5; }
+.price { margin-top: 20px; display: flex; align-items: baseline; gap: 6px; }
+.price b { font-size: 48px; font-weight: 600; letter-spacing: -0.04em; }
+.price span { color: var(--kit-subtle); font-size: 14px; }
+.billed { font-size: 13px; color: var(--kit-subtle); min-height: 20px; }
+.card [kitButton] { margin-top: 24px; }
+kit-check-list { display: block; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--kit-border); }
+@media (max-width: 900px) { .cards { grid-template-columns: 1fr; max-width: 440px; margin-left: auto; margin-right: auto; } }

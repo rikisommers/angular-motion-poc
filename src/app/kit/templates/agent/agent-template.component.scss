@@ -1,0 +1,5 @@
+:host { display: block; }
+.page { height: 100vh; overflow-y: auto; overflow-x: hidden; scroll-padding-top: 72px; position: relative; }
+/* Relay's violet accent, for both themes */
+.page[data-kit-theme='dark'] { --kit-accent: #a78bfa; --kit-accent-fg: #12091f; --kit-accent-ink: #c4b5fd; --kit-bg: #09090c; --kit-surface: #121218; --kit-surface-2: #1a1a22; }
+.page[data-kit-theme='light'] { --kit-accent: #7c3aed; --kit-accent-fg: #ffffff; --kit-accent-ink: #6d28d9; }

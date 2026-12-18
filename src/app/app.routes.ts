@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { animateLeave } from './examples/routing/route-guard';
-import { studioCurtain } from './pro/templates/studio/studio-transition';
+import { studioCurtain } from './kit/templates/studio/studio-transition';
+import { TEMPLATES } from './kit/templates.list';
 export const routes: Routes = [
   {
     path: '',
@@ -28,77 +29,83 @@ export const routes: Routes = [
   {
     path: 'templates',
     title: 'Templates',
-    data: { description: 'ngx-motion Pro preview: animated Angular page templates, drop-in sections (heroes, pricing, FAQ, testimonials) and text-effect components.' },
+    data: { description: 'Free animated Angular page templates with full source, drop-in sections (heroes, pricing, FAQ, testimonials) and text-effect components.' },
     loadComponent: () => import('./pages/templates/templates.component').then(m => m.TemplatesComponent)
+  },
+  {
+    path: 'templates/code/:id',
+    title: r => `${TEMPLATES.find(t => t.id === r.paramMap.get('id'))?.title ?? 'Template'} template: source code`,
+    data: { description: 'Complete source code for an animated Angular page template built with ngx-motion: every component, the design tokens and setup steps. Copy it or download it as a zip.' },
+    loadComponent: () => import('./pages/templates/template-code.component').then(m => m.TemplateCodeComponent)
   },
   {
     path: 'templates/launch',
     title: 'Launch: SaaS landing template',
     data: { bare: true, description: 'Launch, an animated SaaS landing page template for Angular built with ngx-motion: masked hero reveal, bento features, pricing switch, testimonial marquee and FAQ.' },
-    loadComponent: () => import('./pro/templates/launch/launch-template.component').then(m => m.LaunchTemplateComponent)
+    loadComponent: () => import('./kit/templates/launch/launch-template.component').then(m => m.LaunchTemplateComponent)
   },
   {
     path: 'templates/agent',
     title: 'Agent: AI product landing template',
     data: { bare: true, description: 'Agent, an AI product landing page template for Angular built with ngx-motion: a live chat demo, cursor-following light, magnetic buttons, 3D tilt cards, swipe-to-approve cards and a draggable carousel.' },
-    loadComponent: () => import('./pro/templates/agent/agent-template.component').then(m => m.AgentTemplateComponent)
+    loadComponent: () => import('./kit/templates/agent/agent-template.component').then(m => m.AgentTemplateComponent)
   },
   {
     path: 'templates/app',
     title: 'App: mobile app launch template',
     data: { bare: true, description: 'App, a mobile app launch page template for Angular built with ngx-motion: a phone with swipeable flashcards, a pinned scroll story whose phone turns as you scroll, a velocity marquee and a draggable screen tour.' },
-    loadComponent: () => import('./pro/templates/app/app-template.component').then(m => m.AppTemplateComponent)
+    loadComponent: () => import('./kit/templates/app/app-template.component').then(m => m.AppTemplateComponent)
   },
   {
     path: 'templates/desk',
     title: 'Desk: playful portfolio template',
     data: { bare: true, description: 'Desk, a playful portfolio template for Angular built with ngx-motion: a desk of things you can drag and throw, scroll-driven horizontal work, tilt cards, a draggable quote carousel and a magnetic contact link.' },
-    loadComponent: () => import('./pro/templates/desk/desk-template.component').then(m => m.DeskTemplateComponent)
+    loadComponent: () => import('./kit/templates/desk/desk-template.component').then(m => m.DeskTemplateComponent)
   },
   {
     path: 'templates/board',
     title: 'Board: kanban template',
     data: { bare: true, description: 'Board, a kanban task board template for Angular built with ngx-motion: cards lift and tilt as you drag them, the others glide aside across columns, and they fly into place on release.' },
-    loadComponent: () => import('./pro/templates/board/board-template.component').then(m => m.BoardTemplateComponent)
+    loadComponent: () => import('./kit/templates/board/board-template.component').then(m => m.BoardTemplateComponent)
   },
   {
     path: 'templates/canvas',
     title: 'Canvas: infinite gallery template',
     data: { bare: true, description: 'Canvas, an infinite gallery template for Angular built with ngx-motion: an endless grid you pan in any direction, and works that fly from their tile into a detail view.' },
-    loadComponent: () => import('./pro/templates/canvas/canvas-template.component').then(m => m.CanvasTemplateComponent)
+    loadComponent: () => import('./kit/templates/canvas/canvas-template.component').then(m => m.CanvasTemplateComponent)
   },
   {
     path: 'templates/album',
     title: 'Album: photo library template',
     data: { bare: true, description: 'Album, a photo library template for Angular built with ngx-motion: filters and grid sizes re-flow with layout animations, and photos grow out of the grid into a lightbox and fly back.' },
-    loadComponent: () => import('./pro/templates/album/album-template.component').then(m => m.AlbumTemplateComponent)
+    loadComponent: () => import('./kit/templates/album/album-template.component').then(m => m.AlbumTemplateComponent)
   },
   {
     path: 'templates/dashboard',
     title: 'Pulse: analytics dashboard template',
     data: { bare: true, description: 'Pulse, an analytics dashboard template for Angular built with ngx-motion: numbers that count on springs, a chart whose line morphs point by point, lists that re-sort with layout animations, a live feed and a collapsible sidebar.' },
-    loadComponent: () => import('./pro/templates/dashboard/dashboard-template.component').then(m => m.DashboardTemplateComponent)
+    loadComponent: () => import('./kit/templates/dashboard/dashboard-template.component').then(m => m.DashboardTemplateComponent)
   },
   {
     path: 'templates/shop',
     title: 'Shop: e-commerce template',
     data: { bare: true, ownTransitions: true, description: 'Shop, an e-commerce template for Angular built with ngx-motion: a catalog that re-flows as you filter, product images that carry over between pages, add to cart that flies to the cart, and a cart drawer.' },
-    loadComponent: () => import('./pro/templates/shop/shop-shell.component').then(m => m.ShopShellComponent),
+    loadComponent: () => import('./kit/templates/shop/shop-shell.component').then(m => m.ShopShellComponent),
     children: [
-      { path: '', loadComponent: () => import('./pro/templates/shop/shop-catalog.component').then(m => m.ShopCatalogComponent) },
-      { path: 'p/:slug', loadComponent: () => import('./pro/templates/shop/shop-product.component').then(m => m.ShopProductComponent) },
+      { path: '', loadComponent: () => import('./kit/templates/shop/shop-catalog.component').then(m => m.ShopCatalogComponent) },
+      { path: 'p/:slug', loadComponent: () => import('./kit/templates/shop/shop-product.component').then(m => m.ShopProductComponent) },
     ]
   },
   {
     path: 'templates/studio',
     title: 'Studio: agency template',
     data: { bare: true, ownTransitions: true, description: 'Studio, a multi-page agency and portfolio template for Angular built with ngx-motion: curtain route transitions, project index with hover preview, case studies and an animated contact form.' },
-    loadComponent: () => import('./pro/templates/studio/studio-shell.component').then(m => m.StudioShellComponent),
+    loadComponent: () => import('./kit/templates/studio/studio-shell.component').then(m => m.StudioShellComponent),
     children: [
-      { path: '', canDeactivate: [studioCurtain], loadComponent: () => import('./pro/templates/studio/studio-home.component').then(m => m.StudioHomeComponent) },
-      { path: 'work/:slug', canDeactivate: [studioCurtain], loadComponent: () => import('./pro/templates/studio/studio-project.component').then(m => m.StudioProjectComponent) },
-      { path: 'about', canDeactivate: [studioCurtain], loadComponent: () => import('./pro/templates/studio/studio-about.component').then(m => m.StudioAboutComponent) },
-      { path: 'contact', canDeactivate: [studioCurtain], loadComponent: () => import('./pro/templates/studio/studio-contact.component').then(m => m.StudioContactComponent) },
+      { path: '', canDeactivate: [studioCurtain], loadComponent: () => import('./kit/templates/studio/studio-home.component').then(m => m.StudioHomeComponent) },
+      { path: 'work/:slug', canDeactivate: [studioCurtain], loadComponent: () => import('./kit/templates/studio/studio-project.component').then(m => m.StudioProjectComponent) },
+      { path: 'about', canDeactivate: [studioCurtain], loadComponent: () => import('./kit/templates/studio/studio-about.component').then(m => m.StudioAboutComponent) },
+      { path: 'contact', canDeactivate: [studioCurtain], loadComponent: () => import('./kit/templates/studio/studio-contact.component').then(m => m.StudioContactComponent) },
     ]
   },
   {

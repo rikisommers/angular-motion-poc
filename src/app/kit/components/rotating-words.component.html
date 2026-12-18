@@ -1,0 +1,8 @@
+<span class="kit-sr">{{ words().join(', ') }}</span>
+@for (word of words(); track $index; let i = $index) {
+  <span class="word" aria-hidden="true" motionone
+    [style.text-align]="align()"
+    [initial]="i === 0 ? shownState : belowState"
+    [animate]="state(i)"
+    [transition]="{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }">{{ word }}</span>
+}

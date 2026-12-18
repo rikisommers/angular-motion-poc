@@ -1,0 +1,12 @@
+<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  @for (s of shapes(); track $index) {
+    @switch (s.tag) {
+      @case ('rect') { <rect [attr.x]="s.attrs['x']" [attr.y]="s.attrs['y']" [attr.width]="s.attrs['w']" [attr.height]="s.attrs['h']"
+        [attr.fill]="s.attrs['fill']" [attr.opacity]="s.attrs['o'] ?? 1" [attr.rx]="s.attrs['rx'] ?? 0" /> }
+      @case ('circle') { <circle [attr.cx]="s.attrs['cx']" [attr.cy]="s.attrs['cy']" [attr.r]="s.attrs['r']" [attr.fill]="s.attrs['fill'] ?? 'none'"
+        [attr.stroke]="s.attrs['stroke'] ?? null" [attr.stroke-width]="s.attrs['sw'] ?? null" [attr.opacity]="s.attrs['o'] ?? 1" /> }
+      @case ('path') { <path [attr.d]="s.attrs['d']" [attr.fill]="s.attrs['fill'] ?? 'none'" [attr.stroke]="s.attrs['stroke'] ?? null"
+        [attr.stroke-width]="s.attrs['sw'] ?? null" [attr.opacity]="s.attrs['o'] ?? 1" stroke-linecap="round" /> }
+    }
+  }
+</svg>

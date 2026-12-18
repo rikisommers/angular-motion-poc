@@ -1,0 +1,5 @@
+:host { display: block; }
+.cols { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; }
+.contact { font-size: 15px; color: var(--kit-muted); }
+.contact a { color: var(--kit-fg); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 860px) { .cols { grid-template-columns: 1fr; gap: 32px; } }

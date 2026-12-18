@@ -1,0 +1,5 @@
+:host { display: inline-block; }
+button { position: relative; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--kit-border); background: transparent;
+  color: var(--kit-fg); cursor: pointer; display: grid; place-items: center; transition: border-color .2s; }
+button:hover { border-color: var(--kit-border-strong); }
+svg { position: absolute; width: 17px; height: 17px; }

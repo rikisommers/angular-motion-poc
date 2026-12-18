@@ -1,0 +1,21 @@
+<div class="stage" motionPan="x" (pan)="onPan($event)" (panEnd)="onPanEnd($event)">
+  <div class="frame" [motionLayoutId]="'photo-' + photo().id" [layoutTransition]="grow">
+    <div #slide class="slide" [style.translate]="drag() ? drag() + 'px 0' : null"><album-photo [photo]="photo()" /></div>
+  </div>
+</div>
+<aside>
+  <span class="pos">{{ index() + 1 }} of {{ total() }} · {{ photo().place }}</span>
+  <h2>{{ photo().title }}</h2>
+  <dl>
+    <dt>Where</dt><dd>{{ photo().where }}</dd>
+    <dt>Taken</dt><dd>{{ photo().date }}</dd>
+    <dt>Camera</dt><dd>{{ photo().camera }}</dd>
+  </dl>
+  <div class="row">
+    <button type="button" aria-label="Previous photo" (click)="step.emit(-1)">←</button>
+    <button type="button" aria-label="Next photo" (click)="step.emit(1)">→</button>
+    <button type="button" [attr.aria-pressed]="fav()" (click)="toggleFav.emit()">{{ fav() ? '♥ Favourite' : '♡ Favourite' }}</button>
+  </div>
+  <span class="keys">← → or swipe to browse · Esc to close</span>
+</aside>
+<button #closeBtn class="close" type="button" aria-label="Close" (click)="closed.emit()">×</button>

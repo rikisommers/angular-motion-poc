@@ -1,0 +1,19 @@
+<section kitSection id="pricing">
+  <kit-section-header [title]="heading()" [subtitle]="subtitle()" align="center">
+    <kit-segmented [options]="periods" [(value)]="period" label="Billing period" />
+  </kit-section-header>
+
+  <div class="cards" kitRevealGroup [transition]="{ staggerChildren: 0.1 }">
+    @for (t of tiers(); track t.name) {
+      <div kitCard pad="lg" class="card" [featured]="!!t.featured" kitReveal [initial]="{ opacity: 0, y: 24 }">
+        @if (t.featured) { <kit-badge>Most popular</kit-badge> }
+        <span class="name">{{ t.name }}</span>
+        <p class="blurb">{{ t.blurb }}</p>
+        <div class="price"><b><kit-number-ticker [value]="period() === 'yearly' ? t.yearly : t.monthly" prefix="$" [duration]="0.6" [from]="t.monthly" /></b><span>/ month</span></div>
+        <p class="billed">{{ t.monthly === 0 ? 'Free forever' : period() === 'yearly' ? '$' + t.yearly * 12 + ' billed yearly' : 'Billed monthly' }}</p>
+        <a [kitButton]="t.featured ? 'accent' : 'secondary'" href="#">{{ t.cta }}</a>
+        <kit-check-list [items]="t.features" />
+      </div>
+    }
+  </div>
+</section>

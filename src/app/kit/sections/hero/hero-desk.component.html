@@ -1,0 +1,31 @@
+<div class="desk" #desk>
+  <div class="intro">
+    <span class="hi" kitReveal>{{ hello() }}</span>
+    <h1><kit-split-text [text]="headline()" by="words" [stagger]="0.05" [delay]="0.1" /></h1>
+    <p class="sub" kitReveal [transition]="{ duration: 0.8, ease: ease, delay: 0.4 }">{{ sub() }}</p>
+    <div class="ctas" kitReveal [transition]="{ duration: 0.8, ease: ease, delay: 0.5 }">
+      <a kitButton="primary" size="lg" href="#work" motionMagnetic>{{ primaryCta() }}</a>
+      <a kitButton="secondary" size="lg" href="#contact" [motionMagnetic]="0.2">{{ secondaryCta() }}</a>
+    </div>
+  </div>
+
+  @for (it of items(); track $index; let i = $index) {
+    <div class="item" [class.wide]="it.wide" [style.left.%]="it.x" [style.top.%]="it.y" [style.translate]="'-' + it.x + '% -' + it.y + '%'" [style.zIndex]="z()[i]" [style.--r]="it.r + 'deg'"
+      motionDrag dragConstraints="parent" [dragElastic]="0.2" [attr.aria-label]="it.title || it.kind" role="img"
+      (pointerenter)="over.set(true)" (pointerleave)="over.set(false)" (dragStart)="lift(i)" (dragEnd)="moved.set(true)">
+      <div class="thing" [class]="it.kind" [style.--tone]="it.tone">
+        @switch (it.kind) {
+          @case ('photo') { <div class="img"></div><span>{{ it.title }}</span> }
+          @case ('note') { <b>{{ it.title }}</b>{{ it.text }} }
+          @case ('card') { <strong>{{ it.title }}</strong><span>{{ it.text }}</span><em>{{ email() }}</em> }
+          @case ('sticker') { {{ it.title }} }
+          @case ('ticket') { <div>ADMIT ONE<b>{{ it.title }}</b>{{ it.text }}</div><div>№ 0412</div> }
+        }
+      </div>
+    </div>
+  }
+
+  <span class="label" aria-hidden="true" [motionFollowPointer]="desk" [followHide]="false"
+    [followTransition]="{ type: 'spring', stiffness: 600, damping: 40 }"><span [class.off]="!over()">{{ dragging() ? 'wheee' : 'drag me' }}</span></span>
+  <button type="button" class="tidy" (click)="tidy()" [disabled]="!moved()">Tidy up</button>
+</div>

@@ -1,0 +1,17 @@
+<div class="media">
+  <a class="art" #art [routerLink]="link()" [queryParams]="{ glaze: glaze() }" (click)="onOpen($event)">
+    <shop-art [shape]="product().shape" [color]="color()" [label]="product().name + ', $' + product().price + ', ' + glaze()" />
+    @if (product().isNew) { <kit-badge>New</kit-badge> }
+  </a>
+  <button class="add" type="button" (click)="onAdd()" [attr.aria-label]="'Add ' + product().name + ' in ' + glaze() + ' to cart'">+ Add</button>
+</div>
+<!-- Same destination for pointer users; the image link above is the one in the tab order -->
+<a class="row" tabindex="-1" aria-hidden="true" [routerLink]="link()" [queryParams]="{ glaze: glaze() }" (click)="onOpen($event)">
+  <b>{{ product().name }}</b><span class="price">${{ product().price }}</span>
+</a>
+<div class="dots" role="group" [attr.aria-label]="product().name + ' glazes'">
+  @for (g of product().glazes; track g.name) {
+    <button type="button" class="dot" [class.on]="g.name === glaze()" [style.background]="g.color" [attr.aria-label]="g.name"
+      [attr.aria-pressed]="g.name === glaze()" (mouseenter)="pick.set(g.name)" (focus)="pick.set(g.name)" (click)="pick.set(g.name)"></button>
+  }
+</div>

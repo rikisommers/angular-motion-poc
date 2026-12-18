@@ -1,0 +1,20 @@
+:host { display: block; }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 64px; align-items: center; }
+.tally { margin-top: 36px; display: flex; gap: 40px; }
+.tally div { display: grid; gap: 4px; }
+.tally b { font-size: 44px; font-weight: 600; letter-spacing: -0.04em; }
+.tally span { font-size: 13px; color: var(--kit-subtle); }
+.tally .yes b { color: var(--kit-success); }
+.hint { margin-top: 20px; font-size: 13px; color: var(--kit-subtle); }
+.card { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 20px; position: relative;
+  background: var(--kit-surface); border: 1px solid var(--kit-border-strong); box-shadow: var(--kit-shadow); overflow: hidden; }
+.tool { font-family: var(--kit-font-mono); font-size: 12px; color: var(--kit-subtle); }
+.card h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; }
+.card p { font-size: 14px; line-height: 1.55; color: var(--kit-muted); }
+.diff { margin-top: auto; padding: 12px; border-radius: 12px; background: var(--kit-bg); font-family: var(--kit-font-mono); font-size: 12px; line-height: 1.6;
+  white-space: pre; overflow: hidden; color: var(--kit-muted); }
+.stamp { opacity: 0; position: absolute; top: 22px; padding: 4px 10px; border-radius: 8px; border: 2px solid; font-weight: 800; font-size: 14px; letter-spacing: .08em; }
+.stamp.ok { right: 20px; color: var(--kit-success); transform: rotate(8deg); }
+.stamp.no { right: 20px; color: var(--kit-danger); transform: rotate(-8deg); }
+.done { text-align: center; color: var(--kit-muted); font-size: 15px; }
+@media (max-width: 900px) { .wrap { grid-template-columns: 1fr; gap: 40px; } }

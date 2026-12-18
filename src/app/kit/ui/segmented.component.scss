@@ -1,0 +1,7 @@
+:host { position: relative; display: inline-grid; grid-template-columns: repeat(var(--n), 1fr); padding: 4px; border-radius: 999px;
+  border: 1px solid var(--kit-border); background: var(--kit-surface); }
+button { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 18px;
+  border: 0; background: transparent; cursor: pointer; font-size: 14px; color: var(--kit-muted); transition: color .2s; white-space: nowrap; border-radius: 999px; }
+button[aria-checked='true'] { color: var(--kit-bg); }
+.thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--n)); border-radius: 999px; background: var(--kit-fg); }
+.badge { font-size: 11px; padding: 2px 6px; border-radius: 999px; background: var(--kit-accent); color: var(--kit-accent-fg); font-weight: 600; }

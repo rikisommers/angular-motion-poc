@@ -1,0 +1,94 @@
+<div class="page" kitPage="dark">
+  <board-sidebar />
+
+  <div class="main">
+    <header class="top">
+      <div>
+        <p class="crumbs">Product / Sprints</p>
+        <h1>Sprint 14</h1>
+      </div>
+      <div class="meter">
+        <div class="track" role="progressbar" aria-label="Sprint progress" [attr.aria-valuenow]="progress()"><span [style.width.%]="progress()"></span></div>
+        <kit-number-ticker [value]="progress()" suffix="% done" [duration]="0.6" />
+      </div>
+      <div class="people" aria-label="Team">
+        @for (p of people; track p.name) { <kit-avatar [name]="p.name" [color]="p.color" [size]="30" /> }
+      </div>
+      <div class="actions">
+        <kit-theme-toggle />
+        <a kitButton="primary" size="sm" href="#" [motionMagnetic]="0.2">Share</a>
+      </div>
+    </header>
+
+    <div class="toolbar" role="group" aria-label="Filter by label">
+      <button type="button" class="chip" [attr.aria-pressed]="!filter()" (click)="filter.set(null)">All</button>
+      @for (l of labelKeys; track l) {
+        <button type="button" class="chip" [attr.aria-pressed]="filter() === l" (click)="filter.set(filter() === l ? null : l)">
+          <i [style.background]="labels[l].color"></i>{{ labels[l].name }}
+        </button>
+      }
+      <p class="hint">Drag cards · <kbd>Alt</kbd> + arrows to move · <kbd>Enter</kbd> to open</p>
+    </div>
+
+    <div class="board" #boardEl [class.lifting]="lift()">
+      @for (c of columns; track c.id) {
+        <section class="col" [attr.aria-label]="c.title">
+          <header class="col-head">
+            <i [style.background]="c.tone"></i>{{ c.title }}
+            <span class="tally" [class.over]="over(c.id)"><kit-number-ticker [value]="board()[c.id].length" [duration]="0.4" /></span>
+            @if (c.limit) { <span class="limit">limit {{ c.limit }}</span> }
+          </header>
+          <div class="cards" [attr.data-col]="c.id">
+            @for (id of board()[c.id]; track id) {
+              @let t = tasks()[id];
+              <article #card class="card" tabindex="0" [attr.data-id]="id" [class.ghost]="lift()?.id === id" [class.dim]="dimmed(t)"
+                [class.is-done]="c.id === 'done'" [attr.aria-label]="t.title + ', ' + labels[t.label].name + ', ' + c.title"
+                motionPan [panDisabled]="coarse()" (panStart)="pickUp(id, $event, card)" (click)="open(id)" (keydown)="onKey($event, id)"
+                motionLayout="position" [motionLayoutId]="'card-' + id" [layoutTransition]="flip">
+                <ng-container *ngTemplateOutlet="body; context: { $implicit: t, done: c.id === 'done' }" />
+                @if (coarse()) {
+                  <span class="grip" aria-hidden="true" motionPan (panStart)="pickUp(id, $event, card)">⠿</span>
+                }
+              </article>
+            }
+          </div>
+          @if (adding() === c.id) {
+            <div class="new" motionone [initial]="{ opacity: 0, y: -6 }" [animate]="{ opacity: 1, y: 0 }" [transition]="{ duration: 0.2 }">
+              <textarea #draft placeholder="What needs doing?" aria-label="New card title" (keydown.enter)="add(c.id, draft, $event)"
+                (keydown.escape)="adding.set(null); $event.stopPropagation()" (blur)="!draft.value.trim() && adding.set(null)"></textarea>
+              <p>Enter to add · Esc to cancel</p>
+            </div>
+          } @else {
+            <button type="button" class="add" (click)="startAdd(c.id)">＋ Add a card</button>
+          }
+        </section>
+      }
+    </div>
+  </div>
+
+  @if (lift(); as l) {
+    <div class="lift" #liftEl aria-hidden="true" [style.left.px]="l.left" [style.top.px]="l.top" [style.width.px]="l.w" [style.height.px]="l.h">
+      <div class="card" [class.is-done]="colOf(l.id) === 'done'">
+        <ng-container *ngTemplateOutlet="body; context: { $implicit: tasks()[l.id], done: colOf(l.id) === 'done' }" />
+      </div>
+    </div>
+  }
+  <p class="kit-sr" aria-live="polite">{{ said() }}</p>
+
+  <board-details [(open)]="drawer" [task]="openTask()" [column]="openId() ? colOf(openId()!) : null"
+    (move)="moveTo(openId()!, $event)" (toggle)="toggle(openId()!, $event)" />
+</div>
+
+<ng-template #body let-t let-done="done">
+  <span class="label"><i [style.background]="label(t).color"></i>{{ label(t).name }}</span>
+  @if (done) {
+    <span class="tick" aria-hidden="true" motionone [initial]="{ scale: 0 }" [animate]="{ scale: 1 }" [transition]="{ type: 'spring', stiffness: 600, damping: 18 }">✓</span>
+  }
+  <h3>{{ t.title }}</h3>
+  <div class="meta">
+    @if (t.due) { <span>◷ {{ t.due }}</span> }
+    @if (t.checklist?.length) { <span>☑ {{ doneCount(t) }}/{{ t.checklist.length }}</span> }
+    @if (t.comments) { <span>💬 {{ t.comments }}</span> }
+    <kit-avatar [name]="person(t.who).name" [color]="person(t.who).color" [size]="22" />
+  </div>
+</ng-template>

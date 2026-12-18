@@ -1,0 +1,12 @@
+:host { display: block; border-bottom: 1px solid var(--kit-border); }
+h3 { margin: 0; font-size: inherit; font-weight: inherit; }
+button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 0; background: transparent; border: 0;
+  cursor: pointer; text-align: left; font-size: 17px; font-weight: 500; color: var(--kit-fg); }
+.icon { position: relative; flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--kit-border-strong); display: grid; place-items: center; }
+.icon i { position: absolute; width: 10px; height: 1.5px; background: currentColor; border-radius: 1px; }
+.icon i + i { transform: rotate(90deg); }
+.panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.22, 1, .36, 1); }
+.panel.open { grid-template-rows: 1fr; }
+.panel > div { overflow: hidden; }
+.body { padding: 0 48px 24px 0; color: var(--kit-muted); font-size: 15px; line-height: 1.65; }
+@media (prefers-reduced-motion: reduce) { .panel { transition: none; } }

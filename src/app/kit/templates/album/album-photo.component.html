@@ -1,0 +1,11 @@
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient [attr.id]="'sky-' + photo().id" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" [attr.stop-color]="sky()[0]" /><stop offset="1" [attr.stop-color]="sky()[1]" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" [attr.fill]="'url(#sky-' + photo().id + ')'" />
+  @for (s of stars(); track $index) { <circle [attr.cx]="s[0]" [attr.cy]="s[1]" [attr.r]="s[2]" fill="#fff" opacity=".8" /> }
+  <circle [attr.cx]="sun()[0]" [attr.cy]="sun()[1]" [attr.r]="sun()[2]" [attr.fill]="sky()[4]" [attr.opacity]="photo().light === 'day' ? .9 : 1" />
+  @for (p of paths(); track $index) { <path [attr.d]="p.d" [attr.fill]="p.fill" [attr.opacity]="p.o" /> }
+</svg>

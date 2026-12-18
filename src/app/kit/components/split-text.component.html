@@ -1,0 +1,16 @@
+<span class="kit-sr">{{ text() }}</span>
+<span aria-hidden="true" motionone
+  [runInView]="trigger() === 'inView' ? 'once' : undefined"
+  [initial]="{}" [animate]="{}"
+  [transition]="orchestration()">
+  @for (word of pieces(); track $index; let last = $last) {
+    @if (by() === 'chars') {
+      <span class="w">@for (ch of word.letters; track $index) {<span [class.m]="mask()"><span class="p" motionone
+        [initial]="from()" [animate]="to" [transition]="spring()">{{ ch }}</span></span>}</span>
+    } @else {
+      <span [class.m]="mask()" [class.w]="!mask()"><span class="p" motionone
+        [initial]="from()" [animate]="to" [transition]="spring()">{{ word.text }}</span></span>
+    }
+    @if (!last) { {{ ' ' }} }
+  }
+</span>

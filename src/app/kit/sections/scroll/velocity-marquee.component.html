@@ -1,0 +1,8 @@
+<div class="lean" [style.transform]="'skewX(' + skew() + 'deg)'">
+  <kit-marquee class="row" [items]="words()" [duration]="duration()" [pauseOnHover]="false">
+    <ng-template let-w><span>{{ w }}<i>✦</i></span></ng-template>
+  </kit-marquee>
+  <kit-marquee class="row" [items]="words()" [duration]="duration() * 1.2" [reverse]="true" [pauseOnHover]="false" aria-hidden="true">
+    <ng-template let-w><span>{{ w }}<i>✦</i></span></ng-template>
+  </kit-marquee>
+</div>

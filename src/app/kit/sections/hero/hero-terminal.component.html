@@ -1,0 +1,14 @@
+<div class="inner" kitRevealGroup runInView="never" [transition]="{ staggerChildren: 0.1 }">
+  <h1 kitReveal>{{ headline() }}<br><kit-gradient-text [highlight]="'var(--kit-accent-ink)'">{{ highlight() }}</kit-gradient-text></h1>
+  <p class="sub" kitReveal>{{ sub() }}</p>
+  <div class="term" data-kit-theme="dark" kitReveal [initial]="{ opacity: 0, y: 24, scale: 0.98 }" [animate]="{ opacity: 1, y: 0, scale: 1 }">
+    <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>~/acme</span></div>
+    <pre><span class="line"><span class="p">$ </span><span class="cmd"><kit-typewriter [words]="[command()]" [loop]="false" [speed]="45" /></span></span><span
+      motionone [initial]="{}" [animate]="{}" [transition]="{ staggerChildren: 0.28, delayChildren: 1.6 }">@for (l of output(); track $index) {<span class="line" motionone
+        [initial]="{ opacity: 0, x: -6 }" [animate]="{ opacity: 1, x: 0 }" [transition]="{ duration: 0.3 }"><span [class]="l.tone">{{ l.mark }}</span> {{ l.text }}</span>}</span></pre>
+  </div>
+  <div class="ctas" kitReveal>
+    <a kitButton="primary" href="#">{{ cta() }}</a>
+    <a kitButton="secondary" class="mono" href="#">{{ install() }}</a>
+  </div>
+</div>

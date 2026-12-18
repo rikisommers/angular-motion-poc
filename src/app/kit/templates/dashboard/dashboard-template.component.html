@@ -1,0 +1,131 @@
+<div class="page" kitPage="dark" [style.--project]="project().colour">
+  <aside [class.collapsed]="collapsed()" motionone [initial]="{ width: 240 }" [animate]="{ width: collapsed() ? 64 : 240 }" [transition]="spring">
+    <div class="brand">
+      <kit-brand class="label" name="Pulse" />
+      <button class="fold" type="button" (click)="collapsed.set(!collapsed())"
+        [attr.aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'" [attr.aria-expanded]="!collapsed()">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12.5 5 7.5 10l5 5" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="group" role="group" aria-label="Project">
+      <h2>Projects</h2>
+      @for (p of projects; track p.id) {
+        <button class="row" type="button" [attr.aria-pressed]="project().id === p.id" (click)="projectId.set(p.id)" [attr.title]="p.name">
+          @if (project().id === p.id) { <i class="pill" motionLayoutId="pulse-project" [layoutTransition]="spring"></i> }
+          <span class="swatch" [style.background]="p.colour" aria-hidden="true">{{ p.name[0] }}</span>
+          <span class="label">{{ p.name }}</span>
+        </button>
+      }
+    </div>
+
+    <nav class="group nav" aria-label="Sections">
+      <h2>Workspace</h2>
+      @for (n of nav; track n.label) {
+        <a class="row" href="#" [attr.aria-current]="n.label === 'Overview' ? 'page' : null" [attr.title]="n.label">
+          @if (n.label === 'Overview') { <i class="pill"></i> }
+          <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path [attr.d]="n.icon" />
+          </svg>
+          <span class="label">{{ n.label }}</span>
+        </a>
+      }
+    </nav>
+    <span class="spacer"></span>
+  </aside>
+
+  <main>
+    <header>
+      <div class="title">
+        <div class="title-stage">
+          <h1 *motionKey="project().id; mode: 'wait'" motionone [initial]="{ opacity: 0, y: 8 }" [animate]="{ opacity: 1, y: 0 }"
+            [exit]="{ opacity: 0, y: -8 }" [transition]="{ duration: 0.2 }">{{ project().name }}</h1>
+        </div>
+        <p class="sub">Overview · last {{ rangeLabel() }}</p>
+      </div>
+      <kit-segmented [options]="ranges" [(value)]="range" label="Range" />
+      <kit-theme-toggle />
+    </header>
+
+    <section class="kpis" aria-label="Key numbers">
+      @for (k of kpis(); track k.metric; let i = $index) {
+        <button class="kpi" type="button" [attr.aria-pressed]="metric() === k.metric" (click)="metric.set(k.metric)"
+          motionone [initial]="{ opacity: 0, y: 12 }" [animate]="{ opacity: 1, y: 0 }" [transition]="{ duration: 0.5, delay: i * 0.06 }">
+          @if (metric() === k.metric) { <i class="selected" motionLayoutId="pulse-kpi" [layoutTransition]="spring"></i> }
+          <span class="kpi-label">{{ k.label }}</span>
+          <span class="kpi-value">{{ counters[k.metric]() }}</span>
+          <span class="delta-stage">
+            <span *motionKey="deltaText(k.delta); let d" class="delta" [class.up]="k.delta >= 0" [class.down]="k.delta < 0"
+              motionone [initial]="{ y: 22 }" [animate]="{ y: 0 }" [exit]="{ y: -22 }" [transition]="spring">
+              {{ d }}
+            </span>
+          </span>
+        </button>
+      }
+    </section>
+
+    <div class="cards">
+      <section class="card wide">
+        <div class="card-head"><h2>{{ metricLabel() }}</h2><small>Click a number above to chart it</small></div>
+        <pulse-chart [values]="data().series[metric()]" [labels]="data().labels" [colour]="project().colour"
+          [format]="chartFormat()" [name]="metricLabel()" />
+      </section>
+
+      <section class="card"><pulse-feed /></section>
+
+      <section class="card">
+        <div class="card-head"><h2>Channels</h2><small>Share of visitors</small></div>
+        <div class="bars">
+          @for (c of channels(); track c.name) {
+            <div class="bar-row" motionLayout="position" [layoutTransition]="spring">
+              <span>{{ c.name }}</span>
+              <div class="track"><div class="fill" motionone [initial]="{ width: '0%' }" [animate]="{ width: (c.share / topShare()) * 100 + '%' }" [transition]="spring"></div></div>
+              <span class="num">{{ c.share }}%</span>
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Top pages</h2>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Page</th>
+              <th scope="col"><button class="sort" type="button" [attr.aria-pressed]="sortBy() === 'views'" (click)="sortBy.set('views')">Views</button></th>
+              <th scope="col"><button class="sort" type="button" [attr.aria-pressed]="sortBy() === 'change'" (click)="sortBy.set('change')">Change</button></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of pages(); track r.path) {
+              <tr motionLayout="position" [layoutTransition]="spring">
+                <td [attr.title]="r.path">{{ r.path }}</td>
+                <td>{{ fmt('visitors', r.views, true) }}</td>
+                <td [style.color]="r.change >= 0 ? 'var(--kit-success)' : 'var(--kit-danger)'">
+                  {{ r.change >= 0 ? '+' : '' }}{{ r.change }}%
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card goal">
+        <div class="card-head" style="align-self: stretch"><h2>Revenue goal</h2><small>{{ rangeLabel() }}</small></div>
+        <div class="dial">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="var(--kit-surface-2)" stroke-width="10" />
+            <circle cx="60" cy="60" r="52" fill="none" [attr.stroke]="project().colour" stroke-width="10" stroke-linecap="round"
+              motionone [initial]="{ pathLength: 0 }" [animate]="{ pathLength: data().goal }" [transition]="{ type: 'spring', stiffness: 80, damping: 18 }" />
+          </svg>
+          <div><b>{{ goalText() }}</b><small>of target</small></div>
+        </div>
+        <p>{{ data().goal >= 1 ? 'Target met. Nice.' : 'On track to hit target before the period ends.' }}</p>
+      </section>
+    </div>
+  </main>
+</div>

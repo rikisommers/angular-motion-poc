@@ -1,0 +1,44 @@
+<kit-cursor-glow [size]="640" />
+<div class="inner" #hero>
+  <div class="copy">
+    <span class="kicker" kitReveal>{{ kicker() }}</span>
+    <h1><kit-split-text [text]="headline()" by="words" [stagger]="0.06" [delay]="0.1" /></h1>
+    <p class="sub" kitReveal [transition]="{ duration: 0.8, ease: ease, delay: 0.45 }">{{ sub() }}</p>
+    <div class="ctas" kitReveal [transition]="{ duration: 0.8, ease: ease, delay: 0.55 }">
+      <a kitButton="accent" size="lg" href="#" motionMagnetic>{{ primaryCta() }}</a>
+      <a kitButton="secondary" size="lg" href="#how" [motionMagnetic]="0.2">{{ secondaryCta() }}</a>
+    </div>
+    <p class="rating" kitReveal [transition]="{ duration: 0.8, ease: ease, delay: 0.65 }"><b aria-hidden="true">★★★★★</b>{{ rating() }}</p>
+  </div>
+
+  <div class="stage">
+    <div [motionScroll]="{ y: [0, 140], rotate: [0, -8] }" [scrollTarget]="hero" [scrollOffset]="out">
+      <kit-phone [width]="300" kitReveal [initial]="{ opacity: 0, y: 60 }" [transition]="{ duration: 1, ease: ease, delay: 0.25 }">
+        <div class="app">
+          <div class="top">
+            <span aria-hidden="true">✕</span>
+            <div class="bar" role="progressbar" aria-label="Cards learned" [attr.aria-valuenow]="learned()" [attr.aria-valuemax]="goal()">
+              <span [style.width.%]="learned() / goal() * 100"></span>
+            </div>
+            <span>{{ learned() }}/{{ goal() }}</span>
+          </div>
+          <kit-swipe-stack [items]="cards()" leftLabel="Again" rightLabel="Got it" [width]="268" [height]="340" (swiped)="onSwipe($event)">
+            <ng-template let-c>
+              <div class="card">
+                <span class="lang">{{ c.lang }}</span>
+                <span class="stamp ok" data-swipe="right">GOT IT</span>
+                <span class="stamp no" data-swipe="left">AGAIN</span>
+                <span class="word">{{ c.word }}</span>
+                <span class="say">{{ c.say }}</span>
+                <span class="means">{{ c.means }}</span>
+              </div>
+            </ng-template>
+          </kit-swipe-stack>
+        </div>
+      </kit-phone>
+    </div>
+    <span class="chip c1" aria-hidden="true" [motionScroll]="{ y: [0, -140] }" [scrollTarget]="hero" [scrollOffset]="out">🔥 12 <small>day streak</small></span>
+    <span class="chip c2" aria-hidden="true" [motionScroll]="{ y: [0, -60] }" [scrollTarget]="hero" [scrollOffset]="out">+20 XP <small>today</small></span>
+    <span class="chip c3" aria-hidden="true" [motionScroll]="{ y: [0, -220] }" [scrollTarget]="hero" [scrollOffset]="out">🎧 <small>Listening unlocked</small></span>
+  </div>
+</div>

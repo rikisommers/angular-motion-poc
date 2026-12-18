@@ -1,0 +1,6 @@
+:host { display: block; padding: 72px 0; overflow: hidden; border-block: 1px solid var(--kit-border); }
+.lean { transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.row + .row { margin-top: 8px; }
+span { font-size: clamp(48px, 9vw, 128px); font-weight: 650; letter-spacing: -0.05em; line-height: 1.05; white-space: nowrap; }
+.row:nth-child(2) span { color: transparent; -webkit-text-stroke: 1px var(--kit-border-strong); }
+i { font-style: normal; color: var(--kit-accent-ink); padding: 0 0.3em; }

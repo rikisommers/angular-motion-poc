@@ -1,0 +1,7 @@
+@for (o of options(); track o) {
+  <button type="button" class="chip" role="radio" [class.on]="value() === o" [attr.aria-checked]="value() === o" (click)="value.set(o)">
+    <span class="fill" aria-hidden="true" motionone [initial]="value() === o ? on : off" [animate]="value() === o ? on : off"
+      [transition]="{ type: 'spring', stiffness: 400, damping: 30 }"></span>
+    {{ o }}
+  </button>
+}

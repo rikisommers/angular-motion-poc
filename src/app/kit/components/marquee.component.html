@@ -1,0 +1,7 @@
+@for (copy of [0, 1]; track copy) {
+  <div class="track" [attr.aria-hidden]="copy === 1 ? 'true' : null">
+    @for (item of items(); track $index) {
+      <ng-container *ngTemplateOutlet="itemTemplate(); context: { $implicit: item }" />
+    }
+  </div>
+}

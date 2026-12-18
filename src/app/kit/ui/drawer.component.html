@@ -1,0 +1,8 @@
+<div *motionIf="open()">
+  <div class="scrim" motionone [initial]="{ opacity: 0 }" [animate]="{ opacity: 1 }" [exit]="{ opacity: 0, transition: out }"
+    [transition]="{ duration: 0.3 }" (click)="open.set(false)"></div>
+  <aside class="panel" #panel role="dialog" aria-modal="true" tabindex="-1" [attr.aria-label]="label()" [attr.data-side]="side()"
+    motionone [initial]="{ x: from() }" [animate]="{ x: '0%' }" [exit]="{ x: from(), transition: out }" [transition]="slide">
+    <ng-content />
+  </aside>
+</div>

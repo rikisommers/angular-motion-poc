@@ -1,0 +1,18 @@
+<div class="head">
+  <h2>Live</h2>
+  <button class="toggle" type="button" [attr.aria-pressed]="live()" (click)="live.set(!live())">
+    <i motionone [animate]="live() ? { opacity: [1, 0.25, 1] } : { opacity: 1 }" [transition]="{ duration: 1.4, repeat: live() }"></i>
+    {{ live() ? 'Live' : 'Paused' }}
+  </button>
+</div>
+<div class="list" aria-live="polite">
+  @for (e of events(); track e.id) {
+    <div *motionIf="!gone().has(e.id); mode: 'popLayout'" motionLayout="position" [layoutTransition]="spring">
+      <div class="event" motionone [initial]="{ opacity: 0, y: -16, scale: 0.96 }" [animate]="{ opacity: 1, y: 0, scale: 1 }"
+        [exit]="{ opacity: 0, x: 24 }" [transition]="spring">
+        <span class="kind" [class]="e.kind" aria-hidden="true">{{ e.kind === 'signup' ? '＋' : e.kind === 'upgrade' ? '★' : '→' }}</span>
+        <p>{{ e.text }}<small>{{ e.detail }}</small></p>
+      </div>
+    </div>
+  }
+</div>

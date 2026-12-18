@@ -1,0 +1,26 @@
+<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient [attr.id]="id + 'g'" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" [style.stop-color]="'color-mix(in srgb, ' + color() + ', #fff 28%)'" />
+      <stop offset=".45" [style.stop-color]="color()" />
+      <stop offset="1" [style.stop-color]="'color-mix(in srgb, ' + color() + ', #000 34%)'" />
+    </linearGradient>
+  </defs>
+  <ellipse cx="200" [attr.cy]="shape() === 'plate' ? 392 : 412" [attr.rx]="shape() === 'plate' ? 140 : 100" ry="12" fill="#000" opacity=".12" />
+  @if (shape() === 'mug') {
+    <path d="M268 285c52 0 52 90 0 90" fill="none" [style.stroke]="color()" stroke-width="18" stroke-linecap="round" />
+  }
+  @if (shape() === 'pitcher') {
+    <path d="M254 245c52 0 52 100 6 110" fill="none" [style.stroke]="color()" stroke-width="16" stroke-linecap="round" />
+    <path d="M146 200l-24-14 16 30z" [style.fill]="'url(#' + id + 'g)'" />
+  }
+  <path [attr.d]="body()" [style.fill]="'url(#' + id + 'g)'" />
+  @if (shape() === 'jar') {
+    <path d="M148 192c0-26 104-26 104 0z" [style.fill]="'url(#' + id + 'g)'" />
+    <ellipse cx="200" cy="166" rx="12" ry="9" [style.fill]="color()" />
+  }
+  @if (rim(); as r) {
+    <ellipse [attr.cx]="r.cx" [attr.cy]="r.cy" [attr.rx]="r.rx" [attr.ry]="r.ry"
+      [style.fill]="'color-mix(in srgb, ' + color() + ', #000 ' + (shape() === 'plate' ? 8 : 45) + '%)'" />
+  }
+</svg>

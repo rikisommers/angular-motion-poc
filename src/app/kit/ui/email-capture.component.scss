@@ -1,0 +1,11 @@
+:host { display: block; max-width: 440px; }
+.slot { display: grid; min-height: 56px; }
+.slot > * { grid-area: 1 / 1; }
+form { display: flex; gap: 8px; padding: 6px; border-radius: 999px; border: 1px solid var(--kit-border-strong); background: var(--kit-surface); }
+form:focus-within { border-color: var(--kit-fg); }
+input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; padding: 0 14px; font-size: 15px; color: var(--kit-fg); }
+input::placeholder { color: var(--kit-subtle); }
+button { height: 42px; }
+.done { display: flex; align-items: center; gap: 10px; min-height: 56px; font-weight: 500; }
+.check { width: 28px; height: 28px; border-radius: 50%; background: var(--kit-accent); color: var(--kit-accent-fg); display: grid; place-items: center; flex-shrink: 0; }
+.note { margin-top: 12px; font-size: 13px; color: var(--kit-subtle); }

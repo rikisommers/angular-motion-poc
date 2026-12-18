@@ -1,0 +1,11 @@
+:host { display: block; }
+.panel { position: relative; overflow: hidden; border-radius: 28px; padding: 88px 48px; text-align: center;
+  --kit-fg: var(--kit-accent-fg); --kit-bg: var(--kit-accent); --kit-border-strong: color-mix(in srgb, var(--kit-accent-fg) 30%, transparent);
+  --kit-surface-2: color-mix(in srgb, var(--kit-accent-fg) 8%, transparent);
+  background: var(--kit-bg); color: var(--kit-fg); }
+.rings { position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background: repeating-radial-gradient(circle at 50% 120%, transparent 0 46px, color-mix(in srgb, var(--kit-fg) 10%, transparent) 46px 47px); }
+h2 { position: relative; font-size: clamp(36px, 6vw, 72px); line-height: 1; letter-spacing: -0.045em; font-weight: 600; max-width: 14ch; margin: 0 auto; }
+p { position: relative; margin: 20px auto 0; max-width: 440px; font-size: 17px; line-height: 1.5; opacity: .75; }
+.ctas { position: relative; margin-top: 36px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+@media (max-width: 600px) { .panel { padding: 64px 24px; border-radius: 20px; } }

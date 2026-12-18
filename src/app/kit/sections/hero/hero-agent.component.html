@@ -1,0 +1,16 @@
+<div class="grid-bg" aria-hidden="true"></div>
+<kit-cursor-glow />
+<div class="inner">
+  <div class="copy">
+    <a class="pill" href="#" kitReveal><kit-badge>New</kit-badge> {{ announcement() }} <span aria-hidden="true">→</span></a>
+    <h1><kit-split-text [text]="headline()" by="words" [stagger]="0.06" [delay]="0.1" /></h1>
+    <p class="sub" kitReveal [transition]="{ duration: 0.8, ease: ease, delay: 0.45 }">{{ sub() }}</p>
+    <div class="ctas" kitReveal [transition]="{ duration: 0.8, ease: ease, delay: 0.55 }">
+      <a kitButton="accent" size="lg" href="#" motionMagnetic>{{ primaryCta() }}</a>
+      <a kitButton="secondary" size="lg" href="#" [motionMagnetic]="0.2">{{ secondaryCta() }}</a>
+    </div>
+    @if (note()) { <p class="note" kitReveal [transition]="{ duration: 0.8, ease: ease, delay: 0.65 }">{{ note() }}</p> }
+  </div>
+  <kit-chat-demo kitReveal [initial]="{ opacity: 0, y: 32 }" [transition]="{ duration: 1, ease: ease, delay: 0.3 }"
+    [title]="agent()" [script]="script()" />
+</div>

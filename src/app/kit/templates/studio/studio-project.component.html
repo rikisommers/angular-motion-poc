@@ -1,0 +1,46 @@
+@for (p of current(); track p.slug) {
+  <article kitSection width="wide" space="lg">
+    <header class="head">
+      <h1><kit-split-text [text]="p.title" by="chars" [stagger]="0.035" [delay]="0.4" /></h1>
+      <dl kitReveal [initial]="{ opacity: 0 }" [animate]="{ opacity: 1 }" [transition]="{ duration: 0.8, delay: 0.9 }">
+        <dt>Client</dt><dd>{{ p.client }}</dd>
+        <dt>Work</dt><dd>{{ p.discipline }}</dd>
+        <dt>Year</dt><dd>{{ p.year }}</dd>
+      </dl>
+    </header>
+
+    <div class="cover" kitReveal
+      [initial]="{ clipPath: 'inset(40% 8% 40% 8% round 6px)' }" [animate]="{ clipPath: 'inset(0% 0% 0% 0% round 6px)' }"
+      [transition]="{ duration: 1.2, ease: ease, delay: 0.5 }">
+      <studio-art [project]="p" />
+    </div>
+
+    <section class="body" kitRevealGroup>
+      <kit-eyebrow kitReveal><h2 style="font: inherit">The problem</h2></kit-eyebrow>
+      <p class="lead" kitReveal>{{ p.challenge }}</p>
+    </section>
+
+    <section class="body" kitRevealGroup>
+      <kit-eyebrow kitReveal><h2 style="font: inherit">What we did</h2></kit-eyebrow>
+      <div class="steps" kitRevealGroup [transition]="{ staggerChildren: 0.12 }">
+        @for (s of p.approach; track $index) { <p kitReveal>{{ s }}</p> }
+      </div>
+    </section>
+
+    <section class="body" kitRevealGroup>
+      <kit-eyebrow kitReveal><h2 style="font: inherit">Outcome</h2></kit-eyebrow>
+      <p class="lead" kitReveal>{{ p.outcome }}</p>
+    </section>
+
+    <div class="stats" kitRevealGroup>
+      @for (s of p.stats; track s.label) {
+        <div kitReveal>
+          <b><kit-number-ticker [value]="s.value" [decimals]="s.decimals ?? 0" [suffix]="s.suffix" /></b>
+          <span>{{ s.label }}</span>
+        </div>
+      }
+    </div>
+
+    <a class="next" kitArrowLink caption="Next project" [routerLink]="['/templates/studio/work', next().slug]">{{ next().title }}</a>
+  </article>
+}

@@ -1,0 +1,13 @@
+<section kitSection [id]="anchor()">
+  <kit-section-header [eyebrow]="eyebrow()" [title]="title()" [subtitle]="subtitle()" />
+  <kit-drag-carousel kitReveal [items]="items()" [label]="title()" [itemWidth]="340">
+    <ng-template let-u>
+      <article class="card kit-glare" [motionTilt]="5" [tiltScale]="1">
+        <span class="team">{{ u.team }}</span>
+        <h3>{{ u.title }}</h3>
+        <p>{{ u.body }}</p>
+        <div class="stat"><b>{{ u.stat }}</b><span>{{ u.statLabel }}</span></div>
+      </article>
+    </ng-template>
+  </kit-drag-carousel>
+</section>

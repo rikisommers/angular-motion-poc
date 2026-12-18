@@ -11,7 +11,9 @@
   },
   "scripts": {
     "ng": "ng",
+    "prestart": "node scripts/template-code.mjs",
     "start": "ng serve",
+    "prebuild": "node scripts/template-code.mjs",
     "build": "ng build",
     "postbuild": "node scripts/seo-files.mjs",
     "build:lib": "ng build ngx-motion",

@@ -1,0 +1,6 @@
+<span class="sw-ring" aria-hidden="true" motionone [initial]="{ x: index() * 44 }" [animate]="{ x: index() * 44 }"
+  [transition]="{ type: 'spring', stiffness: 420, damping: 30 }"></span>
+@for (o of options(); track o.name; let i = $index) {
+  <button type="button" role="radio" [attr.aria-checked]="i === index()" [attr.aria-label]="o.name" [title]="o.name"
+    [tabindex]="i === index() ? 0 : -1" [style.background]="o.color" (click)="value.set(o.name)"></button>
+}

@@ -1,0 +1,28 @@
+<div class="plot" #plot [style.--line]="colour()" (pointermove)="onMove($event)" (pointerleave)="hover.set(null)">
+  <div class="gridlines" aria-hidden="true">
+    @for (t of ticks(); track $index) { <div><span>{{ t }}</span></div> }
+  </div>
+  <svg [attr.viewBox]="'0 0 ' + w + ' ' + h" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient [attr.id]="gradientId" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0%" [attr.stop-color]="colour()" stop-opacity="0.35" />
+        <stop offset="100%" [attr.stop-color]="colour()" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <path [attr.d]="area()" [attr.fill]="'url(#' + gradientId + ')'" />
+    <path [attr.d]="line()" fill="none" [attr.stroke]="colour()" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+  </svg>
+  <div class="cross" aria-hidden="true" [motionStyle]="{ x: hx }"
+    motionone [initial]="{ opacity: 0 }" [animate]="{ opacity: hover() === null ? 0 : 1 }" [transition]="{ duration: 0.15 }">
+    <div class="dot" [motionStyle]="{ y: hy }"></div>
+  </div>
+  <div class="tip" aria-hidden="true" [class.flip]="(hover() ?? 0) > points / 2" [motionStyle]="{ x: hx, y: hy }"
+    motionone [initial]="{ opacity: 0 }" [animate]="{ opacity: hover() === null ? 0 : 1 }" [transition]="{ duration: 0.15 }">
+    @if (hover() !== null) {
+      <div><b>{{ format()(values()[hover()!]) }}</b><small>{{ labels()[hover()!] }}</small></div>
+    }
+  </div>
+</div>
+<div class="x" aria-hidden="true">
+  @for (l of xLabels(); track $index) { <span>{{ l }}</span> }
+</div>

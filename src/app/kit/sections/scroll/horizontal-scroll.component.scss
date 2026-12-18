@@ -1,0 +1,15 @@
+:host { display: block; }
+.wrap { position: relative; }
+.stage { position: sticky; top: 0; height: 100vh; max-height: 1000px; overflow: hidden; display: flex; flex-direction: column; justify-content: center;
+  gap: 40px; padding: 64px 0 24px; box-sizing: border-box; }
+.head { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
+.track { display: flex; gap: 20px; width: max-content; padding: 0 max(24px, calc((100% - 1132px) / 2)); }
+article { width: min(380px, 78vw); flex-shrink: 0; display: flex; flex-direction: column; border-radius: var(--kit-radius); overflow: hidden;
+  border: 1px solid var(--kit-border); background: var(--kit-surface); }
+.swatch { height: clamp(160px, 28vh, 280px); background: var(--kit-surface-2); }
+.body { padding: 24px; }
+.meta { font-family: var(--kit-font-mono); font-size: 12px; color: var(--kit-subtle); }
+h3 { margin-top: 8px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+p { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--kit-muted); }
+:host(.is-static) .wrap { height: auto !important; }
+:host(.is-static) .stage { position: static; height: auto; max-height: none; overflow-x: auto; }

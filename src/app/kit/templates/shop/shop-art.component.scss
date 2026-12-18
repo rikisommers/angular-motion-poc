@@ -1,0 +1,4 @@
+:host { display: block; width: 100%; height: 100%; background: color-mix(in srgb, var(--glaze) 16%, var(--kit-surface)); transition: background-color .4s; }
+svg { display: block; width: 100%; height: 100%; }
+path, ellipse { transition: fill .4s, stroke .4s; }
+stop { transition: stop-color .4s; }

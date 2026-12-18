@@ -1,0 +1,13 @@
+:host { display: block; }
+.win { overflow: hidden; outline: none; padding: 4px 0 24px; margin: -4px 0 -24px; }
+.track { display: flex; width: max-content; cursor: grab; user-select: none; -webkit-user-select: none; }
+.track.motion-dragging { cursor: grabbing; }
+.slide { flex-shrink: 0; }
+.foot { margin-top: 28px; display: flex; align-items: center; gap: 20px; }
+.bar { flex: 1; height: 2px; background: var(--kit-border); border-radius: 2px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--kit-fg); transform-origin: 0 50%; }
+.nav { display: flex; gap: 8px; }
+.nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--kit-border-strong); background: transparent; color: var(--kit-fg);
+  cursor: pointer; font-size: 18px; transition: background-color .2s, opacity .2s; }
+.nav button:hover:not(:disabled) { background: var(--kit-surface-2); }
+.nav button:disabled { opacity: .35; cursor: default; }

@@ -1,0 +1,6 @@
+:host { display: block; }
+.rows { margin-top: 48px; display: grid; gap: 16px; }
+figure { margin: 0; width: 360px; display: flex; flex-direction: column; gap: 20px; white-space: normal; }
+blockquote { margin: 0; font-size: 15px; line-height: 1.6; color: var(--kit-fg); }
+figcaption { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.role { color: var(--kit-subtle); font-size: 13px; }

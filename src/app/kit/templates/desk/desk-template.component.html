@@ -1,0 +1,48 @@
+<div class="page" kitPage="light" id="top">
+  <kit-nav-launch brand="Juno Park" [links]="links" cta="Get in touch" />
+  <main>
+    <kit-hero-desk />
+
+    <div id="work">
+      <kit-horizontal-scroll eyebrow="Selected work" title="A few things I'm proud of" subtitle="Keep scrolling; the projects slide past." [items]="work" />
+    </div>
+
+    <section kitSection id="playground">
+      <kit-section-header eyebrow="Playground" title="Experiments and side quests" subtitle="Small things made to learn something. Move your cursor over them." />
+      <div class="grid" kitRevealGroup>
+        @for (e of experiments; track e.title) {
+          <div kitReveal>
+            <a class="exp kit-glare" href="#" [motionTilt]="10" [style.--art]="e.art">
+              <div class="art" aria-hidden="true"></div>
+              <div><h3>{{ e.title }}</h3><p>{{ e.note }}</p></div>
+            </a>
+          </div>
+        }
+      </div>
+    </section>
+
+    <kit-velocity-marquee [words]="marquee" />
+
+    <section kitSection id="words">
+      <kit-section-header eyebrow="Kind words" title="From people I've worked with" subtitle="Drag, flick or use the arrows." />
+      <kit-drag-carousel kitReveal [items]="quotes" label="Kind words" [itemWidth]="380" [gap]="20">
+        <ng-template let-q>
+          <blockquote>
+            <p>“{{ q.quote }}”</p>
+            <footer>{{ q.name }}<span>{{ q.role }}</span></footer>
+          </blockquote>
+        </ng-template>
+      </kit-drag-carousel>
+    </section>
+
+    <section class="contact" id="contact">
+      <kit-cursor-glow [size]="560" />
+      <p kitReveal>Have a project, or just want to say hi?</p>
+      <a class="mail" href="#" [motionMagnetic]="0.12" [magneticRadius]="80" kitReveal>juno&#64;example.com</a>
+      <div class="socials" kitReveal>
+        @for (s of socials; track s) { <a href="#" [motionMagnetic]="0.3">{{ s }}</a> }
+      </div>
+    </section>
+  </main>
+  <kit-footer-minimal brand="Juno Park" [links]="footer" note="Based in Wellington, working everywhere" />
+</div>

@@ -1,0 +1,9 @@
+:host { display: block; }
+.grid { margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.cell { display: flex; flex-direction: column; gap: 12px; min-height: 260px; }
+.glyph { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 22px;
+  background: color-mix(in srgb, var(--kit-accent) 16%, var(--kit-surface-2)); color: var(--kit-accent-ink); margin-bottom: auto; }
+h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+p { font-size: 14px; line-height: 1.55; color: var(--kit-muted); }
+.tag { align-self: flex-start; font-family: var(--kit-font-mono); font-size: 11px; color: var(--kit-subtle); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--kit-border); }
+@media (max-width: 560px) { .cell { min-height: 0; } .glyph { margin-bottom: 8px; } }

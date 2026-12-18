@@ -1,0 +1,5 @@
+/* Modal: above page chrome. Override --kit-drawer-z to fit your own stack. */
+.scrim { position: fixed; inset: 0; z-index: var(--kit-drawer-z, 2000); background: rgba(0, 0, 0, .4); }
+.panel { position: fixed; top: 0; bottom: 0; right: 0; z-index: calc(var(--kit-drawer-z, 2000) + 1); width: min(440px, 100vw); display: flex; flex-direction: column;
+  background: var(--kit-bg); color: var(--kit-fg); border-left: 1px solid var(--kit-border); box-shadow: var(--kit-shadow); outline: none; }
+.panel[data-side='left'] { right: auto; left: 0; border-left: 0; border-right: 1px solid var(--kit-border); }

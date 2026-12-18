@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, ElementRef, HostListener, OnChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ElementRef, HostListener, OnChanges, ChangeDetectionStrategy, ChangeDetectorRef, inject } from '@angular/core';
 
 
 export type ButtonType =
@@ -25,6 +25,8 @@ export type SpinnerType = 'default' | 'secondary' | 'error';
   styleUrl: './button.component.scss'
 })
 export class ButtonComponent implements OnChanges {
+  /** Zoneless: the spinner timer doesn't re-render by itself. */
+  private readonly cdr = inject(ChangeDetectorRef);
   @Input() submit: boolean = false;
   @Input() type: ButtonType = 'primary';
   @Input() size: ButtonSize = 'lg';
@@ -71,6 +73,7 @@ export class ButtonComponent implements OnChanges {
       setTimeout(() => {
         this.canHideSpinner = true;
         this.hideSpinnerIfAfterMinimumDisplayPeriod();
+        this.cdr.markForCheck();
       }, this.spinner_delay_ms);
     } else {
       this.hideSpinnerIfAfterMinimumDisplayPeriod();

@@ -1,0 +1,20 @@
+:host { display: block; }
+.panel { display: grid; grid-template-columns: 1.2fr 0.8fr; }
+.left { padding: 40px; }
+.right { padding: 40px; border-left: 1px solid var(--kit-border); background: var(--kit-bg); display: flex; flex-direction: column; }
+h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; }
+.sub { margin-top: 12px; color: var(--kit-muted); font-size: 16px; line-height: 1.5; }
+.q { margin-top: 40px; display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--kit-muted); }
+.q b { color: var(--kit-fg); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; margin-top: 18px; height: 6px; border-radius: 999px; outline-offset: 6px;
+  background: linear-gradient(90deg, var(--kit-fg) var(--fill), var(--kit-border) var(--fill)); cursor: pointer; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--kit-accent); border: 4px solid var(--kit-surface); box-shadow: 0 0 0 1px var(--kit-border-strong); }
+input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--kit-accent); border: 4px solid var(--kit-surface); }
+.ticks { margin-top: 10px; display: flex; justify-content: space-between; font-size: 12px; color: var(--kit-subtle); font-family: var(--kit-font-mono); }
+.plan { display: inline-grid; overflow: hidden; }
+.plan span { grid-area: 1 / 1; }
+.price { margin-top: 12px; font-size: 56px; font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
+.per { margin-top: 8px; font-size: 14px; color: var(--kit-muted); }
+.rate { margin-top: auto; padding-top: 24px; font-size: 13px; color: var(--kit-subtle); }
+.right [kitButton] { margin-top: 16px; }
+@media (max-width: 800px) { .panel { grid-template-columns: 1fr; } .right { border-left: 0; border-top: 1px solid var(--kit-border); } .left, .right { padding: 28px; } }

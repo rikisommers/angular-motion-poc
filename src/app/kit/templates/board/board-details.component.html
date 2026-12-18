@@ -1,0 +1,34 @@
+<kit-drawer [(open)]="open" label="Task details">
+  @if (task(); as t) {
+    <div class="d-head">
+      <span class="label"><i [style.background]="labels[t.label].color"></i>{{ labels[t.label].name }}</span>
+      <span class="key">{{ t.id.toUpperCase() }}</span>
+      <button class="x" type="button" aria-label="Close" (click)="open.set(false)">×</button>
+    </div>
+    <div class="d-body">
+      <h2>{{ t.title }}</h2>
+      <dl>
+        <dt>Status</dt>
+        <dd class="status">
+          @for (c of columns; track c.id) {
+            <button type="button" [attr.aria-pressed]="column() === c.id" (click)="move.emit(c.id)">{{ c.title }}</button>
+          }
+        </dd>
+        <dt>Assignee</dt>
+        <dd><kit-avatar [name]="people[t.who].name" [color]="people[t.who].color" [size]="24" />{{ people[t.who].name }}</dd>
+        @if (t.due) { <dt>Due</dt><dd>{{ t.due }}</dd> }
+        @if (t.points) { <dt>Estimate</dt><dd>{{ t.points }} points</dd> }
+      </dl>
+      @if (t.body) { <p>{{ t.body }}</p> }
+      @if (t.checklist?.length) {
+        <div>
+          <h4>Checklist <span>{{ done(t) }} of {{ t.checklist!.length }}</span></h4>
+          <div class="bar"><span [style.width.%]="done(t) / t.checklist!.length * 100"></span></div>
+          @for (item of t.checklist; track item.text; let i = $index) {
+            <label [class.done]="item.done"><input type="checkbox" [checked]="item.done" (change)="toggle.emit(i)" /><span>{{ item.text }}</span></label>
+          }
+        </div>
+      }
+    </div>
+  }
+</kit-drawer>

@@ -1,0 +1,19 @@
+<div class="slot" aria-live="polite">
+  <div *motionIf="!sent()">
+    <form motionone [initial]="{ opacity: 1 }" [animate]="{ opacity: 1, y: 0 }" [exit]="{ opacity: 0, y: -12, transition: { duration: 0.25 } }"
+      (submit)="submit($event, email.value)">
+      <label class="kit-sr" [for]="id">{{ label() }}</label>
+      <input #email [id]="id" type="email" [placeholder]="placeholder()" autocomplete="email" required>
+      <button type="submit" [kitButton]="variant()">{{ cta() }}</button>
+    </form>
+  </div>
+  <div *motionIf="sent()">
+    <p class="done" motionone [initial]="{ opacity: 0, y: 12 }" [animate]="{ opacity: 1, y: 0 }" [transition]="{ duration: 0.4, delay: 0.2 }">
+      <span class="check" motionone [initial]="{ scale: 0 }" [animate]="{ scale: 1 }" [transition]="{ type: 'spring', stiffness: 400, damping: 15, delay: 0.3 }">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 8.5l3 3 7-7" /></svg>
+      </span>
+      {{ success() }}
+    </p>
+  </div>
+</div>
+@if (note() && !sent()) { <p class="note">{{ note() }}</p> }

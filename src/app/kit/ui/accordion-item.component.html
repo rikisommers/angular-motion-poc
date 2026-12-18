@@ -1,0 +1,11 @@
+<h3>
+  <button type="button" [id]="id + 'q'" [attr.aria-expanded]="open()" [attr.aria-controls]="id + 'a'" (click)="group.toggle(index)">
+    {{ title() }}
+    <span class="icon" aria-hidden="true" motionone [initial]="{ rotate: 0 }" [animate]="{ rotate: open() ? 135 : 0 }" [transition]="press"><i></i><i></i></span>
+  </button>
+</h3>
+<div class="panel" [class.open]="open()" [id]="id + 'a'" role="region" [attr.aria-labelledby]="id + 'q'" [attr.inert]="open() ? null : ''">
+  <div>
+    <div class="body" motionone [initial]="{ opacity: 0, y: -6 }" [animate]="open() ? shown : hidden" [transition]="{ duration: 0.35, ease: 'easeOut' }"><ng-content /></div>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+:host { display: block; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 72px 32px 120px; }
+.intro { display: grid; gap: 16px; max-width: 760px; }
+h1 { font-size: clamp(44px, 7vw, 88px); line-height: .98; letter-spacing: -0.045em; font-weight: 600; }
+.intro p { font-size: 18px; line-height: 1.6; color: var(--kit-muted); max-width: 520px; }
+.tools { margin: 56px 0 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.found { font-size: 14px; color: var(--kit-subtle); margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+@media (max-width: 1080px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .wrap { padding: 48px 16px 96px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; }
+  .tools kit-choice-chips { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }
+}

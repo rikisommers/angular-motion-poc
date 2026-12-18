@@ -1,0 +1,61 @@
+<div class="code-page" kitPage="dark" [followChoice]="false">
+  <div class="shell">
+    <a class="back" routerLink="/templates">← All templates</a>
+
+    @if (template(); as t) {
+      <header class="head">
+        <div>
+          <h1>{{ t.title }} <span>source</span></h1>
+          <p>
+            Every file the template needs, with its path from the repo. Start with SETUP.md:
+            install ngx-motion, add the design tokens and the route.
+            @if (bundle(); as b) { {{ b.files.length - 1 }} files, {{ lines() }} lines. }
+          </p>
+        </div>
+        <div class="actions">
+          <a kitButton="secondary" [routerLink]="t.route">View live</a>
+          <button kitButton="accent" type="button" (click)="download()" [disabled]="!bundle()">Download .zip</button>
+        </div>
+      </header>
+
+      @if (error()) {
+        <p class="state">Couldn't load the source. Try reloading the page.</p>
+      } @else if (!bundle()) {
+        <p class="state">Loading source…</p>
+      } @else {
+        <div class="viewer">
+          <nav class="files" aria-label="Files">
+            <ul class="tree">
+              @for (row of rows(); track row.path) {
+                <li [style.--depth]="row.depth">
+                  @if (row.folder) {
+                    <button type="button" class="node node--folder" [attr.aria-expanded]="row.open" (click)="toggle(row.path)">
+                      <svg class="chevron" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5 3.5 8" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+                      <span class="name">{{ row.name }}</span>
+                    </button>
+                  } @else {
+                    <button type="button" class="node" [attr.aria-current]="row.path === selected()?.path ? 'true' : null"
+                      [title]="row.path" (click)="selectedPath.set(row.path)">
+                      <span class="ext" [attr.data-ext]="row.ext">{{ row.ext }}</span>
+                      <span class="name">{{ row.name }}</span>
+                    </button>
+                  }
+                </li>
+              }
+            </ul>
+          </nav>
+
+          <section class="pane" aria-live="polite">
+            <div class="pane__bar">
+              <code class="path">{{ selected()?.path }}</code>
+              <button type="button" class="copy" (click)="copy()">{{ copied() ? 'Copied' : 'Copy' }}</button>
+            </div>
+            <div class="code" #code><pre>{{ selected()?.code }}</pre></div>
+          </section>
+        </div>
+      }
+    } @else {
+      <p class="state">There's no template called “{{ id() }}”.</p>
+    }
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<div class="track" #track motionScroll #tracker="motionScroll" [scrollOffset]="through" [style.height.vh]="steps().length * stepLength()">
+  <div class="stage">
+    <div>
+      @if (eyebrow()) { <kit-eyebrow>{{ eyebrow() }}</kit-eyebrow> }
+      <div class="stack">
+        @for (s of steps(); track s.title; let i = $index) {
+          <div class="caption" [motionScroll]="captions()[i].keys" [scrollTransition]="captions()[i].transition"
+            [scrollTarget]="track" [scrollOffset]="through">
+            @if (s.meta) { <span class="meta">{{ s.meta }}</span> }
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.text }}</p>
+          </div>
+        }
+      </div>
+      <ol aria-hidden="true">
+        @for (s of steps(); track s.title; let i = $index) { <li [class.on]="i === active()"></li> }
+      </ol>
+    </div>
+    <div class="visual">
+      <ng-content>
+        <!-- Shown when nothing is projected: a ring that fills with the story -->
+        <svg class="story-ring" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="90" pathLength="1" />
+          <circle class="fill" cx="100" cy="100" r="90" pathLength="1" [style.stroke-dashoffset]="1 - progress()" />
+          <text x="100" y="114" text-anchor="middle">0{{ active() + 1 }}</text>
+        </svg>
+      </ng-content>
+    </div>
+  </div>
+</div>

@@ -5,21 +5,21 @@ import { isPlatformBrowser, NgComponentOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { MotionOneDirective } from 'ngx-motion';
-import { ProPageDirective, ProTheme, ProThemeService } from '../../pro/shared/pro-page';
-import { ProBadgeComponent, ProButtonComponent, ProChoiceChipsComponent, ProSegment, ProSegmentedComponent } from '../../pro/ui';
-import { ProWhenVisibleDirective } from '../../pro/shared/when-visible.directive';
-import { COMPONENTS, ProBlock, SECTIONS, TEMPLATES } from '../../pro/registry';
+import { KitPageDirective, KitTheme, KitThemeService } from '../../kit/shared/kit-page';
+import { KitButtonComponent, KitChoiceChipsComponent, KitSegment, KitSegmentedComponent } from '../../kit/ui';
+import { KitWhenVisibleDirective } from '../../kit/shared/when-visible.directive';
+import { COMPONENTS, KitBlock, SECTIONS, TEMPLATES } from '../../kit/registry';
 
 type Tab = 'templates' | 'sections' | 'components';
 
 /**
  * The Templates area: full page templates, drop-in sections and premium
- * components, all live. Pro items are tagged; nothing is gated yet.
+ * components, all live. Every template links to its full source.
  */
 @Component({
   selector: 'app-templates',
-  imports: [RouterLink, NgComponentOutlet, MotionOneDirective, ProPageDirective, ProWhenVisibleDirective,
-    ProBadgeComponent, ProButtonComponent, ProChoiceChipsComponent, ProSegmentedComponent],
+  imports: [RouterLink, NgComponentOutlet, MotionOneDirective, KitPageDirective, KitWhenVisibleDirective,
+    KitButtonComponent, KitChoiceChipsComponent, KitSegmentedComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './templates.component.html',
   styleUrl: './templates.component.scss',
@@ -30,13 +30,13 @@ export class TemplatesComponent implements OnDestroy {
   private resize?: ResizeObserver;
   private readonly sanitizer = inject(DomSanitizer);
 
-  readonly themes = inject(ProThemeService);
+  readonly themes = inject(KitThemeService);
   /**
    * Theme the previews render in. The gallery chrome stays dark; templates
    * and live thumbnails follow the same stored choice, so opening one keeps it.
    */
-  readonly previewTheme = computed<ProTheme>(() => this.themes.choice() ?? 'dark');
-  readonly themeOptions: ProSegment<ProTheme>[] = [{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }];
+  readonly previewTheme = computed<KitTheme>(() => this.themes.choice() ?? 'dark');
+  readonly themeOptions: KitSegment<KitTheme>[] = [{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }];
 
   readonly templates = TEMPLATES;
   readonly components = COMPONENTS;
@@ -82,11 +82,11 @@ export class TemplatesComponent implements OnDestroy {
     }
   }
 
-  replay(block: ProBlock) {
+  replay(block: KitBlock) {
     this.replays.update(r => ({ ...r, [block.id]: (r[block.id] ?? 0) + 1 }));
   }
 
-  replayKey(block: ProBlock) {
+  replayKey(block: KitBlock) {
     return this.replays()[block.id] ?? 0;
   }
 

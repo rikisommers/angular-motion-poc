@@ -1,0 +1,12 @@
+:host { display: block; }
+.label { text-align: center; font-size: 14px; color: var(--kit-subtle); }
+.grid { margin-top: 32px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--kit-border); border-left: 1px solid var(--kit-border); }
+.tile { display: flex; align-items: center; justify-content: center; gap: 10px; height: 104px; border-right: 1px solid var(--kit-border); border-bottom: 1px solid var(--kit-border);
+  color: var(--kit-muted); font-size: 19px; transition: color .25s, background .25s; }
+.tile:hover { color: var(--kit-fg); background: var(--kit-surface-2); }
+.serif { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+.mono { font-family: var(--kit-font-mono); font-size: 16px; letter-spacing: -0.02em; }
+.wide { text-transform: uppercase; letter-spacing: .22em; font-size: 14px; font-weight: 600; }
+.bold { font-weight: 700; letter-spacing: -0.04em; }
+svg { width: 22px; height: 22px; flex-shrink: 0; }
+@media (max-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); } .tile { height: 84px; font-size: 16px; } }

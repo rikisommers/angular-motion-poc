@@ -1,4 +1,4 @@
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
 import { ActivatedRouteSnapshot, TitleStrategy, provideRouter, withViewTransitions } from '@angular/router';
 import { SeoTitleStrategy } from './seo.strategy';
 
@@ -19,7 +19,7 @@ function transitionOwner(route: ActivatedRouteSnapshot): string | null {
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideZonelessChangeDetection(),
     provideRouter(routes, withViewTransitions({
       // Within the routing example or a multi-page template, the pages animate
       // themselves; a page-wide crossfade on top would fight it

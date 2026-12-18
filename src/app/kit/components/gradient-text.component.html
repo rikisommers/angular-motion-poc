@@ -1,0 +1,4 @@
+<span motionone [style.background-image]="gradient()"
+  [initial]="{ backgroundPosition: '100% 0%' }"
+  [animate]="{ backgroundPosition: ['100% 0%', '-150% 0%'] }"
+  [transition]="{ duration: duration(), ease: 'easeInOut', repeat: Infinity, repeatDelay: pause() }"><ng-content /></span>

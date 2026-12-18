@@ -1,0 +1,7 @@
+<footer>
+  <kit-brand [name]="brand()" />
+  <nav aria-label="Footer">
+    @for (l of links(); track l) { <a href="#">{{ l }}</a> }
+  </nav>
+  @if (note()) { <span class="ok"><kit-status-dot [size]="8" />{{ note() }}</span> }
+</footer>

@@ -1,0 +1,17 @@
+<div class="wrap" #wrap [style.height]="reduced ? null : 'calc(100vh + ' + shift() + 'px)'">
+  <div class="stage" #stage>
+    <kit-section-header class="head" [eyebrow]="eyebrow()" [title]="title()" [subtitle]="subtitle()" />
+    <div class="track" #track [motionScroll]="keys()" [scrollTarget]="wrap" [scrollOffset]="through">
+      @for (item of items(); track item.title) {
+        <article>
+          <div class="swatch" [style.background]="item.swatch || null" aria-hidden="true"></div>
+          <div class="body">
+            @if (item.meta) { <span class="meta">{{ item.meta }}</span> }
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</div>

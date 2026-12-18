@@ -1,0 +1,8 @@
+:host { display: flex; flex-direction: column; gap: 4px; padding: 20px 14px; border-right: 1px solid var(--kit-border); overflow-y: auto; }
+kit-brand { margin: 0 8px 20px; }
+a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; font-size: 14px; color: var(--kit-muted); transition: background .2s, color .2s; }
+a:hover, a.on { background: var(--kit-surface); color: var(--kit-fg); }
+a.on { font-weight: 500; }
+b { margin-left: auto; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--kit-accent); color: var(--kit-accent-fg); }
+h6 { margin: 20px 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--kit-subtle); }
+i { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }

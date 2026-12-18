@@ -1,0 +1,10 @@
+:host { display: block; }
+kit-drag-carousel { margin-top: 48px; }
+.card { height: 360px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 20px;
+  border: 1px solid var(--kit-border); background: var(--kit-surface); }
+.team { font-family: var(--kit-font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--kit-accent-ink); }
+.card h3 { font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; }
+.card p { font-size: 15px; line-height: 1.55; color: var(--kit-muted); }
+.stat { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--kit-border); display: flex; align-items: baseline; gap: 10px; }
+.stat b { font-size: 32px; letter-spacing: -0.04em; font-weight: 600; }
+.stat span { font-size: 13px; color: var(--kit-subtle); }
