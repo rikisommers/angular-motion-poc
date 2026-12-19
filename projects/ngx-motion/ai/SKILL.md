@@ -7,8 +7,8 @@ description: Write Angular animations with @hilux/ngx-motion, a Framer Motion-st
 
 `@hilux/ngx-motion` brings Framer Motion's declarative API to Angular templates, built on Motion (motion.dev). If you know Framer Motion, most of it carries over: see the mapping at the end.
 
-Full reference: https://rikisommers.github.io/angular-motion-poc/llms-full.txt
-Examples: https://rikisommers.github.io/angular-motion-poc/examples
+Full reference: https://angularmotion.dev/llms-full.txt
+Examples: https://angularmotion.dev/examples
 
 ## Setup
 

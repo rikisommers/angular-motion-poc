@@ -14,14 +14,14 @@ export default defineConfig({
   retries: process.env['CI'] ? 1 : 0,
   reporter: process.env['CI'] ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {
-    baseURL: 'http://localhost:4300/angular-motion-poc/',
+    baseURL: 'http://localhost:4300/',
     viewport: { width: 1280, height: 800 },
     trace: 'retain-on-failure',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } }],
   webServer: {
     command: 'node e2e/serve.mjs',
-    url: 'http://localhost:4300/angular-motion-poc/',
+    url: 'http://localhost:4300/',
     reuseExistingServer: !process.env['CI'],
   },
 });

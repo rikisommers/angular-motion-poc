@@ -6,9 +6,9 @@
 
 **@hilux/ngx-motion** is an Angular animation library that brings a Framer Motion-style declarative API to Angular templates. Add `motionone` to any element and describe its `initial`, `animate` and `exit` states. You also get spring physics, hover/tap/focus gestures, staggered children, scroll-triggered (in-view) animation and exit animations. It's built on [Motion](https://motion.dev) (motion.dev), so animations run on the Web Animations API where possible.
 
-**[Live demo and examples →](https://rikisommers.github.io/angular-motion-poc/examples)** · **[Try it on StackBlitz →](https://stackblitz.com/github/rikisommers/angular-motion-poc/tree/main/starter?file=src%2Fapp%2Fapp.ts)** · **[Docs →](https://rikisommers.github.io/angular-motion-poc/docs)** · **[npm →](https://www.npmjs.com/package/@hilux/ngx-motion)**
+**[Live demo and examples →](https://angularmotion.dev/examples)** · **[Try it on StackBlitz →](https://stackblitz.com/github/rikisommers/angular-motion-poc/tree/main/starter?file=src%2Fapp%2Fapp.ts)** · **[Docs →](https://angularmotion.dev/docs)** · **[npm →](https://www.npmjs.com/package/@hilux/ngx-motion)**
 
-[![ngx-motion demos: an infinite canvas, a drag-and-drop board, swipe cards and a layout shuffle](https://raw.githubusercontent.com/rikisommers/angular-motion-poc/main/.github/assets/demo.gif)](https://rikisommers.github.io/angular-motion-poc/examples)
+[![ngx-motion demos: an infinite canvas, a drag-and-drop board, swipe cards and a layout shuffle](https://raw.githubusercontent.com/rikisommers/angular-motion-poc/main/.github/assets/demo.gif)](https://angularmotion.dev/examples)
 
 ## Quick start
 
@@ -55,7 +55,7 @@ AI assistants don't know ngx-motion yet, so they guess its API. The package ship
   ```
 
 - **Cursor:** `cp node_modules/@hilux/ngx-motion/ai/SKILL.md .cursor/rules/ngx-motion.mdc`
-- **Chat assistants:** paste or link the [full reference as one markdown file](https://rikisommers.github.io/angular-motion-poc/llms-full.txt) or the [guide](https://rikisommers.github.io/angular-motion-poc/ai/SKILL.md). The site also has an [`llms.txt`](https://rikisommers.github.io/angular-motion-poc/llms.txt).
+- **Chat assistants:** paste or link the [full reference as one markdown file](https://angularmotion.dev/llms-full.txt) or the [guide](https://angularmotion.dev/ai/SKILL.md). The site also has an [`llms.txt`](https://angularmotion.dev/llms.txt).
 
 ## Requirements
 
@@ -422,10 +422,10 @@ Yes. Animation code only runs in the browser, so server rendering outputs the el
 No. Animations, timers and gesture listeners run outside Angular's zone.
 
 ### How do I animate a list as items are added and removed?
-Put `motionone` on each `@for` item for enter animations. Wrap items in `*motionPresence` (or `*motionIf`) to animate them out before they are removed. See the [Dynamic List example](https://rikisommers.github.io/angular-motion-poc/examples/dynamic-list).
+Put `motionone` on each `@for` item for enter animations. Wrap items in `*motionPresence` (or `*motionIf`) to animate them out before they are removed. See the [Dynamic List example](https://angularmotion.dev/examples/dynamic-list).
 
 ### How do I animate on scroll?
-Add `runInView="once"` to play `animate` the first time the element scrolls into view. Use `runInView="always"` to reset it when it leaves and replay it when it returns. See the [Run In View example](https://rikisommers.github.io/angular-motion-poc/examples/in-view).
+Add `runInView="once"` to play `animate` the first time the element scrolls into view. Use `runInView="always"` to reset it when it leaves and replay it when it returns. See the [Run In View example](https://angularmotion.dev/examples/in-view).
 
 ## Project Structure
 
@@ -456,8 +456,8 @@ MIT License - see LICENSE file for details
 
 ## Links
 
-- [Live demo and examples](https://rikisommers.github.io/angular-motion-poc/examples)
-- [Documentation](https://rikisommers.github.io/angular-motion-poc/docs)
+- [Live demo and examples](https://angularmotion.dev/examples)
+- [Documentation](https://angularmotion.dev/docs)
 - [npm package](https://www.npmjs.com/package/@hilux/ngx-motion)
 - [Motion documentation](https://motion.dev/)
 - [Angular documentation](https://angular.dev/)

@@ -1,5 +1,5 @@
-// Writes sitemap.xml, robots.txt, llms.txt, llms-full.txt and ai/SKILL.md into
-// the built site. sitemap and llms.txt come from
+// Writes sitemap.xml, robots.txt, llms.txt, llms-full.txt, ai/SKILL.md and 404.html
+// into the built site. sitemap and llms.txt come from
 // the pre-rendered pages themselves (their paths, titles, descriptions and robots
 // tags), so new routes are picked up without editing anything here. llms-full.txt
 // is the library README without its contributor sections; ai/SKILL.md is the
@@ -129,5 +129,9 @@ writeFileSync(join(out, 'llms-full.txt'), full.trimEnd() + '\n');
 
 mkdirSync(join(out, 'ai'), { recursive: true });
 copyFileSync(join(root, 'projects/ngx-motion/ai/SKILL.md'), join(out, 'ai/SKILL.md'));
+
+// Unknown URLs get the client-side app, which shows its own not-found page (the
+// host serves 404.html with a 404 status)
+copyFileSync(join(out, 'index.csr.html'), join(out, '404.html'));
 
 console.log(`seo-files: ${all.length} pages in sitemap.xml, ${examples.length} examples and ${templates.length} templates in llms.txt, llms-full.txt ${Math.round(full.length / 1024)} KB, ai/SKILL.md (${SITE})`);

@@ -5,8 +5,7 @@ import { test, expect } from './fixtures';
 const manifest = 'dist/angular-motion-poc/prerendered-routes.json';
 if (!existsSync(manifest)) throw new Error(`${manifest} not found; run "npm run build" first`);
 const routes = Object.keys(JSON.parse(readFileSync(manifest, 'utf8')).routes)
-  // Keys carry the base href (/angular-motion-poc/…) in a production build
-  .map(r => r.replace(/^\/angular-motion-poc\/?/, '').replace(/^\//, ''));
+  .map(r => r.replace(/^\//, ''));
 
 for (const route of routes) {
   test(`/${route} loads without errors`, async ({ page, problems }) => {

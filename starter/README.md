@@ -9,4 +9,4 @@ npm install
 npm start
 ```
 
-More: [examples](https://rikisommers.github.io/angular-motion-poc/examples) · [docs](https://rikisommers.github.io/angular-motion-poc/docs)
+More: [examples](https://angularmotion.dev/examples) · [docs](https://angularmotion.dev/docs)
