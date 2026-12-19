@@ -23,7 +23,7 @@
     "directive",
     "ngx"
   ],
-  "homepage": "https://angularmotion.dev",
+  "homepage": "https://www.angularmotion.dev",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rikisommers/angular-motion-poc.git"

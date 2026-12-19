@@ -8,7 +8,7 @@ import { ActivatedRouteSnapshot, RouterStateSnapshot, TitleStrategy } from '@ang
  * and llms.txt (scripts/seo-files.mjs) all read them from here. The base href
  * in angular.json must match SITE_URL's path (none: the site is at the domain root).
  */
-export const SITE_URL = 'https://angularmotion.dev';
+export const SITE_URL = 'https://www.angularmotion.dev';
 export const REPO_URL = 'https://github.com/rikisommers/angular-motion-poc';
 const SITE_NAME = 'ngx-motion';
 const DEFAULT_TITLE = 'ngx-motion: Framer Motion-style animations for Angular';
