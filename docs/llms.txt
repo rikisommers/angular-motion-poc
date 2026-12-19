@@ -16,56 +16,56 @@ Install: `npm install @hilux/ngx-motion motion`, then add `MotionOneDirective` t
 
 ## Docs
 
-- [Full reference (markdown)](https://angularmotion.dev/llms-full.txt): the complete API in one file: every directive, input, output and function, with examples, the Framer Motion mapping and the FAQ
-- [Guide for AI coding assistants](https://angularmotion.dev/ai/SKILL.md): imports, patterns and rules for writing ngx-motion code; also shipped in the package at node_modules/@hilux/ngx-motion/ai/SKILL.md
-- [Documentation](https://angularmotion.dev/docs): installation, inputs, transitions, variants, stagger, timelines, exit animations, scroll, pointer, drag, pan, reorder and layout animations, and when plain CSS is enough
+- [Full reference (markdown)](https://www.angularmotion.dev/llms-full.txt): the complete API in one file: every directive, input, output and function, with examples, the Framer Motion mapping and the FAQ
+- [Guide for AI coding assistants](https://www.angularmotion.dev/ai/SKILL.md): imports, patterns and rules for writing ngx-motion code; also shipped in the package at node_modules/@hilux/ngx-motion/ai/SKILL.md
+- [Documentation](https://www.angularmotion.dev/docs): installation, inputs, transitions, variants, stagger, timelines, exit animations, scroll, pointer, drag, pan, reorder and layout animations, and when plain CSS is enough
 - [README](https://github.com/rikisommers/angular-motion-poc/blob/main/README.md): full API reference, FAQ, Framer Motion comparison, CSS comparison and upgrade notes
 - [npm package](https://www.npmjs.com/package/@hilux/ngx-motion)
 
 ## Examples
 
-- [Basic animation](https://angularmotion.dev/examples/basic): Fade, move and scale an element in Angular with ngx-motion: set [initial] and [animate] states on any element with the motionone directive.
-- [Hover animations](https://angularmotion.dev/examples/hover): Spring-driven hover effects in Angular with ngx-motion's whileHover input: scale, lift, rotate and colour changes that animate back on leave.
-- [Text animation](https://angularmotion.dev/examples/text-animation): Animate text letter by letter and word by word in Angular with ngx-motion, using staggered children and spring transitions.
-- [Variants](https://angularmotion.dev/examples/variants): Reusable named animation states in Angular with ngx-motion variants: switch an element between states by name.
-- [Easings](https://angularmotion.dev/examples/easings): Compare easing curves in Angular with ngx-motion: ease-in, ease-out, cubic-bezier arrays and spring physics side by side.
-- [Timeline animations](https://angularmotion.dev/examples/timeline): Sequence multi-step animations on one element in Angular with the ngx-motion timeline input.
-- [While in view](https://angularmotion.dev/examples/whileinview): Animate elements in Angular while they are in the viewport with ngx-motion's whileInView input.
-- [Stagger children](https://angularmotion.dev/examples/stagger): Staggered list and grid animations in Angular with ngx-motion: staggerChildren, delayChildren and nested orchestration.
-- [Repeat and loop](https://angularmotion.dev/examples/repeat): Infinite and repeating animations in Angular with ngx-motion: repeat, loop, reverse and mirror.
-- [Focus and tap](https://angularmotion.dev/examples/focus-tap): Press and focus feedback in Angular with ngx-motion's whileTap and whileFocus inputs.
-- [Delay](https://angularmotion.dev/examples/delay): Control animation start times in Angular with ngx-motion delays and delayChildren.
-- [Spring animations](https://angularmotion.dev/examples/spring): Physics-based spring animations in Angular with ngx-motion: tune stiffness and damping for bounce and settle.
-- [Exit animations](https://angularmotion.dev/examples/presence): Animate elements out before Angular removes them, using ngx-motion *motionIf. Toggling back mid-exit animates them in again.
-- [Presence modes](https://angularmotion.dev/examples/presence-modes): Swap content with exit and enter animations in Angular using ngx-motion *motionKey: wait, sync and popLayout modes, with lists that glide up as items leave.
-- [Dynamic list](https://angularmotion.dev/examples/dynamic-list): Animate items in and out as an Angular @for list changes, with ngx-motion enter and exit animations.
-- [Scroll-triggered animation](https://angularmotion.dev/examples/in-view): Play animations when elements scroll into view in Angular with ngx-motion runInView: once, or every time they re-enter.
-- [Scroll-linked animation](https://angularmotion.dev/examples/scroll): Scroll-linked animation in Angular with ngx-motion motionScroll: progress bars, parallax and pinned sections driven by scroll position.
-- [Magnetic, tilt and cursor follow](https://angularmotion.dev/examples/pointer): Pointer-driven animation in Angular with ngx-motion: magnetic buttons, 3D tilt cards with glare, and elements that follow the cursor on a spring.
-- [Drag](https://angularmotion.dev/examples/drag): Drag in Angular with ngx-motion motionDrag: constraints, elastic edges, momentum and snap points for carousels and sliders.
-- [Pan & Swipe](https://angularmotion.dev/examples/gestures): Pan and swipe gestures in Angular with ngx-motion motionPan: offset, delta and velocity events, whilePan styles and swipe directions.
-- [Reorder](https://angularmotion.dev/examples/reorder): Drag-to-reorder lists in Angular with ngx-motion: two-way bound order, items that glide into place, variable sizes and keyboard support.
-- [Layout](https://angularmotion.dev/examples/layout): Layout animations in Angular with ngx-motion: motionLayout glides elements to their new place after any layout change, and motionLayoutId makes shared-element transitions like sliding tab pills.
-- [Motion Values](https://angularmotion.dev/examples/values): Motion values as Angular signals with ngx-motion: map one value to many styles, smooth it with a spring, measure its speed or the scroll, and bind it to styles without change detection.
-- [Line Drawing](https://angularmotion.dev/examples/draw): SVG line drawing in Angular with ngx-motion: animate pathLength on any SVG shape when it scrolls into view, staggered, as you scroll, or driven by a value on a spring, and when plain CSS is enough.
-- [Animate from Code](https://angularmotion.dev/examples/animate-code): Animate from TypeScript in Angular with ngx-motion: injectAnimate runs sequences, staggers and number animations from click handlers and after requests, scoped to the component and cleaned up on destroy.
-- [Route transitions: elements](https://angularmotion.dev/examples/routing/activity): Animated route transitions in Angular with ngx-motion: a canDeactivate guard staggers each page's elements out before the router swaps it, and the next page's elements stagger in.
-- [Route transitions: page](https://angularmotion.dev/examples/routing-page/activity): Page transitions in Angular with ngx-motion: a canDeactivate guard holds navigation while the page container animates out under a cover panel, the router swaps routes, then the new page is revealed and its elements stagger in.
-- [Showcase](https://angularmotion.dev/examples/showcase): One scene combining everything ngx-motion does in Angular: nested stagger, per-letter springs, hover and tap gestures, animated selection and exit-then-replay.
+- [Basic animation](https://www.angularmotion.dev/examples/basic): Fade, move and scale an element in Angular with ngx-motion: set [initial] and [animate] states on any element with the motionone directive.
+- [Hover animations](https://www.angularmotion.dev/examples/hover): Spring-driven hover effects in Angular with ngx-motion's whileHover input: scale, lift, rotate and colour changes that animate back on leave.
+- [Text animation](https://www.angularmotion.dev/examples/text-animation): Animate text letter by letter and word by word in Angular with ngx-motion, using staggered children and spring transitions.
+- [Variants](https://www.angularmotion.dev/examples/variants): Reusable named animation states in Angular with ngx-motion variants: switch an element between states by name.
+- [Easings](https://www.angularmotion.dev/examples/easings): Compare easing curves in Angular with ngx-motion: ease-in, ease-out, cubic-bezier arrays and spring physics side by side.
+- [Timeline animations](https://www.angularmotion.dev/examples/timeline): Sequence multi-step animations on one element in Angular with the ngx-motion timeline input.
+- [While in view](https://www.angularmotion.dev/examples/whileinview): Animate elements in Angular while they are in the viewport with ngx-motion's whileInView input.
+- [Stagger children](https://www.angularmotion.dev/examples/stagger): Staggered list and grid animations in Angular with ngx-motion: staggerChildren, delayChildren and nested orchestration.
+- [Repeat and loop](https://www.angularmotion.dev/examples/repeat): Infinite and repeating animations in Angular with ngx-motion: repeat, loop, reverse and mirror.
+- [Focus and tap](https://www.angularmotion.dev/examples/focus-tap): Press and focus feedback in Angular with ngx-motion's whileTap and whileFocus inputs.
+- [Delay](https://www.angularmotion.dev/examples/delay): Control animation start times in Angular with ngx-motion delays and delayChildren.
+- [Spring animations](https://www.angularmotion.dev/examples/spring): Physics-based spring animations in Angular with ngx-motion: tune stiffness and damping for bounce and settle.
+- [Exit animations](https://www.angularmotion.dev/examples/presence): Animate elements out before Angular removes them, using ngx-motion *motionIf. Toggling back mid-exit animates them in again.
+- [Presence modes](https://www.angularmotion.dev/examples/presence-modes): Swap content with exit and enter animations in Angular using ngx-motion *motionKey: wait, sync and popLayout modes, with lists that glide up as items leave.
+- [Dynamic list](https://www.angularmotion.dev/examples/dynamic-list): Animate items in and out as an Angular @for list changes, with ngx-motion enter and exit animations.
+- [Scroll-triggered animation](https://www.angularmotion.dev/examples/in-view): Play animations when elements scroll into view in Angular with ngx-motion runInView: once, or every time they re-enter.
+- [Scroll-linked animation](https://www.angularmotion.dev/examples/scroll): Scroll-linked animation in Angular with ngx-motion motionScroll: progress bars, parallax and pinned sections driven by scroll position.
+- [Magnetic, tilt and cursor follow](https://www.angularmotion.dev/examples/pointer): Pointer-driven animation in Angular with ngx-motion: magnetic buttons, 3D tilt cards with glare, and elements that follow the cursor on a spring.
+- [Drag](https://www.angularmotion.dev/examples/drag): Drag in Angular with ngx-motion motionDrag: constraints, elastic edges, momentum and snap points for carousels and sliders.
+- [Pan & Swipe](https://www.angularmotion.dev/examples/gestures): Pan and swipe gestures in Angular with ngx-motion motionPan: offset, delta and velocity events, whilePan styles and swipe directions.
+- [Reorder](https://www.angularmotion.dev/examples/reorder): Drag-to-reorder lists in Angular with ngx-motion: two-way bound order, items that glide into place, variable sizes and keyboard support.
+- [Layout](https://www.angularmotion.dev/examples/layout): Layout animations in Angular with ngx-motion: motionLayout glides elements to their new place after any layout change, and motionLayoutId makes shared-element transitions like sliding tab pills.
+- [Motion Values](https://www.angularmotion.dev/examples/values): Motion values as Angular signals with ngx-motion: map one value to many styles, smooth it with a spring, measure its speed or the scroll, and bind it to styles without change detection.
+- [Line Drawing](https://www.angularmotion.dev/examples/draw): SVG line drawing in Angular with ngx-motion: animate pathLength on any SVG shape when it scrolls into view, staggered, as you scroll, or driven by a value on a spring, and when plain CSS is enough.
+- [Animate from Code](https://www.angularmotion.dev/examples/animate-code): Animate from TypeScript in Angular with ngx-motion: injectAnimate runs sequences, staggers and number animations from click handlers and after requests, scoped to the component and cleaned up on destroy.
+- [Route transitions: elements](https://www.angularmotion.dev/examples/routing/activity): Animated route transitions in Angular with ngx-motion: a canDeactivate guard staggers each page's elements out before the router swaps it, and the next page's elements stagger in.
+- [Route transitions: page](https://www.angularmotion.dev/examples/routing-page/activity): Page transitions in Angular with ngx-motion: a canDeactivate guard holds navigation while the page container animates out under a cover panel, the router swaps routes, then the new page is revealed and its elements stagger in.
+- [Showcase](https://www.angularmotion.dev/examples/showcase): One scene combining everything ngx-motion does in Angular: nested stagger, per-letter springs, hover and tap gestures, animated selection and exit-then-replay.
 
 ## Templates
 
-- [Templates](https://angularmotion.dev/templates): Free animated Angular page templates with full source, drop-in sections (heroes, pricing, FAQ, testimonials) and text-effect components.
-- [Launch: SaaS landing template](https://angularmotion.dev/templates/launch): Launch, an animated SaaS landing page template for Angular built with ngx-motion: masked hero reveal, bento features, pricing switch, testimonial marquee and FAQ.
-- [Agent: AI product landing template](https://angularmotion.dev/templates/agent): Agent, an AI product landing page template for Angular built with ngx-motion: a live chat demo, cursor-following light, magnetic buttons, 3D tilt cards, swipe-to-approve cards and a draggable carousel.
-- [App: mobile app launch template](https://angularmotion.dev/templates/app): App, a mobile app launch page template for Angular built with ngx-motion: a phone with swipeable flashcards, a pinned scroll story whose phone turns as you scroll, a velocity marquee and a draggable screen tour.
-- [Desk: playful portfolio template](https://angularmotion.dev/templates/desk): Desk, a playful portfolio template for Angular built with ngx-motion: a desk of things you can drag and throw, scroll-driven horizontal work, tilt cards, a draggable quote carousel and a magnetic contact link.
-- [Board: kanban template](https://angularmotion.dev/templates/board): Board, a kanban task board template for Angular built with ngx-motion: cards lift and tilt as you drag them, the others glide aside across columns, and they fly into place on release.
-- [Canvas: infinite gallery template](https://angularmotion.dev/templates/canvas): Canvas, an infinite gallery template for Angular built with ngx-motion: an endless grid you pan in any direction, and works that fly from their tile into a detail view.
-- [Album: photo library template](https://angularmotion.dev/templates/album): Album, a photo library template for Angular built with ngx-motion: filters and grid sizes re-flow with layout animations, and photos grow out of the grid into a lightbox and fly back.
-- [Pulse: analytics dashboard template](https://angularmotion.dev/templates/dashboard): Pulse, an analytics dashboard template for Angular built with ngx-motion: numbers that count on springs, a chart whose line morphs point by point, lists that re-sort with layout animations, a live feed and a collapsible sidebar.
-- [Shop: e-commerce template](https://angularmotion.dev/templates/shop): Shop, an e-commerce template for Angular built with ngx-motion: a catalog that re-flows as you filter, product images that carry over between pages, add to cart that flies to the cart, and a cart drawer.
-- [Studio: agency template](https://angularmotion.dev/templates/studio): Studio, a multi-page agency and portfolio template for Angular built with ngx-motion: curtain route transitions, project index with hover preview, case studies and an animated contact form.
+- [Templates](https://www.angularmotion.dev/templates): Free animated Angular page templates with full source, drop-in sections (heroes, pricing, FAQ, testimonials) and text-effect components.
+- [Launch: SaaS landing template](https://www.angularmotion.dev/templates/launch): Launch, an animated SaaS landing page template for Angular built with ngx-motion: masked hero reveal, bento features, pricing switch, testimonial marquee and FAQ.
+- [Agent: AI product landing template](https://www.angularmotion.dev/templates/agent): Agent, an AI product landing page template for Angular built with ngx-motion: a live chat demo, cursor-following light, magnetic buttons, 3D tilt cards, swipe-to-approve cards and a draggable carousel.
+- [App: mobile app launch template](https://www.angularmotion.dev/templates/app): App, a mobile app launch page template for Angular built with ngx-motion: a phone with swipeable flashcards, a pinned scroll story whose phone turns as you scroll, a velocity marquee and a draggable screen tour.
+- [Desk: playful portfolio template](https://www.angularmotion.dev/templates/desk): Desk, a playful portfolio template for Angular built with ngx-motion: a desk of things you can drag and throw, scroll-driven horizontal work, tilt cards, a draggable quote carousel and a magnetic contact link.
+- [Board: kanban template](https://www.angularmotion.dev/templates/board): Board, a kanban task board template for Angular built with ngx-motion: cards lift and tilt as you drag them, the others glide aside across columns, and they fly into place on release.
+- [Canvas: infinite gallery template](https://www.angularmotion.dev/templates/canvas): Canvas, an infinite gallery template for Angular built with ngx-motion: an endless grid you pan in any direction, and works that fly from their tile into a detail view.
+- [Album: photo library template](https://www.angularmotion.dev/templates/album): Album, a photo library template for Angular built with ngx-motion: filters and grid sizes re-flow with layout animations, and photos grow out of the grid into a lightbox and fly back.
+- [Pulse: analytics dashboard template](https://www.angularmotion.dev/templates/dashboard): Pulse, an analytics dashboard template for Angular built with ngx-motion: numbers that count on springs, a chart whose line morphs point by point, lists that re-sort with layout animations, a live feed and a collapsible sidebar.
+- [Shop: e-commerce template](https://www.angularmotion.dev/templates/shop): Shop, an e-commerce template for Angular built with ngx-motion: a catalog that re-flows as you filter, product images that carry over between pages, add to cart that flies to the cart, and a cart drawer.
+- [Studio: agency template](https://www.angularmotion.dev/templates/studio): Studio, a multi-page agency and portfolio template for Angular built with ngx-motion: curtain route transitions, project index with hover preview, case studies and an animated contact form.
 
 ## Optional
 
